@@ -1,0 +1,23 @@
+/* Projected AR learning pins, scoped to Station 03's camera page. */
+.ar-v2 .hotspot-layer{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.ar-v2 .hotspot-pin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;min-width:46px;min-height:46px;padding:3px 5px;border:0;background:transparent;color:white;touch-action:manipulation;text-shadow:0 1px 3px #000}
+.ar-v2 .hotspot-pin b{display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;border:2px solid white;border-radius:50%;background:#087d72;box-shadow:0 0 0 4px #0ca99848,0 3px 9px #0d293d80;font-size:12px;line-height:1}
+.ar-v2 .hotspot-pin span{white-space:nowrap;font-size:10px;font-weight:750;line-height:1.2;padding:2px 5px;background:#142c3deb;border-radius:4px}
+.ar-v2 .hotspot-pin:focus-visible b,.ar-v2 .hotspot-pin:hover b{background:#07594f;outline:2px solid #90f4db}
+.ar-v2 .hotspot-leader{position:absolute;left:0;top:0;height:1.5px;background:#e5ffffc9;transform-origin:0 50%;pointer-events:none;box-shadow:0 1px 2px #142b3d88}
+.ar-v2 .hotspot-tools{position:absolute;z-index:5;left:9px;top:50px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.ar-v2.immersive .hotspot-tools{top:calc(max(10px,env(safe-area-inset-top)) + 42px);left:max(10px,env(safe-area-inset-left))}
+.ar-v2 .hotspot-tools button{pointer-events:auto;border:1px solid #ffffff90;background:#142c3deb;color:white;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:750;min-height:32px}
+.ar-v2 #hotspot-hint{font-size:10px;color:#fff;background:#142c3dc9;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.ar-v2 .hotspot-panel{position:absolute;z-index:5;bottom:64px;left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 20px));padding:9px 11px;background:#fffffff5;border:1px solid #d6e7e6;border-radius:12px;color:#142b3d;box-shadow:0 4px 20px #142b3d44;max-height:55%;overflow:auto;touch-action:pan-y}
+.ar-v2.immersive .hotspot-panel{bottom:calc(120px + env(safe-area-inset-bottom));max-height:40%}
+.ar-v2 .hotspot-panel-title{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ar-v2 .hotspot-panel h2{font-size:15px;line-height:1.2;margin:0;color:#08695f}
+.ar-v2 .hotspot-panel p{font-size:11px;line-height:1.4;margin:5px 0}
+.ar-v2 #hotspot-fact{font-weight:650;color:#3a6267}
+.ar-v2 #hotspot-close{border:0;background:#e7f0ef;border-radius:6px;min-width:30px;height:30px}
+.ar-v2 .hotspot-actions{display:flex;align-items:center;gap:5px}
+.ar-v2 .hotspot-actions button,.ar-v2 .hotspot-actions select{min-height:32px;font-size:11px;font-weight:650;background:#fff;border:1px solid #c9d9d9;border-radius:6px;padding:4px 8px;color:#09675e}
+.ar-v2 #hotspot-detail{margin-left:auto}
+.ar-v2 #hotspot-speech:empty{display:none}
+@media(max-height:420px) and (orientation:landscape){.ar-v2.immersive .hotspot-panel{left:auto;right:10px;transform:none;bottom:calc(65px + env(safe-area-inset-bottom));width:min(340px,48%);max-height:68%}.ar-v2 .hotspot-panel{max-height:60%}}
