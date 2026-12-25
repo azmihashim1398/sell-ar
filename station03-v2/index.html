@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b3d"><title>SELL-AR | Building Explorer V2</title><link rel="stylesheet" href="style.css"><script src="vendor/aframe.min.js"></script><script src="explorer.js"></script></head>
+<body>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">▰<br>▰</span><div><b>SELL–AR</b><small>UniKL BMI · Sustainable Energy Living Lab</small></div></div><span class="review">VERSION 2 · REVIEW</span></header>
+<main>
+<section class="heading"><div><p class="overline">STATION 03 / BUILDING EXPLORER</p><h1>Explore the living lab.</h1><p class="intro">Discover how the architecture, solar generation and cooling systems work together.</p></div><a class="back" href="https://azmihashim1398.github.io/sell-ar/">← Visitor tour</a></section>
+<div class="workspace">
+<nav class="modes" aria-label="Viewing modes"><h2>Explore systems</h2>
+<button data-mode="architecture" aria-pressed="true">Architecture</button>
+<button data-mode="solar" aria-pressed="false">Solar canopy</button>
+<button data-mode="facade" aria-pressed="false">Printed PV façade</button>
+<button data-mode="daylight" aria-pressed="false">Daylight &amp; shading</button>
+<button data-mode="xray" aria-pressed="false">TABS X-ray</button>
+<button data-mode="ventilation" aria-pressed="false">Ventilated canopy</button>
+<button data-mode="exploded" aria-pressed="false">Exploded building</button>
+<button data-mode="performance" aria-pressed="false">Energy balance</button>
+<div class="nav-note">Select a system to highlight it on the model.</div>
+</nav>
+<section class="viewer" aria-label="Interactive three-dimensional building">
+<div class="viewer-head"><div><span class="view-kicker" id="view-kicker">FULL BUILDING</span><strong id="view-title">Architectural view</strong></div><span id="load-status" role="status">Loading 3D…</span></div>
+<div id="stage">
+<img id="poster" src="assets/building-preview.png" alt="Drawing-based architectural model of UniKL BMI Sustainable Energy Living Lab">
+<a-scene embedded background="color:#dce7ec" renderer="antialias:true;colorManagement:true;precision:mediump;maxCanvasWidth:1600;maxCanvasHeight:1300" vr-mode-ui="enabled:false" xr-mode-ui="enabled:false" device-orientation-permission-ui="enabled:false" loading-screen="enabled:false">
+<a-assets timeout="25000"><a-asset-item id="building" src="assets/building-v2.glb"></a-asset-item></a-assets>
+<a-entity light="type:ambient;intensity:.67;color:#ffffff"></a-entity><a-entity light="type:directional;intensity:1.0;color:#fff7e6" position="40 65 45"></a-entity><a-entity light="type:directional;intensity:.40;color:#dcecff" position="-25 30 -35"></a-entity>
+<a-entity id="camera" camera="fov:38;near:.1;far:600" position="72 46 70"></a-entity>
+<a-entity id="model" gltf-model="#building" explorer-model></a-entity>
+</a-scene>
+<div class="axis-tag" aria-hidden="true">3D · DRAG TO ROTATE</div>
+<div class="controls" aria-label="Model controls"><button id="rotate-left" title="Rotate left" aria-label="Rotate left">↶</button><button id="rotate-right" title="Rotate right" aria-label="Rotate right">↷</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+</div>
+<div class="viewer-footer"><div id="legend"></div><button id="pause" type="button" aria-pressed="false">Ⅱ Pause animation</button></div>
+<div id="explode-control" class="range-control" hidden><label for="explode">Layer separation <output id="explode-value">70%</output></label><input id="explode" type="range" min="0" max="100" value="70"><div class="range-ends"><span>Assembled</span><span>Separated</span></div></div>
+</section>
+<aside class="information" aria-live="polite"><div class="category" id="category">ARCHITECTURE</div><h2 id="feature-title">A living laboratory</h2><p id="description"></p><div id="facts"></div><div id="calculator" hidden><div class="section-label">Illustrative PV power</div><label for="irradiance">Plane-of-array irradiance <output id="irradiance-value">800 W/m²</output></label><input type="range" id="irradiance" min="0" max="1000" step="25" value="800"><div class="result"><strong id="power-value"></strong><small>Idealised DC output</small></div><p class="fine">P ≈ rated kWp × irradiance / 1,000. Assumes STC cell temperature and no losses; not a forecast or measured output.</p></div>
+<div id="balance" hidden><div class="section-label">Annual design balance</div><div class="bar-label"><span>PV generation</span><b>220 MWh</b></div><div class="bar"><div style="width:100%"></div></div><div class="bar-label"><span>Electricity consumption</span><b>106 MWh</b></div><div class="bar consumption"><div style="width:48.18%"></div></div><div class="result"><strong>+114 MWh/yr</strong><small>Illustrative annual design difference</small></div><p class="fine">Not actual export or savings. Annual generation and consumption may not coincide in time.</p></div>
+<div class="explanation"><h3>How it works</h3><ol id="steps"></ol></div><div class="evidence"><b>Evidence &amp; limitations</b><p id="evidence"></p></div><a id="related" hidden></a></aside>
+</div>
+<section class="stats" aria-label="Design data summary"><div><span>STRUCTURAL GRID</span><strong>46.8 × 20.4 m</strong><small>Architectural tender drawings</small></div><div><span>SOLAR PV CAPACITY</span><strong>181 kWp</strong><small>Reported design total</small></div><div><span>PV GENERATION</span><strong>220 MWh/yr</strong><small>Design estimate</small></div><div><span>ELECTRICITY USE</span><strong>106 MWh/yr</strong><small>Design estimate</small></div></section>
+<details class="notes"><summary>About the model and figures</summary><p>V2 is a drawing-based educational interpretation, not an as-built BIM. The tender drawings date from August 2020. Roof grid, glazing, stair and plant details are schematic; the ground-floor plan was not available. Heat, water and electrical paths, pipe loops and airflow are conceptual; no computational simulation or live meter data is connected. Building artwork is supplied design artwork and requires UniKL approval before public publication.</p><p>Sources: supplied UniKL building presentation and architectural tender drawings KD02–KD11 and WS01. Capacity and annual energy figures are reported design figures. 3D model and feature positions are illustrative.</p></details>
+</main><footer>SELL-AR · Version 2 private review prototype · No live data</footer>
+</body></html>
