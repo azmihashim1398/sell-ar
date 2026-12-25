@@ -5,3 +5,20 @@
 .audio-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px}.audio-btn{color:#b5ede4;border:1px solid #688f94;background:transparent;border-radius:6px;padding:8px 11px;font-size:13px;font-weight:700;min-height:40px}.audio-btn:hover{background:#284958}.audio-row span{font-size:11px;color:#d2e6e5;flex:1}
 .hero-visual img{object-fit:contain}.module-visual.tes,.module-visual.bess,.module-visual.integrated{background:#dae7e8}.module-visual.tes img,.module-visual.bess img,.module-visual.integrated img{object-fit:cover;object-position:50% 64%}
 @media(min-width:621px){.module-visual{height:205px}}
+
+/* V3.1 technology catalog */
+.category-toolbar .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1}
+.category-toolbar .filters button{display:flex;gap:8px;align-items:center;justify-content:center;min-height:48px;padding:9px 14px;white-space:nowrap}
+.filter-count{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;border-radius:12px;background:#e4eeec;color:#315c57;font-size:11px;padding:0 5px}
+.filters button[aria-pressed=true] .filter-count{color:#173e38;background:#96dfd0}
+.category-intro{font-weight:650;color:#385d65;font-size:14px;margin:14px 0 3px}.result-count{margin:4px 0 15px}
+.mode-visual{background:#dce7ec}.mode-visual img{object-fit:contain}.legacy-anchor{display:block;position:relative;top:-12px}
+.upcoming{margin-top:26px;border-top:1px solid var(--line);padding-top:21px}.upcoming .section-top h3{margin:0 0 5px;font-size:20px}.upcoming .section-top p{font-size:13px}
+.planned-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.planned-card{border:1px solid #dbe5e3;border-radius:10px;padding:16px;background:#fafbf9}.planned-label{font-size:11px;font-weight:700;color:#6b592f;background:#f1ecda;display:inline-flex;align-items:center;border-radius:5px;padding:5px 8px}.planned-label.deferred{background:#e8edf0;color:#4c6371}.planned-card h3{font-size:17px;margin:10px 0 5px}.planned-card p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}.empty{margin-top:16px}
+@media(max-width:900px){.category-toolbar .filters{flex:1 1 100%}.planned-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.category-toolbar .filters{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}.category-toolbar .filters button{font-size:13px;justify-content:space-between;min-width:0;padding:10px}.planned-grid{grid-template-columns:1fr}.planned-card{padding:14px}.category-intro{font-size:13px}}
+@media(min-width:901px){
+ #stations[data-category="building"] .module-grid,#stations[data-category="sustainability"] .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stations[data-category="building"] .module-visual,#stations[data-category="sustainability"] .module-visual{height:245px}
+ #stations[data-category="building"] .planned-grid,#stations[data-category="energy"] .planned-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
