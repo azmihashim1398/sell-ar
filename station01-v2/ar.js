@@ -1,0 +1,19 @@
+(()=>{const $=id=>document.getElementById(id),scene=$('scene'),anchor=$('anchor'),status=$('status'),start=$('start'),guide=$('guide'),launch=$('launch'),note=$('launch-note');let ready=false,started=false,found=false,viewMode=0,flow=true,timer=null;
+let malay=false;try{malay=localStorage.getItem('sellLang')==='ms'}catch{}
+const tr=(en,ms)=>malay?ms:en;
+if(malay){document.documentElement.lang='ms';document.querySelectorAll('[data-ar-ms]').forEach(e=>e.textContent=e.dataset.arMs);$('view').textContent='Lihat sel suria';$('flow').textContent='Jeda aliran';$('start').textContent='Mula kamera';status.textContent='Memuatkan enjin AR…';note.textContent='Memuatkan pustaka AR…'}
+function setStatus(s,good=false){status.textContent=s;status.classList.toggle('found',good)}
+function fail(msg){clearTimeout(timer);launch.hidden=false;note.textContent=msg;start.disabled=false;start.textContent=tr('Retry camera','Cuba kamera lagi');started=false;ready=false;setStatus(tr('Camera unavailable','Kamera tidak tersedia'));$('view').disabled=$('flow').disabled=true;try{scene.systems['mindar-image-system'].stop()}catch(e){}}
+function loaded(){start.disabled=false;note.textContent=tr('Camera access is requested only when you tap Start.','Akses kamera diminta hanya selepas anda menyentuh Mula.')}
+if(!window.AFRAME||!window.MINDAR){note.textContent='AR libraries could not load. Check that all project files were uploaded.';return}
+if(scene.hasLoaded)loaded();else scene.addEventListener('loaded',loaded,{once:true});
+scene.addEventListener('arReady',()=>{clearTimeout(timer);ready=true;setStatus(tr('Point camera at the printed target','Halakan kamera ke sasaran bercetak'));guide.hidden=false});
+scene.addEventListener('arError',()=>fail('Camera access failed. Allow permission and use Chrome or Safari over HTTPS. Reload if necessary.'));
+anchor.addEventListener('targetFound',()=>{found=true;guide.hidden=true;setStatus(tr('Target found · AR active','Sasaran ditemui · AR aktif'),true);$('view').disabled=$('flow').disabled=false});
+anchor.addEventListener('targetLost',()=>{found=false;guide.hidden=false;setStatus(tr('Target lost · aim at the full artwork','Sasaran hilang · halakan ke keseluruhan imej'));$('view').disabled=$('flow').disabled=true});
+start.addEventListener('click',async()=>{if(started)return;if(!navigator.mediaDevices?.getUserMedia){fail('Camera requires HTTPS (or localhost on a computer). Open the hosted HTTPS page in Chrome or Safari.');return}start.disabled=true;note.textContent=tr('Checking compiled image target…','Memeriksa sasaran imej…');try{const r=await fetch('assets/facade.mind');if(!r.ok||r.headers.get('content-type')?.includes('text/html'))throw Error('Missing compiled target');started=true;launch.hidden=true;setStatus(tr('Starting camera…','Memulakan kamera…'));timer=setTimeout(()=>fail('Camera or tracking setup timed out. Try better lighting, close other camera apps, reload and allow camera access.'),45000);await scene.systems['mindar-image-system'].start()}catch(e){fail('Could not start AR: '+e.message+'. If the compiled target is missing, use compile.html as described in the guide.')}});
+$('view').addEventListener('click',()=>{if(!found)return;viewMode=(viewMode+1)%3;anchor.components['sell-model'].setMode(viewMode);$('view').textContent=(malay?['Lihat sel suria','Lihat lapisan','Lihat fasad bercetak']:['Show solar cells','Show layers','Show printed façade'])[viewMode]});
+$('flow').addEventListener('click',()=>{if(!found)return;flow=!flow;anchor.components['sell-model'].setFlow(flow);$('flow').textContent=flow?tr('Pause flow','Jeda aliran'):tr('Resume flow','Sambung aliran')});
+$('info').addEventListener('click',()=>$('details').showModal());$('close').addEventListener('click',()=>$('details').close());
+window.addEventListener('pagehide',()=>{if(started){try{scene.systems['mindar-image-system'].stop()}catch(e){}}});
+})();
