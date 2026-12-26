@@ -1,0 +1,44 @@
+/* SELL-AR RC2 – isolated shared navigation. No AR scene geometry or engine styling. */
+.sellnav-bar,.sellnav-launch,.sellnav-dropdown,.sellnav-portal{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.sellnav-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;background:#102c3d;border-top:1px solid #35515c;color:white;flex-shrink:0}
+.sellnav-bar a,.sellnav-launch a,.sellnav-dropdown a,.sellnav-portal a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;text-decoration:none;font-size:13px;font-weight:700;line-height:1.2;border-radius:7px;white-space:nowrap}
+.sellnav-bar a{color:#d8efef}
+.sellnav-bar a[aria-current="page"],.sellnav-portal a[aria-current="page"]{background:#8ed9cc;color:#102c3d}
+.sellnav-bar a:hover,.sellnav-bar a:focus-visible{background:#305267;color:white}
+.sellnav-menu{position:relative;flex:none;color:white;font:700 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;z-index:1}
+.sellnav-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 8px;border:1px solid #a7d4d7;border-radius:7px;background:#17394b;color:white;white-space:nowrap;box-sizing:border-box}
+.sellnav-menu summary::-webkit-details-marker{display:none}
+.sellnav-menu[open] summary{background:#90d9ce;color:#102c3d}
+.sellnav-panel{display:block!important;position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:170px;padding:7px;background:white;color:#102c3d;border:1px solid #d5e5e6;border-radius:10px;box-shadow:0 6px 22px #031d3260;text-align:left;box-sizing:border-box}
+.sellnav-right .sellnav-panel{left:auto;right:0;transform:none}
+.sellnav-caption{display:block;font-size:11px;color:#54717c;padding:5px 7px;overflow-wrap:anywhere}
+.sellnav-dropdown{display:grid;gap:2px}
+.sellnav-dropdown a{justify-content:flex-start;display:flex;color:#102c3d!important}
+.sellnav-dropdown a:hover,.sellnav-dropdown a:focus-visible{background:#d8f0ec}
+.sellnav-launch{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:0 0 5px;margin:0 0 8px;border-bottom:1px solid #d8e6e7}
+.sellnav-launch a{padding:4px 11px;min-height:36px;color:#126f67!important;display:inline-flex!important}
+.sellnav-launch a:hover,.sellnav-launch a:focus-visible{background:#e1f3ef}
+.sellnav-launch-card{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
+.sellnav-menu summary:focus-visible,.sellnav-bar a:focus-visible,.sellnav-launch a:focus-visible,.sellnav-dropdown a:focus-visible,.sellnav-portal a:focus-visible{outline:2px solid #41b7a9;outline-offset:2px}
+#main-link[hidden]{display:none!important}
+.ar-top .sellnav-menu{margin-left:auto}
+.ar-top .sellnav-menu .sellnav-panel{display:block!important}
+.ar-top .sellnav-menu .sellnav-panel span{display:block}
+.ar-v2.immersive .sellnav-menu{display:none!important}
+@media(max-width:600px){
+ .sellnav-bar{gap:4px;justify-content:space-evenly;padding:4px 8px}
+ .sellnav-bar a{flex:1;padding:7px 9px;min-height:40px}
+ .ar-top .sellnav-menu summary,.top .sellnav-menu summary,.ar-v2 .sellnav-menu summary{padding:5px 6px;font-size:12px}
+ .ar-top .sellnav-menu~div{min-width:0}
+ .ar-top div:not(.sellnav-panel){min-width:0}
+ .ar-v2 header .brand{min-width:0}
+ .ar-v2 header .brand small{font-size:10px}
+ .ar-v2 header .ar-exit{font-size:11px;white-space:nowrap}
+ .ar-v2 header .sellnav-menu{flex:none}
+ .header-inner .sellnav-portal{gap:4px;justify-content:space-between}
+ .header-inner .sellnav-portal a{padding:6px 9px;font-size:12px;min-height:36px}
+}
+@media print{.sellnav-bar,.sellnav-menu,.sellnav-launch,.sellnav-portal{display:none!important}}
+/* Raise the header only while its menu is open so the tracking status
+   cannot cover a destination link. Launch overlays and dialogs stay above it. */
+.ar-top:has(.sellnav-menu[open]),.ar-header:has(.sellnav-menu[open]){z-index:8}
