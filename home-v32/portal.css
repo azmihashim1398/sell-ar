@@ -32,3 +32,13 @@
 .subview:last-child{border-bottom:0}
 .subactions{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px}
 .subactions a{color:#0d776f;font-weight:650;text-decoration:underline}
+
+/* Genuine site photography. Keep the photo ahead of copy on narrow screens. */
+.hero-visual.real-photo{background:#102b3b}
+.hero-visual.real-photo img{object-fit:cover;object-position:50% 50%}
+.module-visual.real-photo img{object-fit:cover}
+.module-visual.tower img{object-position:50% 73%}
+.module-visual.tabs-photo img{object-position:50% 55%}
+.photo-credit{margin:10px 0 0}
+@media(min-width:901px){.hero{grid-template-columns:.94fr 1.06fr}}
+@media(max-width:620px){.hero-visual.real-photo{order:-1}.hero-visual.real-photo img{height:auto;aspect-ratio:1280/741;object-fit:contain}.hero-visual figcaption{font-size:10px}}

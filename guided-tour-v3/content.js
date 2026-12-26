@@ -56,11 +56,11 @@ window.TOUR_CONTENT = {
         "Introduction",
         "Pengenalan"
       ],
-      "image": "assets/building-render.png",
+      "image": "../home-v32/assets/photos/sell-pv-facade.jpg",
       "photo": true,
       "caption": [
-        "Design rendering supplied in the UniKL project materials",
-        "Visual reka bentuk daripada bahan projek UniKL"
+        "Actual SELL building and printed PV sign · UniKL project brochure",
+        "Bangunan SELL sebenar dan papan tanda PV bercetak · Brosur projek UniKL"
       ],
       "lead": [
         "A living laboratory for sustainable energy. The building combines passive design, efficient cooling and on-site renewable generation.",
@@ -141,10 +141,10 @@ window.TOUR_CONTENT = {
         "Passive design",
         "Reka bentuk pasif"
       ],
-      "image": "assets/model.png",
+      "image": "../home-v32/assets/photos/sell-exterior.png",
       "caption": [
-        "Drawing-based SELL-AR building model",
-        "Model bangunan SELL-AR berdasarkan lukisan"
+        "Actual building · raised canopy, glazing and shaded openings",
+        "Bangunan sebenar · kanopi tinggi, kaca dan bukaan berteduh"
       ],
       "lead": [
         "Daylight, shading and ventilation can reduce the need for electric lighting and cooling. The raised PV canopy also shelters the upper terrace.",
@@ -227,7 +227,8 @@ window.TOUR_CONTENT = {
       "source": [
         "UniKL elevations and wall section WS01; roof section KD08. Activity values are hypothetical, not building specifications.",
         "Fasad UniKL dan keratan dinding WS01; keratan bumbung KD08. Nilai aktiviti ialah hipotesis, bukan spesifikasi bangunan."
-      ]
+      ],
+      "photo": true
     },
     {
       "title": [
@@ -238,10 +239,10 @@ window.TOUR_CONTENT = {
         "TABS cooling",
         "Penyejukan TABS"
       ],
-      "image": "assets/tabs.png",
+      "image": "../home-v32/assets/photos/sell-tabs-construction.png",
       "caption": [
-        "Existing Station 02 teaching model; pipe layout is illustrative",
-        "Model pembelajaran Stesen 02; susun atur paip ialah ilustrasi"
+        "Actual construction photograph · slab cooling pipes from the UniKL presentation",
+        "Foto pembinaan sebenar · paip penyejukan papak daripada pembentangan UniKL"
       ],
       "lead": [
         "Thermally Activated Building Systems (TABS) circulate cooled water through pipes embedded in the concrete slab. Heat moves from occupied rooms to the slab and into the water.",
@@ -337,7 +338,8 @@ window.TOUR_CONTENT = {
       "source": [
         "UniKL presentation and Station 02 construction-photo target. Flow and temperature inputs are illustrative; not operating data or recommendations.",
         "Pembentangan UniKL dan sasaran foto pembinaan Stesen 02. Input aliran dan suhu adalah ilustrasi; bukan data operasi atau cadangan tetapan."
-      ]
+      ],
+      "photo": true
     },
     {
       "title": [
@@ -348,10 +350,10 @@ window.TOUR_CONTENT = {
         "Solar PV",
         "PV suria"
       ],
-      "image": "assets/pv-systems.png",
+      "image": "../home-v32/assets/photos/sell-pv-facade.jpg",
       "caption": [
-        "Supplied UniKL brochure: the three PV installations, design specifications",
-        "Brosur UniKL: tiga pemasangan PV, spesifikasi reka bentuk"
+        "Actual printed PV façade and vertical BIPV · UniKL project brochure",
+        "Fasad PV bercetak dan BIPV menegak sebenar · Brosur projek UniKL"
       ],
       "lead": [
         "The raised roof canopy, printed solar sign and semi-transparent staircase façade generate renewable electricity. The three capacities add to 181 kWp; 495 modules are reported in the project design.",
@@ -461,7 +463,8 @@ window.TOUR_CONTENT = {
       "source": [
         "UniKL brochure The 1st NET ZERO+ BUILDING_LATEST III, p. 2; KD08/KD11; drawing-based model. Capacities are documented design values; no measured generation.",
         "Brosur UniKL The 1st NET ZERO+ BUILDING_LATEST III, ms. 2; KD08/KD11; model berdasarkan lukisan. Kapasiti ialah nilai reka bentuk; tiada penjanaan terukur."
-      ]
+      ],
+      "photo": true
     },
     {
       "title": [
@@ -668,10 +671,10 @@ window.TOUR_CONTENT = {
         "Energy balance",
         "Imbangan tenaga"
       ],
-      "image": "assets/model.png",
+      "image": "../home-v32/assets/photos/sell-roof-construction.jpg",
       "caption": [
-        "Existing drawing-based SELL-AR model",
-        "Model SELL-AR sedia ada berdasarkan lukisan"
+        "Aerial photograph from supplied video · construction stage; not operating data",
+        "Foto udara daripada video yang dibekalkan · peringkat pembinaan; bukan data operasi"
       ],
       "lead": [
         "The reported annual design generation is higher than the estimated annual electricity consumption. This is a design target, not proof of actual net-zero operation.",
@@ -741,7 +744,8 @@ window.TOUR_CONTENT = {
       "source": [
         "Reported design estimates from the UniKL project presentation: 220 MWh/year generation and 106 MWh/year consumption. No verified meter data or live BMS integration.",
         "Anggaran reka bentuk dalam pembentangan UniKL: penjanaan 220 MWj/tahun dan penggunaan 106 MWj/tahun. Tiada data meter sah atau integrasi BMS langsung."
-      ]
+      ],
+      "photo": true
     }
   ],
   "questions": [
