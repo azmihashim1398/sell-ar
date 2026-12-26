@@ -1,0 +1,73 @@
+/* SELL–AR: official UniKL identity, scoped to non-camera page additions. */
+#sell-institution-masthead,#sell-institution-footer{
+ box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ font-weight:400;font-style:normal;letter-spacing:normal;line-height:1.5;
+}
+#sell-institution-masthead{
+ background:#fff;color:#152e41;border:0;border-bottom:1px solid #dce6e9;
+}
+#sell-institution-masthead .sell-inst-inner{
+ display:flex;align-items:center;justify-content:flex-start;max-width:1200px;
+ margin:0 auto;padding:9px 24px;min-height:69px;box-sizing:border-box;
+}
+#sell-institution-masthead a.sell-inst-logo-link{
+ display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;
+ border:0;background:transparent;box-shadow:none;border-radius:0;text-decoration:none;
+}
+#sell-institution-masthead img.sell-inst-logo{
+ display:block;width:128px;height:auto;max-width:100%;margin:0;padding:0;
+ border:0;border-radius:0;background:transparent;object-fit:contain;box-shadow:none;
+}
+#sell-institution-footer{
+ background:#102d42;color:#e3edf0;border:0;border-top:1px solid #ffffff24;
+}
+#sell-institution-footer .sell-inst-inner{
+ box-sizing:border-box;max-width:1200px;margin:0 auto;padding:24px 24px 26px;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 56px;
+ text-align:left;
+}
+#sell-institution-footer .sell-inst-block{min-width:0;display:block;margin:0;padding:0}
+#sell-institution-footer .sell-inst-heading{
+ color:#fff;font-size:15px;font-weight:740;line-height:1.35;margin:0 0 10px;
+ letter-spacing:0;text-transform:none;
+}
+#sell-institution-footer address{
+ font-style:normal;font-size:13px;line-height:1.6;color:#d4e4e7;margin:0;padding:0;
+}
+#sell-institution-footer .sell-inst-registration{
+ font-size:12px;line-height:1.45;color:#b8cbd1;margin:12px 0 0;padding:0;
+}
+#sell-institution-footer .sell-inst-contact{
+ display:grid;gap:9px;font-size:13px;margin:0;padding:0;line-height:1.45;
+}
+#sell-institution-footer .sell-inst-row{
+ display:grid;grid-template-columns:minmax(98px,0.75fr) minmax(0,1.25fr);gap:5px 14px;
+ align-items:baseline;margin:0;padding:0;
+}
+#sell-institution-footer .sell-inst-label{color:#b8cbd1;font-size:12px;line-height:1.4}
+#sell-institution-footer a.sell-inst-value{
+ color:#e3edf0;text-decoration:underline;text-decoration-color:#a6c6ca;
+ text-underline-offset:3px;overflow-wrap:anywhere;word-break:normal;
+ font-size:13px;font-weight:500;margin:0;padding:0;border:0;background:transparent;
+}
+#sell-institution-footer a.sell-inst-value:hover{color:#89e3bf}
+#sell-institution-footer span.sell-inst-value{color:#e3edf0;font-size:13px;overflow-wrap:anywhere}
+#sell-institution-masthead a:focus-visible,#sell-institution-footer a:focus-visible{
+ outline:3px solid #e6aa32;outline-offset:3px;
+}
+@media(max-width:680px){
+ #sell-institution-masthead .sell-inst-inner{justify-content:center;padding:6px 15px;min-height:56px}
+ #sell-institution-masthead img.sell-inst-logo{width:110px}
+ #sell-institution-footer .sell-inst-inner{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 18px 26px}
+ #sell-institution-footer .sell-inst-row{grid-template-columns:minmax(95px,.8fr) minmax(0,1.2fr);gap:5px 10px}
+}
+@media(max-width:360px){
+ #sell-institution-footer .sell-inst-row{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media print{
+ #sell-institution-masthead{border-bottom:1px solid #aaa}
+ #sell-institution-masthead .sell-inst-inner{padding:4px 0;min-height:0}
+ #sell-institution-masthead img.sell-inst-logo{width:100px}
+ #sell-institution-footer{display:none!important}
+}
