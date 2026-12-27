@@ -1,0 +1,5 @@
+.season {padding:12px 0 4px;border-top:1px solid #dbe6e8;margin-top:10px}.season input{font:inherit;color:#102d42;padding:8px 10px;border:1px solid #b8cbd0;border-radius:8px;background:#fff;max-width:100%;margin:7px 0}.heat-key{margin:10px 0;font-size:.85rem;color:#37566a}.heat-gradient{height:12px;border-radius:5px;background:linear-gradient(90deg,#1649c2,#06b6d4,#22c55e,#facc15,#ef4444);margin:6px 0}.activity li{margin:8px 0}.ar-page .season{padding:4px 0;margin-top:4px}.ar-page .season input{padding:4px 8px;margin:2px 0}.ar-page .season .controls{margin:3px 0}.ar-page .ar-bottom{max-height:58vh;overflow:auto}.stage {min-height:340px}.stage a-scene{width:100%;height:100%}
+/* Four physical arrays plus all-arrays focus. */
+.four,.ar-bottom .four{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.four,.ar-bottom .four{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.site-note{font-size:.83rem;line-height:1.5;padding:10px 12px;background:#e8f3f2;border-radius:8px;color:#244c53;margin:7px 0 12px}
