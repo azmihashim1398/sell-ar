@@ -1,0 +1,19 @@
+/* AR09 actual equipment photographs — normal station page only */
+.room-overview{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.bess-photo-panel figure{margin:0;min-width:0}
+.bess-photo-panel figure a{display:block;border-radius:10px;overflow:hidden;background:#e9efef}
+.bess-photo-panel img{display:block;width:100%;height:auto}
+.room-hero img{max-height:440px;object-fit:contain}
+.bess-photo-panel figcaption{font-size:13px;color:var(--muted);line-height:1.45;padding:8px 1px}
+.bess-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.bess-specs div{padding:12px;background:#eef5f4;border-radius:9px}
+.bess-specs strong{display:block;font-size:clamp(19px,2.3vw,26px);line-height:1.2;letter-spacing:-.02em;color:var(--ink,#173447)}
+.bess-specs span{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:5px}
+.room-safety{font-size:13px;padding:10px 12px;background:#eef5f4;border-left:3px solid var(--teal);border-radius:4px}
+.gallery-title{margin:20px 0 10px}
+.bess-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bess-gallery img{height:clamp(180px,22vw,280px);object-fit:contain}
+.bess-gallery figcaption b,.bess-gallery figcaption span{display:block}
+.bess-gallery figcaption b{font-size:15px;color:#173447}
+.bess-photo-panel a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:700px){.room-overview{grid-template-columns:1fr;gap:12px}.room-hero img{max-height:420px}.bess-gallery{grid-template-columns:1fr;gap:14px}.bess-gallery img{height:auto;max-height:350px}.bess-specs div{padding:10px}}

@@ -475,10 +475,11 @@ window.TOUR_CONTENT = {
         "Energy storage",
         "Simpanan tenaga"
       ],
-      "image": "assets/integrated.png",
+      "image": "../ar09/assets/photos/battery-modules.webp",
+      "photo": true,
       "caption": [
-        "Conceptual integrated energy model · no live BMS data",
-        "Model tenaga bersepadu konseptual · tiada data BMS langsung"
+        "Actual Pylontech battery modules · First-floor battery room",
+        "Modul bateri Pylontech sebenar · Bilik bateri tingkat satu"
       ],
       "lead": [
         "Solar electricity is available mainly during the day. Batteries store electrical energy; insulated chilled-water tanks store cooling energy. Coordinating generation, demand and storage can shift when energy is used.",
@@ -538,8 +539,8 @@ window.TOUR_CONTENT = {
             "Penyimpanan Tenaga Bateri"
           ],
           "text": [
-            "Observe battery state of charge and energy flow.",
-            "Perhatikan keadaan cas bateri dan aliran tenaga."
+            "See the first-floor battery room photographs, then explore simulated battery state of charge and energy flow.",
+            "Lihat foto bilik bateri tingkat satu, kemudian terokai simulasi keadaan cas bateri dan aliran tenaga."
           ],
           "model": "../ar09/",
           "ar": "../ar09/ar.html",
@@ -573,8 +574,8 @@ window.TOUR_CONTENT = {
         }
       ],
       "source": [
-        "UniKL Akram presentation, energy systems diagram, PDF p. 4; latest brochure p. 2. Design capacities, no live BMS or storage performance.",
-        "Pembentangan Akram UniKL, rajah sistem tenaga, PDF ms. 4; brosur terkini ms. 2. Kapasiti reka bentuk, tiada BMS langsung atau prestasi simpanan."
+        "UniKL Akram presentation, energy systems diagram, PDF p. 4; latest brochure p. 2. Design capacities, no live BMS or storage performance. Battery room photograph supplied by the SELL project team.",
+        "Pembentangan Akram UniKL, rajah sistem tenaga, PDF ms. 4; brosur terkini ms. 2. Kapasiti reka bentuk, tiada BMS langsung atau prestasi simpanan. Foto bilik bateri dibekalkan oleh pasukan projek SELL."
       ]
     },
     {
