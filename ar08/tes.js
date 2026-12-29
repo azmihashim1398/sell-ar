@@ -36,6 +36,21 @@ function bind(){
  if($('plus'))$('plus').onclick=()=>{zoom=Math.min(1.6,zoom*1.13);modelTransform()};
  if($('minus'))$('minus').onclick=()=>{zoom=Math.max(.55,zoom/1.13);modelTransform()};
  if($('reset'))$('reset').onclick=()=>{zoom=1;rotation=Number(model.dataset.rotation)||0;modelTransform()};
+ const gs=$('model-gesture-surface'),isAR=document.body.classList.contains('ar-page'),qr=$('quick-reset');
+ if(gs&&window.SELLGestures){
+  const control=SELLGestures.attach(gs,{enabled:()=>!isAR||tracked,rotate:d=>{rotation+=d;modelTransform()},zoom:f=>{zoom=Math.max(0.55,Math.min(1.6,zoom*f));modelTransform()},reset:()=>$('reset').click()});
+  if(qr)qr.onclick=()=>$('reset').click();
+  if(isAR){
+   const anchor=$('anchor');
+   const availability=found=>{if(!found)control.clear();gs.setAttribute('aria-disabled',String(!found));gs.tabIndex=found?0:-1;if(qr)qr.disabled=!found};
+   availability(false);
+   anchor?.addEventListener('targetFound',()=>availability(true));
+   anchor?.addEventListener('targetLost',()=>availability(false));
+   // Stopping the camera may not emit targetLost.
+   for(const id of ['stop','stop-camera'])$(id)?.addEventListener('click',()=>availability(false));
+  }
+ }
+ 
  model.addEventListener('loaded',modelTransform,{once:true});if(model.hasLoaded)modelTransform();
  sync();
 }
