@@ -15,7 +15,22 @@ function bind(){model=$('model');rotation=+model.dataset.rotation;model.addEvent
  keys.forEach(k=>$(k).addEventListener('input',()=>{cfg[k]=+$(k).value;preset='custom';sync()}));
  document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;rotation=mode==='layers'?-52:mode==='daylight'?-32:+model.dataset.rotation;move();sync()});
  document.querySelectorAll('[data-preset]').forEach(x=>x.onclick=()=>{cfg={...E.presets[x.dataset.preset]};preset=x.dataset.preset;sync()});
- $('motion').onclick=()=>{motion=!motion;sync()};$('left').onclick=()=>{rotation-=20;move()};$('right').onclick=()=>{rotation+=20;move()};$('minus').onclick=()=>{zoom=Math.max(.5,zoom/1.15);move()};$('plus').onclick=()=>{zoom=Math.min(1.8,zoom*1.15);move()};$('reset').onclick=()=>{zoom=1;rotation=mode==='layers'?-52:mode==='daylight'?-32:+model.dataset.rotation;move()};sync()}
+ $('motion').onclick=()=>{motion=!motion;sync()};$('left').onclick=()=>{rotation-=20;move()};$('right').onclick=()=>{rotation+=20;move()};$('minus').onclick=()=>{zoom=Math.max(.5,zoom/1.15);move()};$('plus').onclick=()=>{zoom=Math.min(1.8,zoom*1.15);move()};$('reset').onclick=()=>{zoom=1;rotation=mode==='layers'?-52:mode==='daylight'?-32:+model.dataset.rotation;move()};
+ const gs=$('model-gesture-surface'),isAR=document.body.classList.contains('ar-page'),qr=$('quick-reset');
+ if(gs&&window.SELLGestures){
+  const control=SELLGestures.attach(gs,{enabled:()=>!isAR||tracking,rotate:d=>{rotation+=d;move()},zoom:f=>{zoom=Math.max(0.5,Math.min(1.8,zoom*f));move()},reset:()=>$('reset').click()});
+  if(qr)qr.onclick=()=>$('reset').click();
+  if(isAR){
+   const anchor=$('anchor');
+   const availability=found=>{if(!found)control.clear();gs.setAttribute('aria-disabled',String(!found));gs.tabIndex=found?0:-1;if(qr)qr.disabled=!found};
+   availability(false);
+   anchor?.addEventListener('targetFound',()=>availability(true));
+   anchor?.addEventListener('targetLost',()=>availability(false));
+   // Stopping the camera may not emit targetLost.
+   for(const id of ['stop','stop-camera'])$(id)?.addEventListener('click',()=>availability(false));
+  }
+ }
+ sync()}
 const v=(x,y,z)=>new THREE.Vector3(x,z,-y);
 if(window.AFRAME)AFRAME.registerComponent('pv-model',{
  init(){component=this;this.ready=false;this.fx=new THREE.Group();this.el.object3D.add(this.fx);this.dots=[];this.sun=[];this.light=[];this.labels=[];
