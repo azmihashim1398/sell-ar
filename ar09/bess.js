@@ -45,6 +45,21 @@ function bind(){
  $('cut').onclick=()=>{cut=!cut;sync()};$('pause').onclick=()=>{playing=!playing;sync()};$('reset-soc').onclick=()=>{soc=60;elapsed=0;sync()};
  for(const [id,d] of [['left',-20],['right',20]])$(id).onclick=()=>{rotation+=d;transform()};
  $('plus').onclick=()=>{zoom=Math.min(1.65,zoom*1.14);transform()};$('minus').onclick=()=>{zoom=Math.max(.5,zoom/1.14);transform()};$('reset').onclick=()=>{zoom=1;rotation=+model.dataset.rotation||0;transform()};
+ const gs=$('model-gesture-surface'),isAR=document.body.classList.contains('ar-page'),qr=$('quick-reset');
+ if(gs&&window.SELLGestures){
+  const control=SELLGestures.attach(gs,{enabled:()=>!isAR||tracked,rotate:d=>{rotation+=d;transform()},zoom:f=>{zoom=Math.max(0.5,Math.min(1.65,zoom*f));transform()},reset:()=>$('reset').click()});
+  if(qr)qr.onclick=()=>$('reset').click();
+  if(isAR){
+   const anchor=$('anchor');
+   const availability=found=>{if(!found)control.clear();gs.setAttribute('aria-disabled',String(!found));gs.tabIndex=found?0:-1;if(qr)qr.disabled=!found};
+   availability(false);
+   anchor?.addEventListener('targetFound',()=>availability(true));
+   anchor?.addEventListener('targetLost',()=>availability(false));
+   // Stopping the camera may not emit targetLost.
+   for(const id of ['stop','stop-camera'])$(id)?.addEventListener('click',()=>availability(false));
+  }
+ }
+ 
  if($('pv-slider'))$('pv-slider').oninput=()=>{available=+$('pv-slider').value;meter()};if($('load-slider'))$('load-slider').oninput=()=>{load=+$('load-slider').value;meter()};
  model.addEventListener('loaded',transform,{once:true});if(model.hasLoaded)transform();sync();
 }
