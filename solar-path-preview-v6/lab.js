@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),E=window.SolarEngine,keys=Object.keys(E.defaults),A=E.arrays;let cfg={...E.defaults},sim=E.simulate(cfg),idx=156,focus='all',preset='clear',motion=true,playing=false,tracking=false,chartMode='specific',zoom=1,rotation=0,base=1,model,comp,clock=0,phase=0;
+const $=id=>document.getElementById(id),E=window.SolarEngine,keys=Object.keys(E.defaults),A=E.arrays;let cfg={...E.defaults},sim=E.simulate(cfg),idx=156,focus='all',preset='clear',motion=true,playing=false,tracking=false,chartMode='specific',zoom=1,rotation=0,base=1,model,comp,gestures,clock=0,phase=0;
 const set=(id,x)=>{if($(id))$(id).textContent=x},fmt=(x,d=0)=>x.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}),hour=i=>String(Math.floor(i/12)).padStart(2,'0')+':'+String(i%12*5).padStart(2,'0'),date=n=>new Date(Date.UTC(2025,0,n)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
 const labels={day:'',cloud:'%',ambient:'°C',roofAz:'°',printedAz:'°',verticalNEAz:'°',verticalWAz:'°',roofTilt:'°',eff:'%',albedo:'%',noct:'°C'};
 const focusText={all:'Four arrays under the same simulated weather. Compare absolute power and capacity-normalised yield.',roof:'Canopy: 167.6 kWp · 453 modules · 950 m². Low tilt and large installed capacity drive its absolute energy contribution.',printed:'Printed façade: 4.5 kWp · 18 modules · 45 m². The supplied artwork is a design reference; vertical orientation changes irradiance throughout the day.',verticalNE:'Tower 1: northeast-facing vertical BIPV, nominal 45° (pending field verification), 12 modules; provisional 4.45 kWp. Compare its morning irradiance with the west tower.',verticalW:'Tower 2: west-facing vertical BIPV, nominal 270°, 12 modules; provisional 4.45 kWp. Compare its afternoon irradiance with the northeast tower.'};
@@ -24,6 +24,12 @@ function sync(){const r=sim.rows[idx];set('time-label',hour(idx));if($('time'))$
 }
 function recalc(){sim=E.simulate(cfg);sync()}
 function move(){if(!model)return;model.object3D.scale.setScalar(base*zoom);model.object3D.rotation.y=rotation*Math.PI/180}
+function bindGestures(){
+ const surface=$('model-gesture-surface'),ar=document.body.classList.contains('ar-page'),quick=$('quick-reset');
+ if(!surface||!window.SELLGestures)return;
+ gestures=SELLGestures.attach(surface,{enabled:()=>!ar||tracking,rotate:delta=>{rotation+=delta;move()},zoom:factor=>{zoom=Math.max(.5,Math.min(1.65,zoom*factor));move()},reset:()=>$('reset').click()});
+ if(quick)quick.onclick=()=>$('reset').click();
+}
 function jump(i){idx=Math.round(Math.max(0,Math.min(287,i)));clock=0;sync()}
 function bind(){model=$('model');base=+model.dataset.scale;rotation=+model.dataset.rotation;if(!document.body.classList.contains('ar-page')){const q=new URLSearchParams(location.search),view={north:-143,east:-53,south:37,west:127,northeast:-98,southeast:-8,southwest:82};if(Object.hasOwn(view,q.get('view')))rotation=view[q.get('view')];if(A.some(a=>a.id===q.get('array')))focus=q.get('array')}model.addEventListener('loaded',move,{once:true});if(model.hasLoaded)move();
  keys.forEach(k=>$(k)?.addEventListener('input',()=>{cfg[k]=+$(k).value;preset='custom';recalc()}));
@@ -36,7 +42,7 @@ function bind(){model=$('model');base=+model.dataset.scale;rotation=+model.datas
  $('time').oninput=()=>{playing=false;jump(+$('time').value)};$('morning').onclick=()=>{playing=false;jump(108)};$('noon').onclick=()=>{playing=false;jump(156)};$('afternoon').onclick=()=>{playing=false;jump(204)};
  $('play').onclick=()=>{if(idx===287&&!playing)idx=0;playing=!playing;clock=0;sync()};$('motion').onclick=()=>{motion=!motion;sync()};
  $('left').onclick=()=>{rotation-=18;move()};$('right').onclick=()=>{rotation+=18;move()};$('minus').onclick=()=>{zoom=Math.max(.5,zoom/1.12);move()};$('plus').onclick=()=>{zoom=Math.min(1.65,zoom*1.12);move()};$('reset').onclick=()=>{rotation=+model.dataset.rotation;zoom=1;move()};$('reset-inputs').onclick=()=>{cfg={...E.defaults};preset='clear';playing=false;recalc()};
- if($('chart')&&window.ResizeObserver)new ResizeObserver(chart).observe($('chart'));sync();
+ bindGestures();if($('chart')&&window.ResizeObserver)new ResizeObserver(chart).observe($('chart'));sync();
 }
 const T=window.THREE;
 if(window.AFRAME)AFRAME.registerComponent('solar-lab',{
@@ -72,5 +78,10 @@ if(window.AFRAME)AFRAME.registerComponent('solar-lab',{
 });
 function targetsLength(id){return id==='roof'?6:3}
 setInterval(()=>{if(playing&&!document.hidden){if(idx<287){idx++;sync()}else{playing=false;sync()}}},135);
-window.LAB={setTracking:x=>tracking=!!x,state:()=>({cfg,focus,idx,playing,motion,chartMode,sim})};document.addEventListener('DOMContentLoaded',bind);
+window.LAB={setTracking:x=>{
+ tracking=!!x;if(!tracking)gestures?.clear();
+ const surface=$('model-gesture-surface'),quick=$('quick-reset');
+ if(surface){surface.setAttribute('aria-disabled',String(!tracking));surface.tabIndex=tracking?0:-1}
+ if(quick)quick.disabled=!tracking;
+ },state:()=>({cfg,focus,idx,playing,motion,chartMode,sim})};document.addEventListener('DOMContentLoaded',bind);
 })();
