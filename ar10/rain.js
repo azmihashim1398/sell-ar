@@ -26,6 +26,21 @@ function bind(){model=$('model');baseScale=+model.dataset.scale||1;rotation=+mod
  $('play').onclick=()=>{if(idx===287&&!playing)idx=0;playing=!playing;clock=0;sync()};
  $('cut').onclick=()=>{cut=!cut;sync()};$('motion').onclick=()=>{motion=!motion;sync()};
  $('left').onclick=()=>{rotation-=20;move()};$('right').onclick=()=>{rotation+=20;move()};$('plus').onclick=()=>{zoom=Math.min(1.65,zoom*1.13);move()};$('minus').onclick=()=>{zoom=Math.max(.5,zoom/1.13);move()};$('reset').onclick=()=>{rotation=+model.dataset.rotation||0;zoom=1;move()};
+ const gs=$('model-gesture-surface'),isAR=document.body.classList.contains('ar-page'),qr=$('quick-reset');
+ if(gs&&window.SELLGestures){
+  const control=SELLGestures.attach(gs,{enabled:()=>!isAR||tracking,rotate:d=>{rotation+=d;move()},zoom:f=>{zoom=Math.max(0.5,Math.min(1.65,zoom*f));move()},reset:()=>$('reset').click()});
+  if(qr)qr.onclick=()=>$('reset').click();
+  if(isAR){
+   const anchor=$('anchor');
+   const availability=found=>{if(!found)control.clear();gs.setAttribute('aria-disabled',String(!found));gs.tabIndex=found?0:-1;if(qr)qr.disabled=!found};
+   availability(false);
+   anchor?.addEventListener('targetFound',()=>availability(true));
+   anchor?.addEventListener('targetLost',()=>availability(false));
+   // Stopping the camera may not emit targetLost.
+   for(const id of ['stop','stop-camera'])$(id)?.addEventListener('click',()=>availability(false));
+  }
+ }
+ 
  if($('chart')&&window.ResizeObserver)new ResizeObserver(chart).observe($('chart'));sync();
 }
 const v=(x,y,z)=>new THREE.Vector3(x,z,-y);
