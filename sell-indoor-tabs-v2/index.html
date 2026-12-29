@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102c3b"><title>SELL-AR Indoor | TABS X-ray</title><link rel="stylesheet" href="style.css?v=2.0"></head><body>
+<header><div class="brand">UniKL BMI <span> / </span> SELL–AR</div><a href="../home-v32/">Visitor portal ↗</a></header>
+<main><div class="intro"><div class="eyebrow">SUSTAINABLE ENERGY LIVING LAB · FIRST FLOOR</div><h1>Indoor TABS X-ray</h1><p>Sustainable Energy Lab <span class="dot">•</span> Construction &amp; operation</p></div>
+<section class="viewer" id="viewer"><div class="viewerhead"><h2>Ceiling observation</h2><span id="status">Site photo · preview</span></div>
+<div class="modebar" role="group" aria-label="Visualisation mode"><button data-mode="xray" class="selected">X-ray</button><button data-mode="flow">Water flow</button><button data-mode="thermal">Thermal</button><button data-mode="construction">Construction 2023</button><button data-mode="model">3D slab</button><button data-mode="section">Section</button></div>
+<div id="camera-slot"><div id="camera-workspace" class="camera-workspace">
+<div class="camera-quick"><button class="primary" id="start">Start rear camera</button><button id="align">Align model</button><button id="freeze-align" disabled>Freeze &amp; align</button></div>
+<div class="stage" id="stage"><canvas id="view" aria-label="Photo or live camera with projected TABS pipe layout"></canvas><video id="camera" playsinline muted hidden></video><div class="tag" id="tag">Actual lab photo · design overlay</div></div>
+<div class="camera-secondary"><button id="freeze" disabled>Freeze view</button><button id="photo">Site photo</button><button id="save">Save image</button></div>
+<div id="calibration" hidden>
+<div class="align-heading"><div><h3>Align to ceiling lights</h3><span id="align-source">Site photo</span></div><button id="cancel" aria-label="Cancel alignment">Cancel</button></div>
+<p id="instructions">Face the south windows. Tap the centre of each light using the order below.</p>
+<div class="align-steps" aria-hidden="true"><span data-step="0">1 · Near L</span><span data-step="1">2 · Near R</span><span data-step="2">3 · Far R</span><span data-step="3">4 · Far L</span></div>
+<div class="align-guide" id="guide" role="status" aria-live="polite"></div>
+<div class="calbuttons"><button id="undo" disabled>Undo</button><button id="reset">Start over</button><button id="apply" class="primary" disabled>Apply alignment</button></div>
+<button id="freeze-during" class="freeze-during" hidden>Freeze this view &amp; align</button>
+</div>
+</div></div>
+<div id="construction-controls" class="construction-controls" hidden>
+<div class="v2-head"><div><strong id="archive-title"></strong><small id="archive-view"></small></div><button id="archive-toggle" aria-pressed="true">Hide labels</button></div>
+<div class="archive-nav"><button id="archive-prev" aria-label="Previous photo">‹</button><select id="archive-select" aria-label="Choose construction photo"></select><button id="archive-next" aria-label="Next photo">›</button></div>
+<div id="archive-points" class="archive-points"></div>
+<p id="archive-caption" class="archive-caption" aria-live="polite"></p>
+<p class="note">Actual construction photographs of the slab serving the first-floor labs. Not registered to this specific room.</p>
+</div>
+<div id="model-controls" class="construction-controls" hidden>
+<div class="v2-head"><div><strong>Interactive slab model</strong><small>Drag to rotate · pinch or scroll to zoom</small></div><button id="model-reset">Reset view</button></div>
+<div class="model-modes"><button id="model-build" class="selected">Construction</button><button id="model-run">Operation</button></div>
+<div class="controlrow"><label for="explode">Separate layers <b id="explode-value">70%</b></label><input id="explode" type="range" min="0" max="100" value="70"></div>
+<div class="layer-options"><label><input type="checkbox" id="layer-concrete" checked> <i style="background:#8ca0ab"></i> Concrete · 150 mm</label><label><input type="checkbox" id="layer-rebar" checked> <i style="background:#b86044"></i> Reinforcement</label><label><input type="checkbox" id="layer-pipes" checked> <i style="background:#f6f7f5"></i> Pipes &amp; manifold</label><label><input type="checkbox" id="layer-finish" checked> <i style="background:#dce7ea"></i> Tile / screed</label><label><input type="checkbox" id="layer-form" checked> <i style="background:#a87c50"></i> Formwork</label></div>
+<p class="note">Design-based room model. Separation and pipe/rebar thickness exaggerated for learning; the formwork is temporary and is not present in the finished building. Reinforcement spacing is illustrative.</p>
+</div>
+<div class="legend" id="legend"><span><i class="cold"></i> 14°C supply</span><span><i class="warm"></i> 19°C return</span><span><i class="thermal"></i> Simulated slab cooling</span></div>
+
+<div id="flow-controls" class="flow-controls" hidden>
+<div class="flow-head"><div><strong id="focus-label">Circuit 1</strong><span id="flow-state">Circulation ON</span></div><button id="flow-pause">Pause arrows</button></div>
+<div class="flow-choice" role="group" aria-label="Focus on one TABS circuit"><button data-circuit="0" class="selected" aria-pressed="true">Circuit 1</button><button data-circuit="1" aria-pressed="false">Circuit 2</button><button data-circuit="2" aria-pressed="false">Circuit 3</button><button data-circuit="-1" aria-pressed="false">All</button></div>
+<div class="flow-key"><span><i class="flow-cold"></i> Supply</span><span class="flow-gradient"></span><span><i class="flow-warm"></i> Return</span></div>
+<canvas id="flow-plan" aria-label="Simplified top-down water flow route, blue supply to orange return"></canvas>
+<div class="flow-bottom"><span>White arrows follow three independent circuits between shared supply and return headers. Simplified schematic.</span><label>Speed <select id="flow-speed"><option value=".45">Slow</option><option value="1" selected>Normal</option><option value="1.8">Fast</option></select></label></div>
+<p class="note">Colour shows illustrative warming from 14°C to 19°C along the circuit. Animation speed is not measured.</p></div>
+<div class="controlrow" id="overlay-control"><label for="opacity">Overlay <b id="opacityText">82%</b></label><input id="opacity" type="range" min="0" max="100" value="82"></div>
+
+<p class="note" id="help">Photo preview is pre-aligned approximately. Live mode is fixed-view: align after starting or moving the camera. Freeze before exploring the cycle.</p>
+<div id="cycle-controls"><div class="divider"></div><div class="viewerhead"><h2>Cooling cycle</h2><span id="phase">TABS ON</span></div>
+<div class="metrics"><div><small>Slab temperature</small><strong id="slab">28.0°C</strong></div><div><small>Supply / return</small><strong id="water">14 / 19°C</strong></div><div><small>Time elapsed</small><strong id="elapsed">0 h</strong></div></div>
+<div class="controlrow"><input id="time" aria-label="Cooling cycle hours" type="range" min="0" max="12" step=".1" value="0"><button id="play" class="primary">Play cycle</button></div><div class="ticks"><span>0 h</span><span>6 h · circulation stops</span><span>12 h</span></div>
+<p class="note">Illustrative lumped thermal response, not measured data. Design water temperatures: 14°C / 19°C; actual operation depends on controls, humidity and load.</p></div>
+</section>
+<section class="details"><h2>What you are seeing</h2><div class="specs"><div><small>Structural grid C–D / 4–4C</small><strong>6.8 × 9.0 m</strong></div><div><small>Drawing area</small><strong>63 m²</strong></div><div><small>Estimated clear slab height</small><strong>3.60 m</strong></div><div><small>Slab / pipe spacing</small><strong>150 / 150 mm</strong></div></div><p>Three serpentine circuits are interpreted from the Uponor V07 drawing; the 2023 installation photos inform the rounded bends, reinforcement and insulated slab penetrations. PEX-a 20 × 2 mm at the centre of the slab. Pipe locations and light reference positions are approximate, not an as-built survey; never use the overlay for drilling.</p><details><summary>Reference photographs and equipment</summary><div class="gallery"><figure><img src="assets/room.webp" alt="South window wall in Sustainable Energy Lab"><figcaption>South façade &amp; room</figcaption></figure><figure><img src="assets/entrance.webp" alt="Room entrance and overhead ductwork"><figcaption>FCU, fans and ceiling</figcaption></figure><figure><img src="assets/manifold.webp" alt="Installed insulated manifold branch pipes"><figcaption>TABS manifold</figcaption></figure><figure><img src="assets/corridor.webp" alt="Corridor insulated distribution pipes"><figcaption>Corridor distribution</figcaption></figure><figure><img src="assets/door.webp" alt="Sustainable Energy Lab entrance door"><figcaption>Current lab entrance</figcaption></figure></div></details><details><summary>Drawing basis and limitations</summary><p>Architectural KD 02/08 (first floor, August 2020); KD 06/08 section (81.20 m first floor; 85.00 m above); Uponor V07 (9 March 2023); ACMV/11 design control schematic. Clear height assumes 150 mm slab, 45 mm screed and 10 mm tile above: 3.595 m. Beam drops and finishes vary. Actual ceiling height and pipe positions are unverified.</p><p>ACMV/11 distinguishes four TABS lab zones and PV Monitoring Lab 2 radiant ceiling panels in the original design; later drawings 9–13 show the wider plant and piping. The photos are construction evidence for the first-floor labs but individual room positions are unverified. <a href="../sell-indoor-acmv-v13/">Explore FCU cooling separately ↗</a>.</p><p>Fixed-view screen overlay, no SLAM, image tracking, marker recognition or depth occlusion. Do not walk while viewing. Camera remains on-device; save exports a local PNG.</p></details></section></main><footer>SELL–AR · Indoor V2.0 · Teaching prototype</footer><script src="construction.js?v=2.0"></script><script src="app.js?v=2.0"></script></body></html>
