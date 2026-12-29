@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b3d"><title>SELL-AR | Building Explorer V2</title><link rel="stylesheet" href="style.css"><script src="vendor/aframe.min.js"></script><script src="narration.js"></script><script src="explorer.js"></script><link rel="stylesheet" href="../sell-nav/navigation.css?v=1"><script defer src="../sell-nav/navigation.js?v=1"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b3d"><title>SELL-AR | Building Explorer V2</title><link rel="stylesheet" href="style.css"><script src="vendor/aframe.min.js"></script><script src="narration.js"></script><script src="model-gestures.js"></script><script src="explorer.js?v=touch1"></script><link rel="stylesheet" href="../sell-nav/navigation.css?v=1"><script defer src="../sell-nav/navigation.js?v=1"></script></head>
 <body>
 <header><div class="brand"><span class="brandmark" aria-hidden="true">▰<br>▰</span><div><b>SELL–AR</b><small>UniKL BMI · Sustainable Energy Living Lab</small></div></div><span class="review">VERSION 2 · BUILDING EXPLORER</span></header><nav class="sellnav-bar" aria-label="SELL-AR navigation"><a href="../" data-nav-en="Home" data-nav-ms="Utama">Home</a><a href="../home-v32/#stations" data-nav-en="Explore" data-nav-ms="Terokai">Explore</a><a href="../guided-tour-v3/" data-nav-en="Tours" data-nav-ms="Lawatan">Tours</a></nav>
 <main>
@@ -18,7 +18,7 @@
 </nav>
 <section class="viewer" aria-label="Interactive three-dimensional building">
 <div class="viewer-head"><div><span class="view-kicker" id="view-kicker">FULL BUILDING</span><strong id="view-title">Architectural view</strong></div><span id="load-status" role="status">Loading 3D…</span></div>
-<div id="stage">
+<div id="stage" tabindex="0" role="group" aria-label="Building model: drag to orbit, pinch or scroll to zoom, arrow keys to turn, plus and minus to zoom, zero to reset.">
 <img id="poster" src="assets/building-preview.png" alt="Drawing-based architectural model of UniKL BMI Sustainable Energy Living Lab">
 <a-scene embedded background="color:#dce7ec" renderer="antialias:true;colorManagement:true;precision:mediump;maxCanvasWidth:1600;maxCanvasHeight:1300" vr-mode-ui="enabled:false" xr-mode-ui="enabled:false" device-orientation-permission-ui="enabled:false" loading-screen="enabled:false">
 <a-assets timeout="25000"><a-asset-item id="building" src="assets/building-v2.glb"></a-asset-item></a-assets>
@@ -26,7 +26,7 @@
 <a-entity id="camera" camera="fov:38;near:.1;far:600" position="72 46 70"></a-entity>
 <a-entity id="model" gltf-model="#building" explorer-model></a-entity>
 </a-scene>
-<div class="axis-tag" aria-hidden="true">3D · DRAG TO ROTATE</div>
+<div class="axis-tag" aria-hidden="true">DRAG TO ORBIT · PINCH / SCROLL TO ZOOM</div>
 <div class="controls" aria-label="Model controls"><button id="rotate-left" title="Rotate left" aria-label="Rotate left">↶</button><button id="rotate-right" title="Rotate right" aria-label="Rotate right">↷</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
 </div>
 <div class="viewer-footer"><div id="legend"></div><button id="pause" type="button" aria-pressed="false">Ⅱ Pause animation</button></div>

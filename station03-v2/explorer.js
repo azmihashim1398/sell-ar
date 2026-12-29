@@ -57,7 +57,7 @@ AFRAME.registerComponent('explorer-model',{
 });
 document.addEventListener('DOMContentLoaded',()=>{
  const $=id=>document.getElementById(id),model=$('model'),stage=$('stage'),camera=$('camera'),ar=document.body.classList.contains('ar-v2');
- let mode='architecture',running=true,ready=false,theta=.82,elev=.46,zoom=1,sep=.7,drag=null,touches=new Map(),pinch=null;
+ let mode='architecture',running=true,ready=false,theta=.82,elev=.46,zoom=1,sep=.7;
  const comp=()=>model.components['explorer-model'];
  function cameraView(){if(ar){const spread=mode==='exploded'?sep:0;const scale=.0100*zoom/(1+.28*spread);model.object3D.scale.setScalar(scale);model.object3D.rotation.set(Math.max(.12,Math.min(1.25,1.0-elev)),-theta,0,'YXZ');model.object3D.position.set(0,-.04-spread*.055,.05);return}let aspect=Math.max(.5,stage.clientWidth/Math.max(1,stage.clientHeight));let spread=mode==='exploded'?sep:0;let distance=(aspect>=1.15?100:112)*Math.max(1,1/aspect)*(1+spread*.26)/zoom;const center=new T.Vector3(mode==='facade'?3:0,4.5+spread*14,0);const p=new T.Vector3(Math.sin(theta)*Math.cos(elev)*distance,Math.sin(elev)*distance,Math.cos(theta)*Math.cos(elev)*distance).add(center);camera.object3D.position.copy(p);camera.object3D.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(p,center,new T.Vector3(0,1,0)))}
  function updatePower(){const f=data[mode];if(!f.capacity)return;let G=Number($('irradiance').value);$('irradiance-value').textContent=G+' W/m²';$('power-value').textContent=(f.capacity*G/1000).toFixed(2)+' kW';comp()?.setIrradiance(G)}
@@ -74,10 +74,19 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('pause').onclick=()=>{running=!running;if(comp())comp().running=running;$('pause').textContent=running?'Ⅱ Pause animation':'▶ Resume animation';$('pause').setAttribute('aria-pressed',String(!running))};
  function changeZoom(v){zoom=Math.max(.62,Math.min(1.9,v));cameraView()}
  $('rotate-left').onclick=()=>{theta-=.32;cameraView()};$('rotate-right').onclick=()=>{theta+=.32;cameraView()};$('zoom-in').onclick=()=>changeZoom(zoom*1.13);$('zoom-out').onclick=()=>changeZoom(zoom/1.13);$('reset').onclick=()=>select(mode);
- stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;stage.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===2){const [a,b]=[...touches.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),zoom};drag=null}else if(touches.size===1)drag={x:e.clientX,y:e.clientY}});
- stage.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===2&&pinch){let [a,b]=[...touches.values()];changeZoom(pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,pinch.d))}else if(drag){theta-=(e.clientX-drag.x)*.009;elev=Math.max(.1,Math.min(1.42,elev+(e.clientY-drag.y)*.007));drag={x:e.clientX,y:e.clientY};cameraView()}});
- function release(e){touches.delete(e.pointerId);pinch=null;drag=touches.size===1?[...touches.values()][0]:null}stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);stage.addEventListener('lostpointercapture',release);
- stage.addEventListener('wheel',e=>{e.preventDefault();changeZoom(zoom*Math.exp(-e.deltaY*.0014))},{passive:false});new ResizeObserver(cameraView).observe(stage);
+ // Keep the architectural viewer's original orbit, including vertical tilt.
+ const interactive=e=>!!e.target?.closest?.('button,a,select,input,textarea,label,[role="button"],.hotspot-panel,.hotspot-tools');
+ if(window.SELLGestures){
+  const control=SELLGestures.attach(stage,{
+   ignore:interactive,
+   enabled:()=>!ar||$('tracking-status')?.dataset.found==='true',
+   rotate:(dx,dy=0)=>{theta-=dx*.009/.55;elev=Math.max(.1,Math.min(1.42,elev+dy*.007));cameraView()},
+   keyRotate:delta=>{theta+=delta*Math.PI/180;cameraView()},
+   zoom:factor=>changeZoom(zoom*factor),reset:()=>select(mode)
+  });
+  if(ar){$('anchor')?.addEventListener('targetLost',control.clear);$('stop-camera')?.addEventListener('click',control.clear)}
+ }
+ new ResizeObserver(cameraView).observe(stage);
  const requested=new URLSearchParams(location.search).get('mode');select(data[requested]?requested:mode);cameraView();
  document.querySelectorAll('[data-switch]').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('data-switch')+'?mode='+mode}));
 });

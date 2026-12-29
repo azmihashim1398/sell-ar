@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b3d"><title>SELL-AR | Camera AR V2</title><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="hotspots.css?v=1"><script src="vendor/aframe.min.js"></script><script src="vendor/mindar-image-aframe.prod.js"></script><script src="narration.js"></script><script src="explorer.js"></script><link rel="stylesheet" href="../sell-nav/navigation.css?v=1"><script defer src="../sell-nav/navigation.js?v=1"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142b3d"><title>SELL-AR | Camera AR V2</title><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="hotspots.css?v=1"><script src="vendor/aframe.min.js"></script><script src="vendor/mindar-image-aframe.prod.js"></script><script src="narration.js"></script><script src="model-gestures.js"></script><script src="explorer.js?v=touch1"></script><link rel="stylesheet" href="../sell-nav/navigation.css?v=1"><script defer src="../sell-nav/navigation.js?v=1"></script></head>
 <body class="ar-v2">
 <header><div class="brand"><span class="brandmark" aria-hidden="true">▰<br>▰</span><div><b>SELL–AR</b><small>UniKL BMI · Station 03 V2</small></div></div><a class="ar-exit" href="index.html" data-switch="index.html">← 3D explorer</a><details class="sellnav-menu sellnav-right"><summary aria-label="SELL-AR navigation menu"><span data-nav-en="Menu" data-nav-ms="Menu">Menu</span><span aria-hidden="true">▾</span></summary><div class="sellnav-panel"><span class="sellnav-caption">SELL–AR</span><nav class="sellnav-dropdown" aria-label="SELL-AR navigation"><a href="../" data-nav-en="Home" data-nav-ms="Utama">Home</a><a href="../home-v32/#stations" data-nav-en="Explore" data-nav-ms="Terokai">Explore</a><a href="../guided-tour-v3/" data-nav-en="Tours" data-nav-ms="Lawatan">Tours</a></nav></div></details></header>
 <main class="ar-main">
 <section class="viewer ar-viewer">
 <div class="viewer-head"><div><span class="view-kicker" id="view-kicker">FULL BUILDING</span><strong id="view-title">Architectural view</strong></div><div><span id="load-status" role="status">Loading 3D…</span><button id="stop-camera" hidden>Stop camera</button></div></div>
-<div id="stage" class="ar-stage">
+<div id="stage" tabindex="0" role="group" aria-label="Building model: drag to orbit, pinch or scroll to zoom, arrow keys to turn, plus and minus to zoom, zero to reset." class="ar-stage">
 <a-scene id="scene" embedded mindar-image="imageTargetSrc:assets/building.mind;autoStart:false;uiLoading:no;uiScanning:no;uiError:no;maxTrack:1" renderer="antialias:true;alpha:true;colorManagement:true;precision:mediump;maxCanvasWidth:1280;maxCanvasHeight:1280" vr-mode-ui="enabled:false" xr-mode-ui="enabled:false" device-orientation-permission-ui="enabled:false" loading-screen="enabled:false">
 <a-assets timeout="25000"><a-asset-item id="building" src="assets/building-v2.glb"></a-asset-item></a-assets>
 <a-entity light="type:ambient;intensity:.67;color:#ffffff"></a-entity><a-entity light="type:directional;intensity:1.0;color:#fff7e6" position="2 3 4"></a-entity><a-entity light="type:directional;intensity:.40;color:#dcecff" position="-2 3 -3"></a-entity>
@@ -15,7 +15,7 @@
 <div id="tracking-status" role="status" class="tracking-status">Waiting for camera</div><div id="guide" class="scan-guide" hidden></div>
 <button id="expand-camera" type="button" aria-pressed="false" aria-label="Expand camera view" title="Expand camera view">⛶ Expand</button>
 <div id="hotspot-layer" class="hotspot-layer" hidden aria-label="Explore building features"></div>
-<div class="hotspot-tools" id="hotspot-tools" hidden><button id="hotspot-home" type="button" aria-label="Show all building hotspots">◎ Hotspots</button><span id="hotspot-hint">Tap a pin</span></div>
+<div class="hotspot-tools" id="hotspot-tools" hidden><button id="hotspot-home" type="button" aria-label="Show all building hotspots">◎ Hotspots</button><span id="hotspot-hint">Drag · Pinch · Tap a pin</span></div>
 <section id="hotspot-panel" class="hotspot-panel" hidden aria-label="Selected building feature">
 <div class="hotspot-panel-title"><h2 id="hotspot-title"></h2><button id="hotspot-close" type="button" aria-label="Close feature information">✕</button></div>
 <p id="hotspot-description"></p><p id="hotspot-fact"></p>
@@ -23,7 +23,7 @@
 <p id="hotspot-speech" role="status"></p>
 </section>
 <div class="immersive-bar"><select id="immersive-mode" aria-label="Building view"><option value="architecture">Architecture</option><option value="solar">Solar canopy</option><option value="facade">Printed PV façade</option><option value="daylight">Daylight &amp; shading</option><option value="xray">TABS X-ray</option><option value="ventilation">Ventilated canopy</option><option value="exploded">Exploded building</option><option value="performance">Energy balance</option></select><button id="immersive-pause" type="button" aria-label="Pause animation" disabled>Ⅱ Pause</button></div>
-<div class="controls" aria-label="Model controls"><button id="rotate-left" aria-label="Rotate left">↶</button><button id="rotate-right" aria-label="Rotate right">↷</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+<div class="controls" aria-label="Drag to orbit, pinch to zoom, or use model controls"><button id="rotate-left" aria-label="Rotate left">↶</button><button id="rotate-right" aria-label="Rotate right">↷</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
 </div>
 <div class="viewer-footer"><div id="legend"></div><button id="pause" type="button" aria-pressed="false">Ⅱ Pause animation</button></div>
 <div id="explode-control" class="range-control" hidden><label for="explode">Layer separation <output id="explode-value">70%</output></label><input id="explode" type="range" min="0" max="100" value="70"><div class="range-ends"><span>Assembled</span><span>Separated</span></div></div>
