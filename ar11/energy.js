@@ -41,6 +41,21 @@ function bind(){
  if($('grid-toggle'))$('grid-toggle').onchange=()=>{cfg.grid=$('grid-toggle').checked;preset='custom';document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));recompute()};
  for(const [id,d] of [['left',-20],['right',20]])$(id).onclick=()=>{rotation+=d;transform()};
  $('plus').onclick=()=>{zoom=Math.min(1.7,zoom*1.13);transform()};$('minus').onclick=()=>{zoom=Math.max(.55,zoom/1.13);transform()};$('reset').onclick=()=>{zoom=1;rotation=+model.dataset.rotation;transform()};
+ const gs=$('model-gesture-surface'),isAR=document.body.classList.contains('ar-page'),qr=$('quick-reset');
+ if(gs&&window.SELLGestures){
+  const control=SELLGestures.attach(gs,{enabled:()=>!isAR||tracked,rotate:d=>{rotation+=d;transform()},zoom:f=>{zoom=Math.max(0.55,Math.min(1.7,zoom*f));transform()},reset:()=>$('reset').click()});
+  if(qr)qr.onclick=()=>$('reset').click();
+  if(isAR){
+   const anchor=$('anchor');
+   const availability=found=>{if(!found)control.clear();gs.setAttribute('aria-disabled',String(!found));gs.tabIndex=found?0:-1;if(qr)qr.disabled=!found};
+   availability(false);
+   anchor?.addEventListener('targetFound',()=>availability(true));
+   anchor?.addEventListener('targetLost',()=>availability(false));
+   // Stopping the camera may not emit targetLost.
+   for(const id of ['stop','stop-camera'])$(id)?.addEventListener('click',()=>availability(false));
+  }
+ }
+ 
  $('cut').onclick=()=>{if(comp){comp.cut=!comp.cut;comp.refresh(sim.rows[index]);$('cut').textContent=comp.cut?'Show roof':'Hide roof'}};
  window.addEventListener('resize',drawChart);render();
 }
