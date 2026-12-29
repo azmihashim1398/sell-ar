@@ -132,8 +132,8 @@ function fitImage(im){
  const ratio=Math.min(canvas.width/sw,canvas.height/sh),w=sw*ratio,h=sh*ratio,x=(canvas.width-w)/2,y=(canvas.height-h)/2;
  sourceRect={x,y,w,h};ctx.drawImage(im,x,y,w,h);
 }
-function drawOverlay(){
- const h=homography(points);if(!h)return;const P=projector(h),s=Math.min(canvas.width,canvas.height)/600;
+function drawOverlay(projectionPoints=points){
+ const h=homography(projectionPoints);if(!h)return;const P=projector(h),s=Math.min(canvas.width,canvas.height)/600;
  ctx.save();ctx.globalAlpha=opacity;ctx.lineJoin='round';ctx.lineCap='round';
  const slabT=thermal(hour);
  if(mode==='thermal'){
@@ -184,17 +184,24 @@ function render(t){requestAnimationFrame(render);if(!last)last=t;let dt=Math.min
  if(mode==='section'&&!calibrating){drawSection();return}
  let im=source==='live'?video:source==='frozen'?shot:still;
  if(im&&(source==='live'?video.readyState>=2:source==='photo'?still.complete&&still.naturalWidth:shot))fitImage(im);
- if(aligned&&!calibrating)drawOverlay();drawCalibration();drawPlan();
+ if(aligned&&!calibrating)drawOverlay();
+ if(calibrating&&pending.length===4&&validQuad(pending))drawOverlay(pending);
+ drawCalibration();if(!calibrating)drawPlan();
 }
 function updateMetrics(){$('time').value=hour;$('elapsed').textContent=hour.toFixed(1)+' h';$('slab').textContent=thermal(hour).toFixed(1)+'°C';$('water').textContent=hour<6?'14 / 19°C':'OFF';$('phase').textContent=hour<6?'TABS ON':'TABS OFF · thermal storage';$('flow-state').textContent=hour<6?'Circulation ON':'Circulation OFF · no water flow';$('flow-pause').disabled=hour>=6;}
 function updateSource(){
  stage.classList.toggle('live',source!=='photo');$('status').textContent=source==='live'?'Live · fixed view':source==='frozen'?'Frozen observation':'Site photo · preview';
  $('tag').textContent=source==='live'?(aligned?'Rear camera · approximate overlay':'Rear camera · align required'):source==='frozen'?(aligned?'Frozen · design overlay':'Frozen · align required'):'Actual lab photo · design overlay';
  $('start').textContent=source==='live'?'Stop camera':source==='frozen'?'Resume camera':'Start rear camera';
- $('freeze').disabled=source!=='live';$('help').textContent=source==='live'?'Hold phone still after alignment. Re-align after any movement. No continuous tracking.':source==='frozen'?'Camera released. Adjust the model and play the cooling cycle without moving the phone.':'Pre-aligned site photo. For live testing, face the south windows and align four lights.';
+ $('freeze').disabled=source!=='live';$('freeze-align').disabled=source!=='live';$('freeze-during').hidden=source!=='live';$('align-source').textContent=source==='live'?'Live camera · hold still':source==='frozen'?'Frozen frame · lower your phone':'Site photo · practice';$('help').textContent=source==='live'?'Hold phone still after alignment. Re-align after any movement. No continuous tracking.':source==='frozen'?'Camera released. Adjust the model and play the cooling cycle without moving the phone.':'Pre-aligned site photo. Start the rear camera, frame four ceiling lights, then Freeze & align to work without holding the phone up.';
 }
 function stopStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}video.srcObject=null}
-function cancelAlignment(){calibrating=false;pending=[];$('calibration').hidden=true;$('guide').hidden=true; if(previous){points=previous.points;aligned=previous.aligned;previous=null;}updateSource()}
+let alignScroll=0;
+function closeAlignment(){
+ if(calibrating){calibrating=false;$('camera-workspace').classList.remove('aligning');document.body.classList.remove('aligning');$('camera-slot').style.minHeight='';$('calibration').hidden=true;window.scrollTo(0,alignScroll);}
+ $('guide').classList.remove('error');pending=[];updateSource();
+}
+function cancelAlignment(){if(previous){points=previous.points;aligned=previous.aligned;previous=null;}closeAlignment()}
 function photoMode(){stopStream();cancelAlignment();source='photo';points=photoPoints.map(p=>p.slice());aligned=true;shot=null;updateSource()}
 async function startCamera(){
  if(source==='live'){photoMode();return}
@@ -205,24 +212,53 @@ async function startCamera(){
  }catch(e){stopStream();$('help').textContent='Camera unavailable: '+(e.message||e.name)+'. Try the site photo or allow camera access.';}
  finally{$('start').disabled=false}
 }
-function freeze(){if(source!=='live'||video.readyState<2)return;shot=document.createElement('canvas');shot.width=video.videoWidth;shot.height=video.videoHeight;shot.getContext('2d').drawImage(video,0,0);stopStream();source='frozen';updateSource()}
+function freeze(){
+ if(source!=='live'||video.readyState<2)return false;
+ shot=document.createElement('canvas');shot.width=video.videoWidth;shot.height=video.videoHeight;shot.getContext('2d').drawImage(video,0,0);
+ stopStream();source='frozen';
+ // A new captured frame can differ from the live frame used for the taps.
+ if(calibrating){pending=[];aligned=false;previous={points:points.map(p=>p.slice()),aligned:false};updateGuide();}
+ updateSource();return true;
+}
+function freezeAndAlign(){if(!freeze())return;aligned=false;startAlignment();}
+
 function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.mode===m));$('flow-controls').hidden=m!=='flow';if(calibrating&&m==='section')cancelAlignment()}
 function setFocus(k){focus=k;flowClock=0;document.querySelectorAll('[data-circuit]').forEach(b=>{const selected=+b.dataset.circuit===k;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))});$('focus-label').textContent=k===-1?'All circuits':'Circuit '+(k+1);}
 document.querySelectorAll('[data-circuit]').forEach(b=>b.onclick=()=>setFocus(+b.dataset.circuit));
 $('flow-pause').onclick=()=>{flowPaused=!flowPaused;$('flow-pause').textContent=flowPaused?'Resume arrows':'Pause arrows'};
 $('flow-speed').onchange=e=>flowSpeed=+e.target.value;
 
-function startAlignment(){if(mode==='section')setMode('xray');if(calibrating)return;previous={points:points.map(p=>p.slice()),aligned};calibrating=true;pending=[];$('calibration').hidden=false;$('guide').hidden=false;updateGuide()}
-function updateGuide(){$('guide').textContent=pending.length<4?'Tap '+names[pending.length]:'Four points selected · Apply alignment';$('apply').disabled=pending.length!==4;$('undo').disabled=pending.length===0;}
+function startAlignment(){
+ if(mode==='section')setMode('xray');if(calibrating)return;
+ previous={points:points.map(p=>p.slice()),aligned};alignScroll=window.scrollY||0;
+ $('camera-slot').style.minHeight=$('camera-slot').getBoundingClientRect().height+'px';
+ calibrating=true;pending=[];$('camera-workspace').classList.add('aligning');document.body.classList.add('aligning');
+ $('calibration').hidden=false;updateSource();updateGuide();
+ // Force immediate redraw after changing the stage dimensions; taps use the
+ // image bounds, not CSS viewport bounds, so letterboxing remains correct.
+ lastFrame=0;
+}
+function updateGuide(){
+ const n=pending.length,valid=n===4&&validQuad(pending),guide=$('guide');
+ guide.textContent=n<4?'Tap '+names[n]:(valid?'4/4 · Preview ready. Apply alignment.':'Points do not form a valid layout. Undo or start over.');
+ guide.classList.toggle('error',n===4&&!valid);
+ $('apply').disabled=!valid;$('undo').disabled=n===0;
+ document.querySelectorAll('[data-step]').forEach(e=>{let i=+e.dataset.step;e.classList.toggle('current',i===n);e.classList.toggle('done',i<n)});
+}
 canvas.addEventListener('pointerdown',e=>{if(!calibrating||pending.length===4)return;let r=canvas.getBoundingClientRect();let x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height,u=(x-sourceRect.x)/sourceRect.w,v=(y-sourceRect.y)/sourceRect.h;if(u<0||u>1||v<0||v>1)return;pending.push([u,v]);updateGuide()});
-$('apply').onclick=()=>{if(!validQuad(pending)){$('guide').textContent='Alignment rejected: choose four lights in order; try a less steep viewing angle.';return}points=pending.map(p=>p.slice());aligned=true;previous=null;calibrating=false;$('calibration').hidden=true;$('guide').hidden=true;updateSource()};
-$('undo').onclick=()=>{pending.pop();updateGuide()};$('cancel').onclick=cancelAlignment;$('reset').onclick=()=>{cancelAlignment();aligned=source==='photo';points=photoPoints.map(p=>p.slice());updateSource()};
-$('align').onclick=startAlignment;$('start').onclick=startCamera;$('freeze').onclick=freeze;$('photo').onclick=photoMode;
+$('apply').onclick=()=>{if(!validQuad(pending))return;points=pending.map(p=>p.slice());aligned=true;previous=null;closeAlignment()};
+$('undo').onclick=()=>{pending.pop();updateGuide()};$('cancel').onclick=cancelAlignment;$('reset').onclick=()=>{pending=[];updateGuide()};
+$('align').onclick=startAlignment;$('start').onclick=startCamera;$('freeze').onclick=freeze;$('photo').onclick=photoMode;$('freeze-align').onclick=freezeAndAlign;$('freeze-during').onclick=freeze;
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 $('opacity').oninput=e=>{opacity=+e.target.value/100;$('opacityText').textContent=e.target.value+'%'};
 $('time').oninput=e=>{hour=+e.target.value;playing=false;$('play').textContent='Play cycle';updateMetrics()};
 $('play').onclick=()=>{if(playing){playing=false;$('play').textContent='Resume cycle'}else{if(hour>=12)hour=0;playing=true;$('play').textContent='Pause cycle'}updateMetrics()};
 $('save').onclick=()=>{const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height+90;const c=out.getContext('2d');c.fillStyle='#102c3b';c.fillRect(0,0,out.width,out.height);c.drawImage(canvas,0,0);c.fillStyle='#fff';c.font='bold 14px system-ui';c.fillText('SELL–AR · Sustainable Energy Lab · '+mode.toUpperCase(),10,canvas.height+21);c.font='12px system-ui';c.fillText('Simulated: '+hour.toFixed(1)+' h · slab '+thermal(hour).toFixed(1)+'°C · '+(hour<6?'TABS ON':'TABS OFF'),10,canvas.height+42);c.fillText('Design-based approximation · not for construction or drilling',10,canvas.height+63);out.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='SELL-TABS-'+mode+'-'+hour.toFixed(1)+'h.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')};
 window.addEventListener('pagehide',stopStream);document.addEventListener('visibilitychange',()=>{if(document.hidden&&source==='live')freeze()});
-window.addEventListener('orientationchange',()=>{if(source==='live'){aligned=false;cancelAlignment();aligned=false;updateSource()}});
+window.addEventListener('orientationchange',()=>{if(source==='live'){
+ aligned=false;
+ if(calibrating){pending=[];previous={points:points.map(p=>p.slice()),aligned:false};updateGuide();}
+ updateSource();
+ }lastFrame=0;});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&calibrating)cancelAlignment()});
 setFocus(0);updateMetrics();updateSource();requestAnimationFrame(render);
