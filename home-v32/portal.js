@@ -2,13 +2,14 @@
 const langButtons=[...document.querySelectorAll('[data-lang]')],filters=[...document.querySelectorAll('[data-filter]')],modules=[...document.querySelectorAll('.module')],search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty');
 const listen=document.getElementById('listen'),audioStatus=document.getElementById('audio-status');let utterance=null,token=0;const speak=window.speechSynthesis;let lang='en',filter=location.hash==='#passive'?'sustainability':'all';try{if(localStorage.getItem('sellLang')==='ms')lang='ms'}catch{}
 const intro=document.getElementById('category-intro');
-const categoryCopy={all:['Nine learning experiences. Choose Explore or Camera AR.','Sembilan pengalaman pembelajaran. Pilih Terokai atau AR kamera.'],building:['Inspect the building and its passive design.','Teliti bangunan dan reka bentuk pasifnya.'],energy:['Generate, save, store and manage energy.','Jana, jimat, simpan dan urus tenaga.'],sustainability:['Discover passive design, water conservation and annual energy balance.','Terokai reka bentuk pasif, pemuliharaan air dan imbangan tenaga tahunan.']};
+const categoryCopy={all:['Choose a learning area or search the full catalogue.','Pilih bidang pembelajaran atau cari seluruh katalog.'],building:['Explore architecture and passive design.','Terokai seni bina dan reka bentuk pasif.'],solar:['Explore PV systems, sun paths and electrical string design.','Terokai sistem PV, laluan matahari dan reka bentuk rentetan elektrik.'],electrical:['Follow solar generation, battery storage, demand and grid supply.','Ikuti penjanaan suria, simpanan bateri, permintaan dan bekalan grid.'],cooling:['Follow cooling from the plant to the occupied spaces.','Ikuti penyejukan dari loji ke ruang bangunan.'],sustainability:['Discover water reuse, passive design and annual energy balance.','Terokai guna semula air, reka bentuk pasif dan imbangan tenaga tahunan.']};
 function update(){
  const q=search.value.trim().toLocaleLowerCase();
  const match=(m,category)=>(category==='all'||m.dataset.groups.split(' ').includes(category))&&(!q||q.split(/\s+/).every(word=>m.dataset.search.toLocaleLowerCase().includes(word)));
  let n=0;modules.forEach(m=>{m.hidden=!match(m,filter);if(!m.hidden)n++});
  count.textContent=lang==='ms'?n+' tersedia':n+' available';empty.hidden=n!==0;
  intro.textContent=categoryCopy[filter][lang==='ms'?1:0];
+ document.querySelectorAll('.catalog-heading').forEach(h=>{let el=h.nextElementSibling,visible=false;while(el&&el.classList.contains('module')){if(!el.hidden)visible=true;el=el.nextElementSibling}h.hidden=filter!=='all'||!visible;});
  document.getElementById('stations').dataset.category=filter;
  filters.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.filter===filter));b.querySelector('.filter-count').textContent=modules.filter(m=>match(m,b.dataset.filter)).length;});
 }

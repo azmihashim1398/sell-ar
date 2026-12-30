@@ -42,3 +42,15 @@
 .photo-credit{margin:10px 0 0}
 @media(min-width:901px){.hero{grid-template-columns:.94fr 1.06fr}}
 @media(max-width:620px){.hero-visual.real-photo{order:-1}.hero-visual.real-photo img{height:auto;aspect-ratio:1280/741;object-fit:contain}.hero-visual figcaption{font-size:10px}}
+
+/* SELL-AR consolidated catalogue. Preserve existing card and navigation styles. */
+.category-toolbar .filters{grid-template-columns:repeat(6,minmax(0,1fr));flex:1 1 100%}
+.category-toolbar .filters button{white-space:normal;padding:9px 8px}
+.category-toolbar .search{width:100%;max-width:380px}
+.catalog-heading{grid-column:1/-1;font-size:21px;letter-spacing:-.02em;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.catalog-heading:first-child{border-top:0;padding-top:0;margin-top:0}
+.module-visual.diagram-thumb{background:#102b3b}
+.module-visual.diagram-thumb img{object-fit:contain;padding:8px}
+.actions.single-action{grid-template-columns:1fr}
+@media(max-width:900px){.category-toolbar .filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.category-toolbar .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.category-toolbar .search{max-width:none}.catalog-heading{font-size:19px;margin-top:9px}}

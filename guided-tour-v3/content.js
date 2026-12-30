@@ -200,6 +200,22 @@ window.TOUR_CONTENT = {
       "links": [
         {
           "title": [
+            "Solar path & outdoor AR",
+            "Laluan matahari & AR luar"
+          ],
+          "text": [
+            "See the sun path and simulated shading for the building.",
+            "Lihat laluan matahari dan teduhan simulasi bangunan."
+          ],
+          "model": "../solar-path-preview-v6/",
+          "ar": "../sell-outdoor-v2/",
+          "arLabel": [
+            "Outdoor camera AR ↗",
+            "AR kamera luar ↗"
+          ]
+        },
+        {
+          "title": [
             "Station 03 · Daylight & shading",
             "Stesen 03 · Cahaya siang dan teduhan"
           ],
@@ -296,6 +312,66 @@ window.TOUR_CONTENT = {
       },
       "activity": "tabs",
       "links": [
+        {
+          "title": [
+            "Integrated building cooling",
+            "Penyejukan bangunan bersepadu"
+          ],
+          "text": [
+            "Follow cooling across the plant, storage and room systems.",
+            "Ikuti penyejukan loji, simpanan dan sistem bilik."
+          ],
+          "model": "../sell-integrated-cooling-v1/"
+        },
+        {
+          "title": [
+            "Cooling plant explorer",
+            "Penerokaan loji penyejuk"
+          ],
+          "text": [
+            "Inspect the actual equipment and water circuits.",
+            "Teliti peralatan sebenar dan litar air."
+          ],
+          "model": "../sell-chiller-plant-v2/",
+          "ar": "../sell-chiller-plant-v2/photo.html",
+          "arLabel": [
+            "Photo / camera X-ray ↗",
+            "X-ray foto / kamera ↗"
+          ]
+        },
+        {
+          "title": [
+            "Indoor TABS X-ray",
+            "X-ray TABS dalaman"
+          ],
+          "text": [
+            "Explore construction photos, piping and manual camera alignment.",
+            "Terokai foto pembinaan, paip dan penjajaran kamera manual."
+          ],
+          "model": "../sell-indoor-tabs-v2/"
+        },
+        {
+          "title": [
+            "Indoor ACMV / FCU",
+            "ACMV / FCU dalaman"
+          ],
+          "text": [
+            "Explore air flow and water circuits.",
+            "Terokai aliran udara dan litar air."
+          ],
+          "model": "../sell-indoor-acmv-v13/"
+        },
+        {
+          "title": [
+            "Radiant cooling network",
+            "Rangkaian penyejukan sinaran"
+          ],
+          "text": [
+            "Follow the supply, mixing and return network.",
+            "Ikuti bekalan, pencampuran dan rangkaian balik."
+          ],
+          "model": "../sell-radiant-network-v2/"
+        },
         {
           "title": [
             "Station 02 · Detailed TABS demonstration",
@@ -409,6 +485,17 @@ window.TOUR_CONTENT = {
       "links": [
         {
           "title": [
+            "PV strings & MPPT laboratory",
+            "Makmal rentetan PV & MPPT"
+          ],
+          "text": [
+            "Explore module specifications, actual string configuration and inverter behaviour.",
+            "Terokai spesifikasi modul, konfigurasi rentetan sebenar dan tingkah laku penyongsang."
+          ],
+          "model": "../sell-pv-mppt-v1/"
+        },
+        {
+          "title": [
             "Solar PV Laboratory",
             "Makmal PV Suria"
           ],
@@ -475,11 +562,10 @@ window.TOUR_CONTENT = {
         "Energy storage",
         "Simpanan tenaga"
       ],
-      "image": "../ar09/assets/photos/battery-modules.webp",
-      "photo": true,
+      "image": "assets/integrated.png",
       "caption": [
-        "Actual Pylontech battery modules · First-floor battery room",
-        "Modul bateri Pylontech sebenar · Bilik bateri tingkat satu"
+        "Conceptual integrated energy model · no live BMS data",
+        "Model tenaga bersepadu konseptual · tiada data BMS langsung"
       ],
       "lead": [
         "Solar electricity is available mainly during the day. Batteries store electrical energy; insulated chilled-water tanks store cooling energy. Coordinating generation, demand and storage can shift when energy is used.",
@@ -535,12 +621,34 @@ window.TOUR_CONTENT = {
       "links": [
         {
           "title": [
+            "A day in the energy lab",
+            "Sehari di makmal tenaga"
+          ],
+          "text": [
+            "Begin with a guided day of PV, battery, load and grid energy flows.",
+            "Mulakan hari berpandu aliran tenaga PV, bateri, beban dan grid."
+          ],
+          "model": "../sell-daily-energy-v1/"
+        },
+        {
+          "title": [
+            "Integrated electrical energy flow",
+            "Aliran tenaga elektrik bersepadu"
+          ],
+          "text": [
+            "Investigate the detailed electrical network and operating modes.",
+            "Kaji rangkaian elektrik terperinci dan mod operasi."
+          ],
+          "model": "../sell-electrical-flow-v1/"
+        },
+        {
+          "title": [
             "Battery Energy Storage",
             "Penyimpanan Tenaga Bateri"
           ],
           "text": [
-            "See the first-floor battery room photographs, then explore simulated battery state of charge and energy flow.",
-            "Lihat foto bilik bateri tingkat satu, kemudian terokai simulasi keadaan cas bateri dan aliran tenaga."
+            "Observe battery state of charge and energy flow.",
+            "Perhatikan keadaan cas bateri dan aliran tenaga."
           ],
           "model": "../ar09/",
           "ar": "../ar09/ar.html",
@@ -574,8 +682,8 @@ window.TOUR_CONTENT = {
         }
       ],
       "source": [
-        "UniKL Akram presentation, energy systems diagram, PDF p. 4; latest brochure p. 2. Design capacities, no live BMS or storage performance. Battery room photograph supplied by the SELL project team.",
-        "Pembentangan Akram UniKL, rajah sistem tenaga, PDF ms. 4; brosur terkini ms. 2. Kapasiti reka bentuk, tiada BMS langsung atau prestasi simpanan. Foto bilik bateri dibekalkan oleh pasukan projek SELL."
+        "UniKL Akram presentation, energy systems diagram, PDF p. 4; latest brochure p. 2. Design capacities, no live BMS or storage performance.",
+        "Pembentangan Akram UniKL, rajah sistem tenaga, PDF ms. 4; brosur terkini ms. 2. Kapasiti reka bentuk, tiada BMS langsung atau prestasi simpanan."
       ]
     },
     {
@@ -587,14 +695,14 @@ window.TOUR_CONTENT = {
         "Rainwater",
         "Air hujan"
       ],
-      "image": "assets/rainwater.png",
+      "image": "../home-v32/assets/consolidation/tank.webp",
       "caption": [
-        "Supplied UniKL brochure: harvesting diagram and design claim",
-        "Brosur UniKL: rajah penuaian dan tuntutan reka bentuk"
+        "Actual wall-mounted SELL rainwater tank",
+        "Tangki air hujan SELL sebenar dipasang pada dinding"
       ],
       "lead": [
-        "Runoff from the PV roof is collected in a harvesting tank. First-flush diversion sends initial dirty runoff away, then cleaner rainwater can be stored for landscape irrigation and toilet flushing.",
-        "Aliran hujan daripada bumbung PV dikumpulkan dalam tangki. Pengalihan siraman awal mengasingkan aliran awal yang kotor, kemudian air hujan yang lebih bersih boleh disimpan untuk pengairan landskap dan siraman tandas."
+        "The current installation collects water from the PV canopy into a compact tank supplying an outdoor tap. The larger pipe goes to the drain. Other reuse arrangements and exact treatment/overflow connections require confirmation.",
+        "Pemasangan semasa menadah air dari kanopi PV ke tangki kecil yang membekalkan pili luar. Paip besar menuju ke saliran. Kegunaan lain dan sambungan rawatan/limpahan sebenar perlu disahkan."
       ],
       "points": [
         [
@@ -603,18 +711,18 @@ window.TOUR_CONTENT = {
             "1"
           ],
           [
-            "Reported harvesting tank",
-            "Tangki penuaian dilaporkan"
+            "Observed storage tank",
+            "Tangki simpanan diperhatikan"
           ]
         ],
         [
           [
-            "2",
-            "2"
+            "1",
+            "1"
           ],
           [
-            "Reported non-potable uses",
-            "Kegunaan bukan minuman dilaporkan"
+            "Observed outdoor tap",
+            "Pili luar diperhatikan"
           ]
         ],
         [
@@ -646,12 +754,23 @@ window.TOUR_CONTENT = {
       "links": [
         {
           "title": [
-            "Rainwater Harvesting",
-            "Penuaian Air Hujan"
+            "Actual rainwater installation & design lab",
+            "Pemasangan air hujan sebenar & makmal reka bentuk"
           ],
           "text": [
-            "Follow rainfall, first flush, storage, overflow and non-potable reuse.",
-            "Ikuti hujan, siraman awal, simpanan, limpahan dan guna semula bukan minuman."
+            "Explore the real equipment and compare storage sizes in a seven-day water balance. Includes optional manual camera overlay.",
+            "Terokai peralatan sebenar dan bandingkan saiz simpanan dalam imbangan air tujuh hari. Termasuk tindihan kamera manual."
+          ],
+          "model": "../sell-rainwater-v2/"
+        },
+        {
+          "title": [
+            "Original conceptual rainwater demonstration",
+            "Demonstrasi konseptual air hujan asal"
+          ],
+          "text": [
+            "Illustrative design with first flush, overflow and multiple reuse endpoints; not the verified installed arrangement.",
+            "Reka bentuk ilustrasi dengan siraman awal, limpahan dan kegunaan semula; bukan susun atur pemasangan yang disahkan."
           ],
           "model": "../ar10/",
           "ar": "../ar10/ar.html",
@@ -659,9 +778,10 @@ window.TOUR_CONTENT = {
         }
       ],
       "source": [
-        "Supplied The 1st NET ZERO+ BUILDING brochure, p. 2, rainwater harvesting diagram. Actual tank capacity, rainfall and water consumption not supplied.",
-        "Brosur The 1st NET ZERO+ BUILDING yang dibekalkan, ms. 2, rajah penuaian air hujan. Kapasiti tangki sebenar, hujan dan penggunaan air tidak dibekalkan."
-      ]
+        "Site photographs and operator clarification, December 2026; design brochure p. 2. Actual capacity, connected area and water consumption are unverified.",
+        "Foto tapak dan penjelasan pengendali, Disember 2026; brosur reka bentuk ms. 2. Kapasiti sebenar, luas tadahan dan penggunaan air belum disahkan."
+      ],
+      "photo": true
     },
     {
       "title": [

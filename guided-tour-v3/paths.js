@@ -570,8 +570,8 @@ window.TOUR_PATHS = [
       ],
       "responses": [
         [
-          "Initial dirty runoff is diverted away from storage.",
-          "Aliran awal yang kotor dialihkan daripada simpanan."
+          "Where a first-flush diverter is installed, initial dirty runoff is diverted away from storage. The SELL arrangement requires confirmation.",
+          "Jika alat pengalihan siraman awal dipasang, aliran awal yang kotor dialihkan daripada simpanan. Susunan SELL perlu disahkan."
         ],
         [
           "Relatively cleaner runoff can enter the tank for non-potable reuse. Treatment may still be needed.",
@@ -612,18 +612,18 @@ window.TOUR_PATHS = [
             "1"
           ],
           [
-            "Reported harvesting tank",
-            "Tangki penuaian dilaporkan"
+            "Observed storage tank",
+            "Tangki simpanan diperhatikan"
           ]
         ],
         [
           [
-            "2",
-            "2"
+            "1",
+            "1"
           ],
           [
-            "Reported non-potable uses",
-            "Kegunaan bukan minuman dilaporkan"
+            "Observed outdoor tap",
+            "Pili luar diperhatikan"
           ]
         ],
         [
@@ -652,8 +652,8 @@ window.TOUR_PATHS = [
         ]
       ],
       "refs": [
-        "Supplied The 1st NET ZERO+ BUILDING brochure, p. 2, rainwater harvesting diagram. Actual tank capacity, rainfall and water consumption not supplied.",
-        "Brosur The 1st NET ZERO+ BUILDING yang dibekalkan, ms. 2, rajah penuaian air hujan. Kapasiti tangki sebenar, hujan dan penggunaan air tidak dibekalkan."
+        "Site photographs and operator clarification, December 2026; The 1st NET ZERO+ BUILDING brochure p. 2 (design). Actual tank capacity, rainfall and water consumption are not verified.",
+        "Foto tapak dan penjelasan pengendali, Disember 2026; brosur The 1st NET ZERO+ BUILDING ms. 2 (reka bentuk). Kapasiti tangki sebenar, hujan dan penggunaan air belum disahkan."
       ]
     }
   },
