@@ -7,7 +7,7 @@ const presets={
  peak:{weather:65,electric:100,cooling:110,battery:60,thermal:50,grid:true},
  island:{weather:25,electric:60,cooling:75,battery:45,thermal:40,grid:false}
 };
-let cfg={...presets.sunny},sim=E.simulate(cfg),index=108,playing=false,tracked=false,comp,model,rotation=-8,zoom=1,baseScale=1,frameTime=0,elapsed=0,preset='sunny';
+let highlight=false;let cfg={...presets.sunny},sim=E.simulate(cfg),index=108,playing=false,tracked=false,comp,model,rotation=-8,zoom=1,baseScale=1,frameTime=0,elapsed=0,preset='sunny';
 const fmt=x=>Math.abs(x).toFixed(1), clock=i=>String(Math.floor(i/12)).padStart(2,'0')+':'+String((i%12)*5).padStart(2,'0');
 function render(){
  const r=sim.rows[index], t=sim.totals;
@@ -19,7 +19,7 @@ function render(){
  if($('power-note')){const u=r.elecUnmet+r.coolUnmet>0.001;$('power-note').classList.toggle('alert',u);$('power-note').textContent=u?'Unmet demand: '+fmt(r.elecUnmet)+' kW electrical + '+fmt(r.coolUnmet)+' kWₜₕ cooling.':r.curtailed>.01?'Surplus PV curtailed (zero-export teaching assumption).':'Electrical and thermal demand served in this interval.'}
  for(const [id,k,unit] of [['day-pv','pv','kWh'],['day-grid','grid','kWh'],['day-curtailed','curtailed','kWh'],['day-electric','elecServed','kWh'],['day-unmet-elec','elecUnmet','kWh'],['day-unmet-cool','coolUnmet','kWhₜₕ'],['day-cooling','coolServed','kWhₜₕ']])if($(id))$(id).textContent=fmt(t[k])+' '+unit;
  if($('day-end'))$('day-end').textContent=fmt(t.bEnd/E.C.batt*100)+'% battery · '+fmt(t.tEnd/E.C.tes*100)+'% TES';
- if(comp)comp.refresh(r);drawChart();
+ if(comp)comp.refresh(r);if($('flow-diagram'))$('flow-diagram').innerHTML=window.SellFlow.draw(r);drawChart();
 }
 function recompute(){sim=E.simulate(cfg);render();}
 function changePreset(k){if(!presets[k])return;preset=k;cfg={...presets[k]};for(const key of ['weather','electric','cooling','battery','thermal'])if($(key+'-slider'))$(key+'-slider').value=cfg[key];if($('grid-toggle'))$('grid-toggle').checked=cfg.grid;document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===k)));recompute();}
@@ -57,42 +57,25 @@ function bind(){
  }
  
  $('cut').onclick=()=>{if(comp){comp.cut=!comp.cut;comp.refresh(sim.rows[index]);$('cut').textContent=comp.cut?'Show roof':'Hide roof'}};
+ $('highlight').onclick=()=>{highlight=!highlight;$('highlight').setAttribute('aria-pressed',String(highlight));$('highlight').textContent=highlight?'Clear PV highlight':'Highlight PV';if(comp)comp.refresh(sim.rows[index])};
  window.addEventListener('resize',drawChart);render();
 }
 if(T)AFRAME.registerComponent('energy-model',{
- init(){comp=this;this.ready=false;this.cut=false;this.roof=[];this.routes=[];this.nodes=[];this.effects=new T.Group();this.el.object3D.add(this.effects);
- const colors={solar:0xe9b741,elec:0x23c5b0,grid:0xb995f0,cool:0x32b4fa};
- const v=p=>new T.Vector3(...p);
- function mat(c){return new T.MeshBasicMaterial({color:c})}
- const node=(p,label,color)=>{
-  const box=new T.Mesh(new T.BoxGeometry(5.5,2.5,3.6),new T.MeshStandardMaterial({color,roughness:.62}));box.position.copy(v(p));this.effects.add(box);
-  // Canvas labels are local, camera-facing; no fonts downloaded.
-  const can=document.createElement('canvas');can.width=512;can.height=128;const ctx=can.getContext('2d');ctx.fillStyle='#102d42';ctx.fillRect(0,0,512,128);ctx.fillStyle='white';ctx.font='bold 54px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,256,65);const tex=new T.CanvasTexture(can);
-  const sprite=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sprite.scale.set(8.2,2.05,1);sprite.position.copy(v(p)).add(new T.Vector3(0,2.7,0));sprite.renderOrder=15;this.effects.add(sprite);
- };
- node([-23,1.5,17],'GRID',colors.grid);node([-12,1.5,17],'BESS',colors.elec);node([0,1.5,17],'AC BUS',0x527b91);node([12,1.5,17],'CHILLER',0x8097a2);node([23,1.5,17],'TES',colors.cool);
- node([0,4.9,12],'LOADS',colors.elec);node([14,5.1,12],'TABS',colors.cool);
- const add=(key,points,color)=>{
-  let curve=new T.CurvePath();for(let i=1;i<points.length;i++)curve.add(new T.LineCurve3(v(points[i-1]),v(points[i])));
-  const path=new T.Mesh(new T.TubeGeometry(curve,32,.17,6,false),new T.MeshBasicMaterial({color,transparent:true,opacity:.7}));this.effects.add(path);
-  const dots=[];for(let j=0;j<5;j++){let d=new T.Mesh(new T.SphereGeometry(.38,8,6),mat(color));this.effects.add(d);dots.push(d)}
-  let arrow=new T.Mesh(new T.ConeGeometry(.42,1.1,8),mat(color));this.effects.add(arrow);this.routes.push({key,curve,path,dots,arrow,dir:1,active:false});
- };
- add('pv',[[2,15,1],[2,13.5,12],[2,2.8,17],[0,2.8,17]],colors.solar);
- add('grid',[[-23,2.8,17],[-23,3,21],[0,3,21],[0,2.8,17]],colors.grid);
- add('bat',[[0,2.8,17],[-12,2.8,17]],colors.elec);
- add('load',[[0,2.8,17],[0,5,12]],colors.elec);
- add('chiller',[[0,2.8,17],[12,2.8,17]],colors.elec);
- add('direct',[[12,3.3,17],[14,3.3,15],[14,5.1,12]],colors.cool);
- add('tesCharge',[[12,3.3,17],[23,3.3,17]],colors.cool);
- add('tesOut',[[23,3.3,17],[23,4.3,13],[14,5.1,12]],colors.cool);
- this.el.addEventListener('model-loaded',()=>{this.el.getObject3D('mesh').traverse(o=>{if(o.name.startsWith('roof__')||o.name.startsWith('steel__')){this.roof.push(o);if(o.isMesh&&o.material&&o.material.roughness!==undefined){o.material.roughness=.65;o.material.metalness=.1}}});this.ready=true;$('model-status').textContent='Interactive 3D ready';this.refresh(sim.rows[index])});
+ init(){comp=this;this.ready=false;this.cut=false;this.roof=[];this.pv=[];
+ this.el.addEventListener('model-loaded',()=>{
+  this.el.getObject3D('mesh').traverse(o=>{
+   if(o.name.startsWith('roof__')||o.name.startsWith('steel__'))this.roof.push(o);
+   if(!o.isMesh)return;
+   if(/^roof__PV.*(?:laminate|alternate)/i.test(o.name)||o.name.startsWith('roof__Translucent')||o.name.startsWith('sign__Printed')||o.name.startsWith('stairs__PV_NE_active')||o.name.startsWith('stairs__PV_W_active')){
+    const mats=Array.isArray(o.material)?o.material:[o.material];const clones=mats.map(m=>m.clone());o.material=Array.isArray(o.material)?clones:clones[0];
+    for(const m of clones)if(m.emissive)this.pv.push({m,c:m.emissive.clone(),i:m.emissiveIntensity});
+   }
+  });this.ready=true;$('model-status').textContent='Interactive 3D ready';this.refresh(sim.rows[index])
+ });
  this.el.addEventListener('model-error',()=>{$('model-status').textContent='Model failed to load · check assets folder'});
  },
- refresh(r){for(const o of this.roof)o.visible=!this.cut;const values={pv:r.pv,grid:r.grid,bat:r.bat,load:r.baseServed,chiller:r.chillerElectric,direct:r.chillerDirect,tesCharge:r.tesIn,tesOut:r.tesOut};for(const p of this.routes){p.active=Math.abs(values[p.key])>.05;p.dir=p.key==='bat'&&r.bat>0?-1:1;p.path.visible=true;p.path.material.opacity=p.active?.72:.09;p.arrow.visible=p.active;for(const d of p.dots)d.visible=p.active;const f=p.dir>0?.88:.12,position=p.curve.getPointAt(f),tangent=p.curve.getTangentAt(f).multiplyScalar(p.dir);p.arrow.position.copy(position);p.arrow.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),tangent.normalize())}},
- tick(t,dt){if(!this.ready)return;if(!document.body.classList.contains('ar-page')||tracked){elapsed+=Math.min(dt,100)/1000;if(playing){frameTime+=dt;if(frameTime>=300){frameTime=0;index=Math.min(287,index+1);if(index===287)playing=false;render()}}}
- for(const p of this.routes)if(p.active)for(let i=0;i<p.dots.length;i++){let f=(elapsed*.30+i/p.dots.length)%1;if(p.dir<0)f=1-f;p.dots[i].position.copy(p.curve.getPointAt(f))}
- }
+ refresh(r){if(!this.ready)return;for(const o of this.roof)o.visible=!this.cut;for(const {m,c,i} of this.pv){if(highlight){m.emissive.setHex(0xe1a332);m.emissiveIntensity=.3+Math.min(1,r.pvAvail/150)*.7}else{m.emissive.copy(c);m.emissiveIntensity=i}}},
+ tick(t,dt){if(!this.ready)return;if(!document.body.classList.contains('ar-page')||tracked){if(playing){frameTime+=Math.min(dt,100);if(frameTime>=300){frameTime-=300;index=Math.min(287,index+1);if(index===287)playing=false;render()}}}}
 });
 window.ENERGY={setTracking:v=>{tracked=!!v},getState:()=>({index,playing,preset,cfg,record:sim.rows[index],totals:sim.totals}),changePreset};
 document.addEventListener('DOMContentLoaded',bind);

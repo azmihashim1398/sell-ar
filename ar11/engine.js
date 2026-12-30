@@ -2,7 +2,7 @@
    5-minute intervals, AC-bus powers kW(e), thermal powers kW(th). */
 (function(root,factory){const api=factory();if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.EnergyEngine=api})(typeof self!=='undefined'?self:this,function(){
 'use strict';
-const C={pv:181,batt:384,tes:150,step:1/12,batMin:.20,batMax:.90,batLimit:60,batEff:.95,tesLimit:50,tesEff:.95,cop:4,chillerLimit:90,pvDerate:.80};
+const C={pv:181,batt:384,tes:150,step:1/12,batMin:.20,batMax:.90,batCharge:60,batDischarge:72,batEff:.95,tesLimit:50,tesEff:.95,cop:5.8,chillerLimit:281.4,pvDerate:.80};
 const defaults={weather:100,electric:45,cooling:65,battery:60,thermal:50,grid:true};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function step(cfg,now,b0,t0){
@@ -14,8 +14,8 @@ function step(cfg,now,b0,t0){
  const pvAvail=C.pv*C.pvDerate*solar*cfg.weather/100;
  const base=cfg.electric*(occupied?(.83+.17*Math.sin(Math.PI*(h-8)/10)):.18);
  const cool=cfg.cooling*(occupied?(.55+.45*Math.sin(Math.PI*(h-8)/10)):0.08);
- const batDmax=Math.min(C.batLimit,Math.max(0,(b0-C.batt*C.batMin)*C.batEff/dt));
- const batCmax=Math.min(C.batLimit,Math.max(0,(C.batt*C.batMax-b0)/(C.batEff*dt)));
+ const batDmax=Math.min(C.batDischarge,Math.max(0,(b0-C.batt*C.batMin)*C.batEff/dt));
+ const batCmax=Math.min(C.batCharge,Math.max(0,(C.batt*C.batMax-b0)/(C.batEff*dt)));
  const tesDmax=Math.min(C.tesLimit,Math.max(0,t0*C.tesEff/dt));
  const tesCmax=Math.min(C.tesLimit,Math.max(0,(C.tes-t0)/(C.tesEff*dt)));
  // Discharge TES only to displace chiller electricity when PV is insufficient.
