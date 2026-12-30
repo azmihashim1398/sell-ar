@@ -1198,5 +1198,182 @@ window.TOUR_CONTENT = {
         "Papak menerima atau melepaskan haba tersimpan mengikut masa."
       ]
     }
+  ],
+  "visitorQuestions": [
+    {
+      "q": [
+        "Why begin with reducing energy demand?",
+        "Mengapa kita mula dengan mengurangkan permintaan tenaga?"
+      ],
+      "a": [
+        [
+          "Less energy has to be supplied",
+          "Kurang tenaga perlu dibekalkan"
+        ],
+        [
+          "The building must use more electricity",
+          "Bangunan mesti menggunakan lebih banyak elektrik"
+        ],
+        [
+          "Solar panels stop working",
+          "Panel suria berhenti berfungsi"
+        ]
+      ],
+      "correct": 0,
+      "why": [
+        "Lower demand leaves less energy for systems and renewable generation to supply.",
+        "Permintaan rendah mengurangkan tenaga yang perlu dibekalkan oleh sistem dan penjanaan boleh baharu."
+      ]
+    },
+    {
+      "q": [
+        "What can exterior shade do?",
+        "Apakah fungsi teduhan luar?"
+      ],
+      "a": [
+        [
+          "Store electricity",
+          "Simpan elektrik"
+        ],
+        [
+          "Reduce direct solar heat entering the building",
+          "Kurangkan haba suria langsung memasuki bangunan"
+        ],
+        [
+          "Make the sun brighter",
+          "Jadikan matahari lebih terang"
+        ]
+      ],
+      "correct": 1,
+      "why": [
+        "Shade can intercept sunlight before it reaches the glazing.",
+        "Teduhan boleh menghalang cahaya matahari sebelum sampai ke kaca."
+      ]
+    },
+    {
+      "q": [
+        "How does a cooled slab remove heat?",
+        "Bagaimanakah papak sejuk mengeluarkan haba?"
+      ],
+      "a": [
+        [
+          "By producing electricity",
+          "Dengan menjana elektrik"
+        ],
+        [
+          "By absorbing rainwater",
+          "Dengan menyerap air hujan"
+        ],
+        [
+          "By transferring heat to circulating cool water",
+          "Dengan memindahkan haba kepada air sejuk yang beredar"
+        ]
+      ],
+      "correct": 2,
+      "why": [
+        "Heat moves toward the cooler slab and is carried away by the water.",
+        "Haba bergerak ke papak lebih sejuk dan dibawa keluar oleh air."
+      ]
+    },
+    {
+      "q": [
+        "Why are solar panels fitted to different parts of SELL?",
+        "Mengapakah panel suria dipasang di bahagian SELL yang berbeza?"
+      ],
+      "a": [
+        [
+          "To generate electricity while also serving building functions",
+          "Untuk menjana elektrik sambil memenuhi fungsi bangunan"
+        ],
+        [
+          "To produce solar electricity at night",
+          "Untuk menjana elektrik suria pada waktu malam"
+        ],
+        [
+          "To store rainwater inside the solar cells",
+          "Untuk menyimpan air hujan di dalam sel suria"
+        ]
+      ],
+      "correct": 0,
+      "why": [
+        "The canopy provides shade and the façades form building surfaces while generating electricity from sunlight.",
+        "Kanopi memberi teduhan dan fasad membentuk permukaan bangunan sambil menjana elektrik daripada cahaya matahari."
+      ]
+    },
+    {
+      "q": [
+        "What is the difference between the two energy stores?",
+        "Apakah perbezaan antara kedua-dua simpanan tenaga?"
+      ],
+      "a": [
+        [
+          "Both generate new energy",
+          "Kedua-duanya menjana tenaga baharu"
+        ],
+        [
+          "The battery stores electrical energy; chilled water stores cooling energy",
+          "Bateri menyimpan tenaga elektrik; air sejuk menyimpan tenaga penyejukan"
+        ],
+        [
+          "They both store rainwater",
+          "Kedua-duanya menyimpan air hujan"
+        ]
+      ],
+      "correct": 1,
+      "why": [
+        "Each helps meet a different demand later.",
+        "Setiap satu membantu memenuhi permintaan berbeza pada waktu kemudian."
+      ]
+    },
+    {
+      "q": [
+        "Why might a larger rainwater tank help?",
+        "Mengapakah tangki air hujan lebih besar mungkin membantu?"
+      ],
+      "a": [
+        [
+          "It makes water automatically safe to drink",
+          "Ia menjadikan air selamat diminum secara automatik"
+        ],
+        [
+          "It makes more rain fall",
+          "Ia menyebabkan lebih banyak hujan turun"
+        ],
+        [
+          "It may hold more water for later use",
+          "Ia mungkin menyimpan lebih banyak air untuk kegunaan kemudian"
+        ]
+      ],
+      "correct": 2,
+      "why": [
+        "More storage can reduce wasted runoff, depending on rainfall and demand.",
+        "Simpanan lebih besar boleh mengurangkan pembaziran air larian, bergantung pada hujan dan permintaan."
+      ]
+    },
+    {
+      "q": [
+        "Does net-zero energy over a year mean never using the grid?",
+        "Adakah tenaga sifar bersih setahun bermakna tidak pernah menggunakan grid?"
+      ],
+      "a": [
+        [
+          "Yes, even at night",
+          "Ya, walaupun pada waktu malam"
+        ],
+        [
+          "No, grid electricity may still be needed at some times",
+          "Tidak, elektrik grid mungkin masih diperlukan pada waktu tertentu"
+        ],
+        [
+          "Yes, because rainwater supplies electricity",
+          "Ya, kerana air hujan membekalkan elektrik"
+        ]
+      ],
+      "correct": 1,
+      "why": [
+        "An annual balance is different from balancing supply and demand every hour.",
+        "Imbangan tahunan berbeza daripada mengimbangkan bekalan dan permintaan setiap jam."
+      ]
+    }
   ]
 };

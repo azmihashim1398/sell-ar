@@ -2,38 +2,64 @@ window.TOUR_PATHS = [
   {
     "visitor": {
       "title": [
-        "Meet our energy-wise building",
+        "Meet the energy-wise building",
         "Kenali bangunan cekap tenaga"
       ],
       "lead": [
-        "This building is designed to use less electricity and make its own solar power. Look for three ideas: save energy, cool efficiently and generate electricity.",
-        "Bangunan ini direka untuk menggunakan kurang elektrik dan menjana kuasa suria sendiri. Cari tiga idea: jimat tenaga, sejukkan dengan cekap dan jana elektrik."
+        "Welcome to the Sustainable Energy Living Lab (SELL) at UniKL BMI. This building brings together real technologies that reduce energy demand, use energy efficiently and generate renewable electricity.",
+        "Selamat datang ke Makmal Hidup Tenaga Lestari (SELL) di UniKL BMI. Bangunan ini menggabungkan teknologi sebenar untuk mengurangkan permintaan tenaga, menggunakan tenaga dengan cekap dan menjana elektrik boleh baharu."
       ],
-      "prompt": [
-        "What should we do first?",
-        "Apakah yang perlu dilakukan dahulu?"
+      "image": "../home-v32/assets/photos/sell-exterior.png",
+      "caption": [
+        "Actual SELL building",
+        "Bangunan SELL sebenar"
+      ],
+      "primary": 0,
+      "task": [
+        "Rotate the building. Find the solar canopy and the glazed stair towers.",
+        "Putar bangunan. Cari kanopi suria dan menara tangga berkaca."
+      ],
+      "takeaway": [
+        "The first step is to need less energy, not simply to produce more.",
+        "Langkah pertama ialah mengurangkan keperluan tenaga, bukan sekadar menambah penjanaan."
       ],
       "options": [
         [
-          "Save energy",
-          "Jimat tenaga"
+          "Reduce demand",
+          "Kurangkan permintaan"
         ],
         [
-          "Add more equipment",
-          "Tambah peralatan"
+          "Use efficient systems",
+          "Guna sistem cekap"
+        ],
+        [
+          "Generate solar energy",
+          "Jana tenaga suria"
         ]
+      ],
+      "prompt": [
+        "Three ideas work together. Explore each.",
+        "Tiga idea saling melengkapi. Terokai setiap satu."
       ],
       "responses": [
         [
-          "Exactly! Lower demand means less energy has to be supplied.",
-          "Betul! Permintaan yang lebih rendah mengurangkan tenaga yang perlu dibekalkan."
+          "Shade and daylight can help reduce energy demand.",
+          "Teduhan dan cahaya siang boleh membantu mengurangkan permintaan tenaga."
         ],
         [
-          "Try reducing energy demand before adding supply.",
-          "Cuba kurangkan permintaan tenaga sebelum menambah bekalan."
+          "Efficient lighting and cooling use less energy for the same service.",
+          "Pencahayaan dan penyejukan cekap menggunakan kurang tenaga untuk perkhidmatan yang sama."
+        ],
+        [
+          "Solar panels supply part of the remaining electricity demand.",
+          "Panel suria membekalkan sebahagian permintaan elektrik yang tinggal."
         ]
       ],
-      "correct": 0
+      "visual": "principles",
+      "experienceTitle": [
+        "Explore the SELL building",
+        "Terokai bangunan SELL"
+      ]
     },
     "student": {
       "q": [
@@ -105,34 +131,56 @@ window.TOUR_PATHS = [
         "Biarkan bangunan membantu penjimatan"
       ],
       "lead": [
-        "Sunlight gives us light but also heat. Shade helps keep the sun off windows; openings beneath the big roof allow air to move.",
-        "Cahaya matahari memberi cahaya tetapi juga haba. Teduhan membantu menghalang matahari pada tingkap; ruang terbuka di bawah bumbung membenarkan udara bergerak."
+        "Sunlight gives us daylight, but it also brings heat. The raised canopy provides shade, and its open sides allow air movement. Careful building design can reduce lighting and cooling demand before equipment is switched on.",
+        "Cahaya matahari memberi cahaya siang, tetapi turut membawa haba. Kanopi tinggi memberi teduhan dan sisi terbuka membenarkan pergerakan udara. Reka bentuk bangunan yang baik boleh mengurangkan keperluan pencahayaan dan penyejukan sebelum peralatan dihidupkan."
       ],
-      "prompt": [
-        "Choose a window condition.",
-        "Pilih keadaan tingkap."
+      "image": "../home-v32/assets/photos/sell-tower.jpg",
+      "caption": [
+        "Actual glazed stair tower and raised canopy",
+        "Menara tangga berkaca dan kanopi tinggi sebenar"
+      ],
+      "primary": 0,
+      "task": [
+        "Move the time of day in the solar path lab and notice how shadows change.",
+        "Ubah waktu dalam makmal laluan matahari dan perhatikan perubahan bayang-bayang."
+      ],
+      "takeaway": [
+        "Passive design can reduce the work that electrical equipment has to do.",
+        "Reka bentuk pasif boleh mengurangkan kerja yang perlu dilakukan peralatan elektrik."
       ],
       "options": [
         [
-          "Unshaded window",
-          "Tingkap tanpa teduhan"
+          "Without shade",
+          "Tanpa teduhan"
         ],
         [
-          "Shaded window",
-          "Tingkap berteduh"
+          "With shade",
+          "Dengan teduhan"
         ]
+      ],
+      "prompt": [
+        "Try adding shade to a window.",
+        "Cuba tambah teduhan pada tingkap."
       ],
       "responses": [
         [
-          "Direct sunlight can warm the room.",
+          "Direct sunlight can warm a room.",
           "Cahaya matahari langsung boleh memanaskan bilik."
         ],
         [
-          "Less direct sun can mean less heat entering the room.",
-          "Kurang cahaya matahari langsung boleh mengurangkan haba masuk ke bilik."
+          "Shade intercepts some direct sunlight before it reaches the glass.",
+          "Teduhan menghalang sebahagian cahaya matahari langsung sebelum sampai ke kaca."
         ]
       ],
-      "visual": "shade"
+      "visual": "shade",
+      "also": [
+        1,
+        2
+      ],
+      "experienceTitle": [
+        "Follow the sun and shade",
+        "Ikuti matahari dan teduhan"
+      ]
     },
     "student": {
       "q": [
@@ -204,12 +252,22 @@ window.TOUR_PATHS = [
         "Siling yang menyejukkan"
       ],
       "lead": [
-        "Hidden pipes carry water through the concrete ceiling. Heat moves from the room into the cooler slab, then leaves with the water.",
-        "Paip tersembunyi membawa air melalui siling konkrit. Haba bergerak dari ruang ke papak lebih sejuk, kemudian dibawa keluar oleh air."
+        "In parts of SELL, water flows through hidden pipes embedded in the concrete slab. The cooler slab absorbs heat from the room, and circulating water carries that heat away. This is called a Thermally Activated Building System (TABS).",
+        "Di sebahagian SELL, air mengalir melalui paip tersembunyi dalam papak konkrit. Papak yang lebih sejuk menyerap haba dari ruang, dan air yang beredar membawa haba keluar. Ini dipanggil Sistem Bangunan Diaktifkan Secara Terma (TABS)."
       ],
-      "prompt": [
-        "Reveal the hidden pipes.",
-        "Dedahkan paip tersembunyi."
+      "image": "../home-v32/assets/review/tabs-installation.webp",
+      "caption": [
+        "Actual SELL slab before the concrete was poured",
+        "Papak sebenar SELL sebelum konkrit dituang"
+      ],
+      "primary": 0,
+      "task": [
+        "Follow the cooling route from the chiller to the rooms. Look for the hidden slab pipes.",
+        "Ikuti laluan penyejukan daripada penyejuk ke bilik. Cari paip papak tersembunyi."
+      ],
+      "takeaway": [
+        "The ceiling does not create cold; the system removes heat from the room.",
+        "Siling tidak mencipta kesejukan; sistem mengeluarkan haba dari ruang."
       ],
       "options": [
         [
@@ -217,21 +275,38 @@ window.TOUR_PATHS = [
           "Permukaan siling"
         ],
         [
-          "X-ray view",
-          "Pandangan sinar-X"
+          "Reveal hidden pipes",
+          "Dedahkan paip tersembunyi"
         ]
+      ],
+      "prompt": [
+        "What is hidden inside the ceiling?",
+        "Apakah yang tersembunyi di dalam siling?"
       ],
       "responses": [
         [
-          "The pipes are hidden in the slab.",
-          "Paip tersembunyi dalam papak."
+          "The concrete slab appears solid from below.",
+          "Papak konkrit kelihatan pepejal dari bawah."
         ],
         [
-          "Blue lines show the conceptual water circuit; heat flows toward the cooled slab.",
-          "Garis biru menunjukkan litar air konseptual; haba mengalir ke papak sejuk."
+          "Cool water in embedded pipes carries heat away.",
+          "Air sejuk di dalam paip tertanam membawa haba keluar."
         ]
       ],
-      "visual": "tabs"
+      "visual": "tabs",
+      "also": [
+        2,
+        5,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "experienceTitle": [
+        "See how the building is cooled",
+        "Lihat cara bangunan disejukkan"
+      ]
     },
     "student": {
       "q": [
@@ -303,12 +378,22 @@ window.TOUR_PATHS = [
         "Cahaya matahari menjadi elektrik"
       ],
       "lead": [
-        "The roof makes electricity and gives shade. Even the printed sign and the semi-transparent staircase glazing produce power!",
-        "Bumbung menjana elektrik dan memberi teduhan. Papan tanda bercetak serta kaca tangga separa telus juga menjana elektrik!"
+        "SELL uses solar panels in three places: the roof canopy, the printed façade sign and the semi-transparent PV panels on two stair towers. Each receives a different amount of sunlight depending on its orientation and the time of day.",
+        "SELL menggunakan panel suria di tiga tempat: kanopi bumbung, papan tanda fasad bercetak dan panel PV separa telus pada dua menara tangga. Setiap satu menerima jumlah cahaya matahari berbeza mengikut orientasi dan waktu."
       ],
-      "prompt": [
-        "Choose the weather.",
-        "Pilih keadaan cuaca."
+      "image": "../home-v32/assets/review/pv-building.webp",
+      "caption": [
+        "Drawing-based model of the three PV installations",
+        "Model berdasarkan lukisan tiga pemasangan PV"
+      ],
+      "primary": 0,
+      "task": [
+        "Compare the roof, printed façade and vertical PV output in the morning and afternoon.",
+        "Bandingkan keluaran PV bumbung, fasad bercetak dan PV menegak pada waktu pagi dan petang."
+      ],
+      "takeaway": [
+        "Solar panels can serve as part of the building as well as generating electricity.",
+        "Panel suria boleh menjadi sebahagian bangunan selain menjana elektrik."
       ],
       "options": [
         [
@@ -324,21 +409,35 @@ window.TOUR_PATHS = [
           "Malam"
         ]
       ],
+      "prompt": [
+        "How does weather affect solar power?",
+        "Bagaimanakah cuaca mempengaruhi kuasa suria?"
+      ],
       "responses": [
         [
-          "More sunlight usually means more PV output.",
-          "Lebih cahaya matahari biasanya bermakna lebih keluaran PV."
+          "More sunlight usually means more solar electricity.",
+          "Lebih cahaya matahari biasanya bermakna lebih banyak elektrik suria."
         ],
         [
-          "Clouds reduce available sunlight; the panels can still generate electricity.",
-          "Awan mengurangkan cahaya tersedia; panel masih boleh menjana elektrik."
+          "Clouds reduce sunlight, but solar panels may still generate.",
+          "Awan mengurangkan cahaya matahari, tetapi panel suria masih boleh menjana elektrik."
         ],
         [
-          "No sunlight means no solar generation.",
-          "Tiada cahaya matahari bermakna tiada penjanaan suria."
+          "Without sunlight there is no solar generation.",
+          "Tanpa cahaya matahari tiada penjanaan suria."
         ]
       ],
-      "visual": "pv"
+      "visual": "pv",
+      "also": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "experienceTitle": [
+        "Explore the three solar installations",
+        "Terokai tiga pemasangan suria"
+      ]
     },
     "student": {
       "q": [
@@ -426,46 +525,79 @@ window.TOUR_PATHS = [
   {
     "visitor": {
       "title": [
-        "Save sunshine for later",
-        "Simpan cahaya matahari untuk kemudian"
+        "Save energy for later",
+        "Simpan tenaga untuk kemudian"
       ],
       "lead": [
-        "Stored energy can help meet demand after sunset. Storage does not create energy and has losses.",
-        "Tenaga tersimpan boleh membantu memenuhi permintaan selepas matahari terbenam. Simpanan tidak mencipta tenaga dan mengalami kehilangan."
+        "Solar electricity is not always available when it is needed. Batteries can store electrical energy; insulated chilled-water tanks can store cooling energy. The two stores serve different purposes.",
+        "Elektrik suria tidak selalu tersedia apabila diperlukan. Bateri boleh menyimpan tenaga elektrik; tangki air sejuk berpenebat boleh menyimpan tenaga penyejukan. Kedua-dua simpanan mempunyai fungsi berbeza."
       ],
-      "prompt": [
-        "When could storage help?",
-        "Bilakah simpanan boleh membantu?"
+      "image": "../home-v32/assets/review/bess.webp",
+      "caption": [
+        "Drawing-based battery system model",
+        "Model sistem bateri berdasarkan lukisan"
+      ],
+      "primary": 0,
+      "task": [
+        "Run a day from morning to evening. Watch when the battery charges, supplies the building or needs help from the grid.",
+        "Jalankan simulasi dari pagi hingga petang. Perhatikan bila bateri dicas, membekalkan tenaga atau memerlukan bantuan grid."
+      ],
+      "takeaway": [
+        "Storage moves energy use to a different time; it does not create energy.",
+        "Simpanan mengalihkan penggunaan tenaga ke waktu lain; ia tidak mencipta tenaga."
       ],
       "options": [
         [
-          "Sunny afternoon",
-          "Petang cerah"
+          "Surplus solar",
+          "Lebihan suria"
         ],
         [
           "After sunset",
           "Selepas matahari terbenam"
         ],
         [
-          "Empty battery",
-          "Bateri kosong"
+          "Energy store empty",
+          "Simpanan tenaga kosong"
         ]
+      ],
+      "prompt": [
+        "What can stored energy do?",
+        "Apakah yang boleh dilakukan tenaga tersimpan?"
       ],
       "responses": [
         [
-          "Surplus solar energy may charge the battery or run the chiller to store cooling.",
-          "Lebihan tenaga suria boleh mengecas bateri atau mengendalikan penyejuk bagi menyimpan penyejukan."
+          "Available surplus can charge batteries or help run a chiller to store cooling.",
+          "Lebihan tersedia boleh mengecas bateri atau membantu mengendalikan penyejuk untuk menyimpan tenaga penyejukan."
         ],
         [
-          "Energy stored earlier may serve demand, subject to usable capacity.",
-          "Tenaga tersimpan lebih awal boleh memenuhi permintaan, tertakluk pada kapasiti boleh guna."
+          "Stored energy may meet some demand: batteries for electricity, chilled water for cooling.",
+          "Tenaga tersimpan mungkin memenuhi sebahagian permintaan: bateri untuk elektrik, air sejuk untuk penyejukan."
         ],
         [
-          "A depleted battery cannot supply further energy until charged.",
-          "Bateri habis tidak boleh membekalkan tenaga lagi sehingga dicas."
+          "When usable stored energy is depleted, another supply or cooling source is needed.",
+          "Apabila tenaga tersimpan yang boleh guna habis, bekalan atau sumber penyejukan lain diperlukan."
         ]
       ],
-      "visual": "storage"
+      "visual": "storage",
+      "also": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "extraImages": [
+        {
+          "image": "../home-v32/assets/review/tes.webp",
+          "caption": [
+            "Actual chilled-water storage tanks",
+            "Tangki simpanan air sejuk sebenar"
+          ]
+        }
+      ],
+      "experienceTitle": [
+        "Spend a day in the energy lab",
+        "Luangkan sehari di makmal tenaga"
+      ]
     },
     "student": {
       "q": [
@@ -547,42 +679,63 @@ window.TOUR_PATHS = [
         "Setiap titis hujan berharga"
       ],
       "lead": [
-        "Rainwater can replace some treated mains water for non-drinking uses. When the tank is full, excess water overflows.",
-        "Air hujan boleh menggantikan sebahagian air terawat untuk kegunaan bukan minuman. Apabila tangki penuh, air berlebihan melimpah."
+        "Rain from the roof is collected in a compact tank at SELL. The tank supplies an outdoor tap through a small pipe; the larger pipe leads to the drain. Stored rainwater can substitute for some treated water in suitable non-drinking uses.",
+        "Air hujan dari bumbung dikumpul dalam tangki kecil di SELL. Tangki membekalkan pili luar melalui paip kecil; paip besar menuju ke saliran. Air hujan tersimpan boleh menggantikan sebahagian air terawat bagi kegunaan bukan minuman yang sesuai."
       ],
-      "prompt": [
-        "What happens to water on the roof?",
-        "Apakah berlaku kepada air di bumbung?"
+      "image": "../home-v32/assets/review/rainwater-installed.png",
+      "caption": [
+        "Illustration of observed installation · not to scale",
+        "Ilustrasi pemasangan diperhatikan · bukan mengikut skala"
+      ],
+      "primary": 0,
+      "task": [
+        "Try two tank sizes under the same rainfall and demand. Notice how storage size affects water available.",
+        "Cuba dua saiz tangki bagi hujan dan permintaan yang sama. Perhatikan kesan saiz simpanan kepada air tersedia."
+      ],
+      "takeaway": [
+        "A larger tank may save more water, but rainfall, demand and space also matter.",
+        "Tangki lebih besar mungkin menjimatkan lebih banyak air, tetapi hujan, permintaan dan ruang turut penting."
       ],
       "options": [
         [
-          "First rainfall",
-          "Hujan awal"
+          "Rain falls",
+          "Hujan turun"
         ],
         [
-          "Continued rainfall",
-          "Hujan berterusan"
+          "Use the tap",
+          "Gunakan pili"
         ],
         [
           "Tank full",
           "Tangki penuh"
         ]
       ],
+      "prompt": [
+        "Follow the water.",
+        "Ikuti aliran air."
+      ],
       "responses": [
         [
-          "Where a first-flush diverter is installed, initial dirty runoff is diverted away from storage. The SELL arrangement requires confirmation.",
-          "Jika alat pengalihan siraman awal dipasang, aliran awal yang kotor dialihkan daripada simpanan. Susunan SELL perlu disahkan."
+          "Roof runoff may add water to the tank.",
+          "Aliran air dari bumbung boleh menambah air dalam tangki."
         ],
         [
-          "Relatively cleaner runoff can enter the tank for non-potable reuse. Treatment may still be needed.",
-          "Aliran yang lebih bersih boleh memasuki tangki untuk guna semula bukan minuman. Rawatan mungkin masih diperlukan."
+          "The small outlet pipe supplies the outdoor tap when water is available.",
+          "Paip keluar kecil membekalkan pili luar apabila air tersedia."
         ],
         [
-          "Additional runoff overflows; stored water can later supply selected uses.",
-          "Larian tambahan melimpah; air tersimpan boleh membekalkan kegunaan terpilih kemudian."
+          "A full tank cannot hold more water. The exact overflow and treatment arrangements at SELL are not confirmed.",
+          "Tangki penuh tidak dapat menyimpan lebih banyak air. Susunan limpahan dan rawatan sebenar di SELL belum disahkan."
         ]
       ],
-      "visual": "water"
+      "visual": "water",
+      "also": [
+        1
+      ],
+      "experienceTitle": [
+        "Follow the roof-to-tap journey",
+        "Ikuti laluan dari bumbung ke pili"
+      ]
     },
     "student": {
       "q": [
@@ -660,39 +813,68 @@ window.TOUR_PATHS = [
   {
     "visitor": {
       "title": [
-        "What does net zero mean?",
-        "Apakah maksud sifar bersih?"
+        "Bring it all together: net zero",
+        "Gabungkan semuanya: sifar bersih"
       ],
       "lead": [
-        "The design aims to produce more solar energy than the building uses over a year. It can still need grid electricity when there is no sun.",
-        "Reka bentuk menyasarkan lebih banyak tenaga suria daripada penggunaan setahun. Bangunan masih boleh memerlukan elektrik grid ketika tiada matahari."
+        "SELL aims to produce at least as much renewable electricity as it consumes over a year. A building can achieve an annual balance yet need grid electricity at night or when solar output is low. This is a design objective, not a verified operating result.",
+        "SELL menyasarkan penjanaan elektrik boleh baharu sekurang-kurangnya menyamai penggunaan setahun. Bangunan boleh mencapai imbangan tahunan tetapi masih memerlukan elektrik grid pada waktu malam atau apabila keluaran suria rendah. Ini ialah objektif reka bentuk, bukan hasil operasi yang disahkan."
       ],
-      "prompt": [
-        "Does annual surplus mean the building never uses grid electricity?",
-        "Adakah lebihan tahunan bermaksud bangunan tidak pernah menggunakan elektrik grid?"
+      "image": "../home-v32/assets/review/ar11-building.webp",
+      "caption": [
+        "Drawing-based whole-building energy model",
+        "Model tenaga seluruh bangunan berdasarkan lukisan"
+      ],
+      "primary": 0,
+      "task": [
+        "Open the dynamic building model. Follow how solar power, storage, cooling and the grid interact over a simulated day.",
+        "Buka model bangunan dinamik. Ikuti interaksi kuasa suria, simpanan, penyejukan dan grid sepanjang hari simulasi."
+      ],
+      "takeaway": [
+        "Net zero over a year does not mean zero grid electricity at every hour.",
+        "Sifar bersih sepanjang tahun tidak bermakna tiada elektrik grid pada setiap jam."
       ],
       "options": [
         [
-          "Yes",
-          "Ya"
+          "Daytime",
+          "Waktu siang"
         ],
         [
-          "No",
-          "Tidak"
+          "Night-time",
+          "Waktu malam"
         ]
+      ],
+      "prompt": [
+        "Compare daytime and night-time.",
+        "Bandingkan waktu siang dan malam."
       ],
       "responses": [
         [
-          "Think about night-time and cloudy periods.",
-          "Fikirkan waktu malam dan tempoh mendung."
+          "Solar generation can meet some demand and help charge storage when surplus is available.",
+          "Penjanaan suria boleh memenuhi sebahagian permintaan dan membantu mengecas simpanan apabila lebihan tersedia."
         ],
         [
-          "Correct. Annual energy balance and instantaneous power balance are different.",
-          "Betul. Imbangan tenaga tahunan dan imbangan kuasa seketika adalah berbeza."
+          "At night, solar generation stops; stored energy or the grid may supply demand.",
+          "Pada malam hari, penjanaan suria berhenti; tenaga tersimpan atau grid mungkin membekalkan permintaan."
         ]
       ],
-      "correct": 1,
-      "visual": "balance"
+      "visual": "balance",
+      "also": [
+        0
+      ],
+      "primaryLink": {
+        "title": [
+          "Whole-building energy overview (AR11)",
+          "Gambaran tenaga seluruh bangunan (AR11)"
+        ],
+        "model": "../ar11/",
+        "ar": "../ar11/ar.html",
+        "print": "../ar11/target-print.pdf"
+      },
+      "experienceTitle": [
+        "See the whole building working together",
+        "Lihat seluruh bangunan berfungsi bersama"
+      ]
     },
     "student": {
       "q": [
