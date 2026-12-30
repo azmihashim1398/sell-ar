@@ -6,3 +6,17 @@
 
 /* The architectural model stays uncluttered; a functional schematic sits beside it. */
 .flow-panel .row{align-items:baseline;flex-wrap:wrap}.flow-panel h2{margin-bottom:4px}.flow-diagram{background:#f4f8f7;border:1px solid var(--line);border-radius:12px;padding:6px}.flow-diagram svg{width:100%;height:auto;display:block}.flow-pulse{stroke-dasharray:2 13;animation:flowmove 1.15s linear infinite}@keyframes flowmove{to{stroke-dashoffset:-30}}@media(prefers-reduced-motion:reduce){.flow-pulse{animation:none}}.diagram-legend{gap:8px 12px;margin:10px 0 5px}.day-adjust summary,.interval-details summary{font-weight:700;font-size:14px;cursor:pointer}.interval-details{padding:10px 0}.day-adjust[open] summary,.interval-details[open] summary{margin-bottom:10px}.ar-page dialog .flow-panel{padding:8px;margin:0 0 12px;clear:both}.ar-page dialog .flow-panel h2{font-size:18px}.ar-page dialog .flow-panel .diagram-legend{font-size:12px}.ar-page dialog .flow-panel p{font-size:12px}
+
+/* Building response legend and quick time comparisons */
+.building-summary{display:grid;gap:3px;background:#edf5f4;border-radius:10px;padding:10px 12px;margin:9px 0;color:#173447;font-size:13px}
+.building-summary strong{font-size:15px}.building-summary span{color:#526b73;font-variant-numeric:tabular-nums}
+.building-summary.short{border-left:4px solid #bd5a33}
+.building-legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.window-light{background:#e9ca86;border:1px solid #b39049}
+.visual-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:9px 0 14px;font-size:13px;font-weight:650}.visual-links a{color:var(--teal)}
+.visual-explanation{font-size:12px;margin:7px 0}
+.time-jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:7px}
+.time-jumps button{font-size:12px;min-height:32px;padding:5px 4px;font-variant-numeric:tabular-nums;background:#fff}
+.time-jumps button[aria-pressed=true]{background:#087b6d;color:#fff}
+.ar-page .building-summary{padding:6px 8px;margin:5px 0;font-size:11px}.ar-page .building-summary strong{font-size:12px}
+.ar-page .building-legend{font-size:10px;gap:3px 9px}.ar-page .quick-row>b{font-size:12px;max-width:100%}

@@ -7,10 +7,14 @@ const presets={
  peak:{weather:65,electric:100,cooling:110,battery:60,thermal:50,grid:true},
  island:{weather:25,electric:60,cooling:75,battery:45,thermal:40,grid:false}
 };
-let highlight=false;let cfg={...presets.sunny},sim=E.simulate(cfg),index=108,playing=false,tracked=false,comp,model,rotation=-8,zoom=1,baseScale=1,frameTime=0,elapsed=0,preset='sunny';
+let highlight=false,dynamic=true;let cfg={...presets.sunny},sim=E.simulate(cfg),index=108,playing=false,tracked=false,comp,model,rotation=-8,zoom=1,baseScale=1,frameTime=0,elapsed=0,preset='sunny';
 const fmt=x=>Math.abs(x).toFixed(1), clock=i=>String(Math.floor(i/12)).padStart(2,'0')+':'+String((i%12)*5).padStart(2,'0');
 function render(){
- const r=sim.rows[index], t=sim.totals;
+ const r=sim.rows[index], t=sim.totals, visual=window.SellBuilding.state(r,cfg);
+ const phase=dynamic?(highlight?'Identifying all PV surfaces':visual.sun):'Plain architectural view';
+ for(const id of ['visual-phase','stage-phase'])if($(id))$(id).textContent=phase;
+ if($('visual-service')){$('visual-service').textContent=fmt(visual.served*100)+'% base demand served · '+fmt(r.coolServed)+' / '+fmt(r.cool)+' kWₜₕ cooling';$('visual-service').parentElement.classList?.toggle('short',visual.electricShort||visual.coolingShort)}
+ document.querySelectorAll('[data-jump]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.jump===index)));
  $('time-label').textContent=clock(index);$('time').value=index;
  $('play').textContent=playing?'Pause day':'Play day';
  const vals={'pv':fmt(r.pvAvail)+' / '+fmt(r.pv)+' kW','base':fmt(r.baseServed)+' / '+fmt(r.base)+' kW','battery-flow':fmt(r.bat)+' kW '+(r.bat>0.01?'out':r.bat<-.01?'in':'idle'),grid:fmt(r.grid)+' kW','chiller':fmt(r.chillerElectric)+' kW','cooling':fmt(r.coolServed)+' / '+fmt(r.cool)+' kWₜₕ','thermal-flow':fmt(r.tesOut||r.tesIn)+' kWₜₕ '+(r.tesOut>.01?'out':r.tesIn>.01?'in':'idle'),curtailed:fmt(r.curtailed)+' kW','battery-soc':fmt(r.batSOC)+'%','thermal-soc':fmt(r.tesSOC)+'%','grid-state':cfg.grid?'Connected':'Isolated','weather-out':cfg.weather+'%','electric-out':cfg.electric+' kW','cooling-out':cfg.cooling+' kWₜₕ','battery-out':cfg.battery+'%','thermal-out':cfg.thermal+'%'};
@@ -56,27 +60,71 @@ function bind(){
   }
  }
  
+ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{playing=false;index=+b.dataset.jump;render()});
+ $('dynamic').onclick=()=>{dynamic=!dynamic;if(!dynamic)highlight=false;$('dynamic').setAttribute('aria-pressed',String(dynamic));$('dynamic').textContent=dynamic?'Dynamic view':'Plain view';$('highlight').setAttribute('aria-pressed',String(highlight));$('highlight').textContent=highlight?'Clear PV identification':'Identify PV';render()};
  $('cut').onclick=()=>{if(comp){comp.cut=!comp.cut;comp.refresh(sim.rows[index]);$('cut').textContent=comp.cut?'Show roof':'Hide roof'}};
- $('highlight').onclick=()=>{highlight=!highlight;$('highlight').setAttribute('aria-pressed',String(highlight));$('highlight').textContent=highlight?'Clear PV highlight':'Highlight PV';if(comp)comp.refresh(sim.rows[index])};
+ $('highlight').onclick=()=>{highlight=!highlight;if(highlight&&!dynamic){dynamic=true;$('dynamic').setAttribute('aria-pressed','true');$('dynamic').textContent='Dynamic view'}$('highlight').setAttribute('aria-pressed',String(highlight));$('highlight').textContent=highlight?'Clear PV identification':'Identify PV';render()};
  window.addEventListener('resize',drawChart);render();
 }
 if(T)AFRAME.registerComponent('energy-model',{
- init(){comp=this;this.ready=false;this.cut=false;this.roof=[];this.pv=[];
+ init(){comp=this;this.ready=false;this.cut=false;this.roof=[];this.groups={roof:[],printed:[],verticalNE:[],verticalW:[],slab:[],windows:[]};
  this.el.addEventListener('model-loaded',()=>{
   this.el.getObject3D('mesh').traverse(o=>{
-   if(o.name.startsWith('roof__')||o.name.startsWith('steel__'))this.roof.push(o);
+   const n=o.name||'';
+   if(n.startsWith('roof__')||n.startsWith('steel__'))this.roof.push(o);
    if(!o.isMesh)return;
-   if(/^roof__PV.*(?:laminate|alternate)/i.test(o.name)||o.name.startsWith('roof__Translucent')||o.name.startsWith('sign__Printed')||o.name.startsWith('stairs__PV_NE_active')||o.name.startsWith('stairs__PV_W_active')){
+   let k=null;
+   if(/^roof__PV.*(?:laminate|alternate)/i.test(n))k='roof';
+   else if(n.startsWith('sign__Printed'))k='printed';
+   else if(n.startsWith('stairs__PV_NE_active'))k='verticalNE';
+   else if(n.startsWith('stairs__PV_W_active'))k='verticalW';
+   else if(n.startsWith('slab__Concrete slab'))k='slab';
+   else if(n.startsWith('walls__Glazing'))k='windows';
+   if(k){
     const mats=Array.isArray(o.material)?o.material:[o.material];const clones=mats.map(m=>m.clone());o.material=Array.isArray(o.material)?clones:clones[0];
-    for(const m of clones)if(m.emissive)this.pv.push({m,c:m.emissive.clone(),i:m.emissiveIntensity});
+    for(const m of clones)if(m.emissive&&m.color)this.groups[k].push({m,e:m.emissive.clone(),c:m.color.clone(),i:m.emissiveIntensity});
    }
-  });this.ready=true;$('model-status').textContent='Interactive 3D ready';this.refresh(sim.rows[index])
+  });
+  // The light lives with the model: orbiting it does not rotate the sun relative to the building.
+  this.solar=new T.DirectionalLight(0xffe5b0,0.8);
+  this.solar.target.position.set(0,0,0);this.el.object3D.add(this.solar,this.solar.target);
+  this.ready=true;$('model-status').textContent='Interactive 3D ready';this.refresh(sim.rows[index])
  });
  this.el.addEventListener('model-error',()=>{$('model-status').textContent='Model failed to load · check assets folder'});
  },
- refresh(r){if(!this.ready)return;for(const o of this.roof)o.visible=!this.cut;for(const {m,c,i} of this.pv){if(highlight){m.emissive.setHex(0xe1a332);m.emissiveIntensity=.3+Math.min(1,r.pvAvail/150)*.7}else{m.emissive.copy(c);m.emissiveIntensity=i}}},
+ refresh(r){
+  if(!this.ready)return;
+  const v=window.SellBuilding.state(r,cfg),d=dynamic?v.day:1;
+  for(const o of this.roof)o.visible=!this.cut;
+  const ambient=$('ambient-light'),fill=$('fill-light');
+  if(ambient)ambient.setAttribute('light','intensity',dynamic ? .38+.40*d : .78);
+  if(fill)fill.setAttribute('light','intensity',dynamic ? .19+.08*(1-d) : .35);
+  this.solar.position.set(dynamic?v.east*40:20,dynamic?Math.max(.6,v.up*40):40, dynamic?0:30);
+  this.solar.intensity=dynamic?d*(.20+.68*v.weather):.8;
+  if(!document.body.classList.contains('ar-page')){
+   const scene=this.el.sceneEl;
+   if(scene){const night=new T.Color(0x243849),day=new T.Color(0xdce9eb);night.lerp(day,d);scene.setAttribute('background','color','#'+night.getHexString())}
+  }
+  const apply=(items,amount,hex,colourMix=0)=>{
+   for(const {m,e,c,i} of items){
+    m.color.copy(c);m.emissive.copy(e);m.emissiveIntensity=i;
+    if(amount>.001){
+     m.emissive.setHex(hex);m.emissiveIntensity=amount;
+     if(colourMix)m.color.lerp(new T.Color(hex),Math.min(1,colourMix*amount));
+    }
+   }
+  };
+  for(const k of ['roof','printed','verticalNE','verticalW']){
+   const x=highlight ? .85 : dynamic ? v.exposure[k]*.70 : 0;
+   apply(this.groups[k],x,0xe6a332,.12);
+  }
+  // Structural slabs are a building-wide cooling indicator, not a per-room temperature map.
+  apply(this.groups.slab,dynamic&&v.cooling>0 ? .16+.54*v.cooling : 0,0x168edb,.45);
+  // At night, windows represent proportion of base electrical demand served (not actual lighting circuits).
+  apply(this.groups.windows,dynamic?v.windowGlow*.75:0,0xffd38a,.55);
+ },
  tick(t,dt){if(!this.ready)return;if(!document.body.classList.contains('ar-page')||tracked){if(playing){frameTime+=Math.min(dt,100);if(frameTime>=300){frameTime-=300;index=Math.min(287,index+1);if(index===287)playing=false;render()}}}}
 });
-window.ENERGY={setTracking:v=>{tracked=!!v},getState:()=>({index,playing,preset,cfg,record:sim.rows[index],totals:sim.totals}),changePreset};
+window.ENERGY={setTracking:v=>{tracked=!!v},getState:()=>({index,playing,preset,cfg,dynamic,highlight,visual:window.SellBuilding.state(sim.rows[index],cfg),record:sim.rows[index],totals:sim.totals}),changePreset};
 document.addEventListener('DOMContentLoaded',bind);
 })();
