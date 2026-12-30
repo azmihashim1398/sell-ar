@@ -13,7 +13,7 @@ function render(){
  [...$('inverters').children].forEach((b,i)=>{const v=sim.inverters[i];b.setAttribute('aria-pressed',String(v.id===cfg.inverter));b.querySelector('span').textContent=fmt(v.kwp,2)+' kWp · '+v.count+' strings'});
  // Rebuild tracker controls only when configuration changes; focus is restored on keyboard navigation.
  const oldFocus=document.activeElement?.dataset?.tracker;
- $('tracks').innerHTML=inv.track.map(v=>'<button class="tracker" data-tracker="'+v.mppt+'" aria-pressed="'+(v.mppt===cfg.mppt)+'" aria-label="MPPT '+v.mppt+', '+v.strings.map(s=>s.n+' modules').join(' and ')+'"><div class="ports">'+v.strings.map(s=>port(s)).join('')+(v.parallel===1?empty():'')+'</div><div class="tracking"><b>MPPT '+String(v.mppt).padStart(2,'0')+'</b><small>'+fmt(v.kwp,2)+' kWp</small><small class="'+(v.designAlert?'warn':'')+'">'+(v.designAlert?'⚠ STC review':v.type==='printed'?'Assumed':v.parallel+' input'+(v.parallel>1?'s':''))+'</small></div></button>').join('');
+ $('tracks').innerHTML=inv.track.map(v=>'<button class="tracker" data-tracker="'+v.mppt+'" aria-pressed="'+(v.mppt===cfg.mppt)+'" aria-label="MPPT '+v.mppt+', '+v.strings.map(s=>s.n+' modules').join(' and ')+'"><div class="ports">'+v.strings.map(s=>port(s)).join('')+(v.parallel===1?empty():'')+'</div><div class="tracking"><b>MPPT '+String(v.mppt).padStart(2,'0')+'</b><small>'+fmt(v.kwp,2)+' kWp</small><small class="'+(v.designAlert?'warn':'')+'">'+(v.designAlert?'⚠ STC headroom':v.type==='printed'?'Assumed':v.parallel+' input'+(v.parallel>1?'s':''))+'</small></div></button>').join('');
  if(oldFocus)$('tracks').querySelector('[data-tracker="'+oldFocus+'"]')?.focus({preventScroll:true});
  $('candidate').value=cfg.candidate;$('invName').textContent='INV '+cfg.inverter;$('invAC').textContent=fmt(inv.ac)+' kW';
  $('temp').value=cfg.temp;$('irr').value=cfg.irr;$('localIrr').value=cfg.localIrr;$('shade').checked=cfg.shade;$('localIrr').disabled=!cfg.shade;
@@ -22,17 +22,17 @@ function render(){
  $('modeNote').textContent=oc?'Open-circuit reference: no delivered current or power. Voc is temperature-corrected at 1000 W/m², not an irradiance-specific estimate.':'MPP operation: power and current respond to the irradiance controls. Voc remains a separate reference at 1000 W/m².';
  $('detailTitle').textContent='INV '+cfg.inverter+' · MPPT '+cfg.mppt;
  $('detailSub').textContent=t.m.name+' · '+t.parallel+' parallel string'+(t.parallel>1?'s':'')+' · '+t.g+' W/m²'+(t.type==='printed'?' · assumed input':' · provisional temperature model');
- $('detailTag').innerHTML=t.designAlert?'<span class="pill">Inverter headroom review</span>':t.type==='printed'?'<span class="pill">Assumed mapping</span>':'';
+ $('detailTag').innerHTML=t.designAlert?'<span class="pill">Low inverter headroom</span>':t.type==='printed'?'<span class="pill">Assumed mapping</span>':'';
  $('stringDiagram').innerHTML='<div class="stringdiag">'+t.strings.map(s=>port(s,true)).join('')+'<small>'+t.n+' modules in series per string; '+t.parallel+' string'+(t.parallel>1?'s in parallel':'')+'. Series adds voltage; parallel adds current.</small></div>';
  const R=(name,value,state='')=>'<div class="reading '+state+'"><small>'+name+'</small><strong>'+value+'</strong></div>';
  const active=t.g>0&&!oc;
  $('readings').innerHTML=R('Voc reference @ 1000 W/m²',fmt(t.vocRef)+' V',t.inverterAlert?'danger':t.refAlert||t.designAlert?'warn':'')+R('Approx. MPP voltage',active?fmt(t.vmp)+' V':'—',active&&t.ratedAlert?'warn':'')+R('Total MPP current',fmt(active?t.impp:0,2)+' A',active&&t.currentAlert?'warn':'')+R('Rated DC capacity',fmt(t.kwp,2)+' kWp')+R(oc?'Delivered DC power':'Estimated MPP DC power',fmt(active?t.pdc:0,2)+' kW')+R('Isc estimate at selected irradiance',fmt(t.isc,2)+' A')+R('Module system voltage rating',fmt(t.m.voltage,0)+' V')+R('Inverter headroom at STC',fmt(t.stcHeadroom,2)+' V',t.designAlert?'warn':'');
  const bar=(label,val,color)=>'<div class="voltrow"><div class="voltlab"><span>'+label+'</span><b>'+fmt(val)+' V</b></div><div class="voltline"><div class="voltfill" style="width:'+Math.min(100,val/16)+'%;background:'+color+'"></div><i style="left:50%"></i><i class="invlimit" style="left:62.5%"></i><i class="modlimit" style="left:'+(t.m.voltage/16)+'%"></i></div></div>';
  $('voltBars').innerHTML=bar('Open circuit · reference irradiance',t.vocRef,t.inverterAlert?'#ff9687':t.refAlert?'#f0b968':'#76c4e9')+bar('MPP voltage · approximate temperature model',t.vmp,'#65d9b2');
- $('moduleLimitLegend').textContent=fmt(t.m.voltage,0)+' V module rating'+(t.type==='vision'?' (new sheet, applicability pending)':'');
+ $('moduleLimitLegend').textContent=fmt(t.m.voltage,0)+' V module rating'+(t.type==='vision'?' (confirmed module)':'');
  let warnings=[];
  if(t.stcVoc>t.m.voltage)warnings.push('STC Voc exceeds the supplied '+t.m.voltage+' V module rating.');
- if(t.stcHeadroom<=10)warnings.push('STC: '+fmt(t.stcVoc,2)+' V nominal Voc; inverter headroom '+fmt(t.stcHeadroom,2)+' V. Nine 20-module strings need minimum-temperature, tolerance and as-built design verification.');
+ if(t.stcHeadroom<=10)warnings.push('STC: '+fmt(t.stcVoc,2)+' V nominal Voc; inverter headroom '+fmt(t.stcHeadroom,2)+' V. Temperature and manufacturing tolerances are not included in this STC value.');
  if(t.inverterAlert)warnings.push('Estimated temperature-corrected Voc exceeds the 1000 V inverter maximum at reference irradiance. For UniKL Vision the coefficient is provisional.');
  if(t.refAlert)warnings.push('Temperature-corrected Voc exceeds '+t.m.voltage+' V module rating at reference irradiance.');
  if(t.ratedAlert)warnings.push('Approximate MPP voltage is outside the 500–800 V nominal-power range, not necessarily outside the wider tracking range.');
