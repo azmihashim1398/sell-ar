@@ -2,8 +2,8 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),E=window.TESEngine,T=window.AFRAME?.THREE;
 const modes={
- charge:{title:'Charge · store cooling',desc:'The chiller removes heat from the water. In the ideal stratified model, colder water enters below and the cold layer grows.'},
- discharge:{title:'Discharge · supply cooling',desc:'Stored cooling serves the load. The ideal cold layer shrinks as warmer return water replaces it; the tank stays full.'},
+ charge:{title:'Charge · store cooling',desc:'Blue: chilled water enters all four zones below. Orange: warmer water leaves above and returns to the chiller. The cold layer grows.'},
+ discharge:{title:'Discharge · supply cooling',desc:'Blue: stored chilled water leaves all four zones below for cooling loads. Orange: warmer return water enters above. The cold layer shrinks.'},
  standby:{title:'Standby · hold cooling',desc:'No charging or discharging. Stored cooling stays constant in this ideal example (standing losses are ignored).'}
 };
 let cfg={...E.defaults},tracked=false,mode='charge',cut=true,playing=true,soc=.50,rotation=-15,zoom=1,baseScale=1,elapsed=0,model,component,refreshTime=0;
@@ -55,22 +55,47 @@ function bind(){
 }
 if(T)AFRAME.registerComponent('tes-model',{
  init(){
-  component=this;this.root=new T.Group();this.el.object3D.add(this.root);this.shell=[];this.inside=[];this.layers=[];
+  component=this;this.root=new T.Group();this.el.object3D.add(this.root);this.shell=[];this.inside=[];this.layers=[];this.pipes=[];this.arrows=[];this.phase=0;
   const mat=(color,roughness=.75,metalness=.05)=>new T.MeshStandardMaterial({color,roughness,metalness});
   const grey=mat(0x8c8c82),frame=mat(0x676b65),base=mat(0x9b9e94),blue=mat(0x168edb,.6),warm=mat(0xef955e,.8),boundary=mat(0x52dbc9,.65),black=mat(0x233d46);
   const box=(x,y,z,w,h,dep,m,group=this.root)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,dep),m);o.position.set(x,y,z);group.add(o);return o};
   const plate=(x,y,z,w,h,dep,m,list)=>{const o=box(x,y,z,w,h,dep,m);if(list)list.push(o);return o};
   const y0=.35,H=1.5;
-  const pipeMat=mat(0xa8b6b8,.42,.35);
-  const pipe=(x,y,z,length,r,axis)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,length,16),pipeMat);o.position.set(x,y,z);if(axis==='x')o.rotation.z=Math.PI/2;if(axis==='z')o.rotation.x=Math.PI/2;this.root.add(o);this.shell.push(o);return o};
-  // Outer dimensions follow the design proportions. Relative placement and details are illustrative.
-  box(0,.04,0,9.4,.08,6.35,base);
-  // Neutral stylised headers in exterior view, inspired by the site photographs.
-  // Their geometry and direction are deliberately not used for the teaching flow.
-  pipe(0,y0+H-.19,-2.95,8.3,.10,'x');
-  pipe(0,y0+.23,2.95,8.3,.10,'x');
-  for(const x of [-3.15,-1.15,1.15,3.15]){
-   pipe(x,y0+H-.19,-2.70,.53,.085,'z');pipe(x,y0+.23,2.70,.53,.085,'z');
+  // Conceptual common manifolds, one branch pair for each design zone.
+  // Rear warm header is lifted for visibility. No claim of surveyed routing.
+  const coldPipe=mat(0x167ab8,.5),warmPipe=mat(0xd7753d,.5);
+  const arrowMat=new T.MeshBasicMaterial({color:0xffffff});
+  const headGeom=new T.ConeGeometry(.125,.27,12);
+  const tailGeom=new T.CylinderGeometry(.043,.043,.19,10);
+  const pipe=(a,b,kind,r=.105)=>{
+   const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);
+   const o=new T.Mesh(new T.CylinderGeometry(r,r,len,16),kind==='cold'?coldPipe:warmPipe);
+   o.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);
+   if(dx)o.rotation.z=Math.PI/2;if(dz)o.rotation.x=Math.PI/2;
+   this.root.add(o);this.pipes.push(o);
+  };
+  const arrow=(a,b,kind,offset)=>{
+   const group=new T.Group();
+   const head=new T.Mesh(headGeom,arrowMat),tail=new T.Mesh(tailGeom,arrowMat);
+   head.position.set(0,.085,0);tail.position.set(0,-.12,0);group.add(head,tail);this.root.add(group);
+   this.arrows.push({group,a,b,kind,offset,dir:1});
+  };
+  box(0,.04,0,10.5,.08,6.65,base);
+  const zones=[3.15,1.15,-1.15,-3.15],upper=y0+H+.27,upperPort=y0+H-.19,lower=y0+.23,back=-2.95,front=3.10,feed=5.0;
+  // Define every route from the outside connection towards its zone.
+  // Charge: cold follows that direction, warm reverses. Discharge is the opposite.
+  for(const kind of ['cold','warm']){
+   const y=kind==='cold'?lower:upper,z=kind==='cold'?front:back;
+   let x0=feed;
+   for(const x of zones){
+    let a=[x0,y,z],b=[x,y,z];pipe(a,b,kind,.11);arrow(a,b,kind,[0,.155,0]);x0=x;
+    if(kind==='cold'){
+     a=[x,y,z];b=[x,y,2.38];pipe(a,b,kind,.09);arrow(a,b,kind,[0,.13,0]);
+    }else{
+     a=[x,y,z];b=[x,upperPort,z];pipe(a,b,kind,.09);arrow(a,b,kind,[0,0,-.14]);
+     pipe(b,[x,upperPort,-2.38],kind,.09);
+    }
+   }
   }
   for(const x of [-2.15,2.15]){
    // Tank structural base, hidden exterior top/front when cutaway is active.
@@ -107,15 +132,32 @@ if(T)AFRAME.registerComponent('tes-model',{
   if(!this.ready)return;
   for(const o of this.shell)o.visible=!cut;
   for(const o of this.inside)o.visible=cut;
+  this.updateFlow();
   for(const {cold,hot,line,y0,H} of this.layers){
    let ch=H*soc,wh=H-ch;cold.scale.y=Math.max(.00001,ch);hot.scale.y=Math.max(.00001,wh);
    cold.position.y=y0+ch/2;hot.position.y=y0+ch+wh/2;line.position.y=y0+ch;
    cold.visible=cut&&soc>1e-5;hot.visible=cut&&soc<1-1e-5;line.visible=cut&&soc>1e-5&&soc<1-1e-5;
   }
  },
+ updateFlow(){
+  const d=E.details(cfg,soc,mode);
+  for(const p of this.arrows){
+   const dir=(mode==='charge'&&p.kind==='cold')||(mode==='discharge'&&p.kind==='warm')?1:-1;
+   p.dir=dir;p.group.visible=d.active;
+   const [x,y,z]=p.a,[bx,by,bz]=p.b;
+   // Arrow remains inside its own segment; a short, continuous movement is easy to follow.
+   const f=.25+.50*(dir===1?this.phase:1-this.phase);
+   p.group.position.set(x+(bx-x)*f+p.offset[0],y+(by-y)*f+p.offset[1],z+(bz-z)*f+p.offset[2]);
+   p.group.rotation.set(0,0,0);
+   if(bx!==x)p.group.rotation.z=-(Math.sign(bx-x)*dir)*Math.PI/2;
+   else if(bz!==z)p.group.rotation.x=Math.sign(bz-z)*dir*Math.PI/2;
+   else if(Math.sign(by-y)*dir<0)p.group.rotation.x=Math.PI;
+  }
+ },
  tick(t,dt){
   if(!this.ready||!playing||(document.body.classList.contains('ar-page')&&!tracked))return;
   const d=E.details(cfg,soc,mode);if(!d.active&&mode!=='standby')return;
+  if(d.active)this.phase=(this.phase+Math.min(dt,100)/1000*(.65+.35*Math.min(1,d.rate/100)))%1;
   const a=E.advance(cfg,soc,elapsed,mode,Math.min(dt,100)/1000/12);soc=a.soc;elapsed=a.elapsed;this.refresh();refreshTime+=dt;
   if(refreshTime>=200||(mode!=='standby'&&!E.details(cfg,soc,mode).active)){refreshTime=0;sync()}
  }
