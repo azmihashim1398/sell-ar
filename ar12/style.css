@@ -5,3 +5,6 @@
 
 @media(max-width:500px){.stage-label{top:auto;bottom:8px;max-width:calc(100% - 65px);font-size:10px;padding:5px 7px}}
 .tower-choice{grid-template-columns:repeat(2,minmax(0,1fr))}.tower-choice button{font-size:13px}.tower-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tower-photos figure{margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#eef5f4}.tower-photos img{width:100%;height:clamp(260px,42vw,480px);object-fit:contain;background:#dce9eb;display:block}.tower-photos figcaption{padding:12px}.tower-photos figcaption span{display:block;font-size:13px;color:var(--muted);margin-top:3px}.tower-compare,.design-experiment{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}.design-experiment .power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.design-experiment h2{margin-top:6px}.design-experiment p{font-size:13px}.design-experiment button{margin-top:8px}.ar-bottom .tower-choice button{font-size:11px;min-height:34px}
+
+/* Distinguish directional rays from electricity beads and match the scene colours. */
+.legend-ray{display:inline-block;width:15px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px;transform:rotate(-24deg)}.sun-ray{background:#f4ad37}.visible-ray{background:#1b8de3}.dc-dot{background:#07946e}.legend [hidden]{display:none!important}
