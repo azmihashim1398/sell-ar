@@ -1,9 +1,9 @@
 /* Illustrative solar geometry and one-day PV model, not measured weather/energy data. */
 (function(root,factory){const e=factory();if(typeof module!=='undefined'&&module.exports)module.exports=e;else root.SolarEngine=e})(typeof self!=='undefined'?self:this,function(){
 'use strict';
-const arrays=[{id:'roof',label:'PV canopy',peak:167.6,modules:453,area:950,tilt:8,color:'#087b82'},{id:'printed',label:'Printed PV façade',peak:4.5,modules:18,area:45,tilt:90,color:'#c88719'},{id:'vertical',label:'Semi-transparent BIPV',peak:8.9,modules:24,area:51,tilt:90,color:'#427bd4',vlt:14}];
-const defaults={day:80,cloud:0,ambient:30,roofAz:180,printedAz:90,verticalAz:90,roofTilt:8,eff:96,albedo:20,noct:45};
-const site={lat:3.25,lon:101.73,tz:8}; // approximate teaching location, not surveyed orientation
+const arrays=[{id:'roof',label:'PV canopy',peak:167.6,modules:453,area:950,tilt:8,color:'#087b82'},{id:'printed',label:'Printed PV façade',peak:4.5,modules:18,area:45,tilt:90,color:'#c88719'},{id:'verticalNE',label:'Vertical BIPV 1 · Northeast',peak:4.45,modules:12,tilt:90,color:'#427bd4',vlt:14},{id:'verticalW',label:'Vertical BIPV 2 · West',peak:4.45,modules:12,tilt:90,color:'#8b4bb3',vlt:14}];
+const defaults={day:80,cloud:0,ambient:30,roofAz:180,printedAz:90,verticalNEAz:45,verticalWAz:270,roofTilt:8,eff:96,albedo:20,noct:45};
+const site={lat:3.250842,lon:101.728031,tz:8}; // actual map pin supplied by UniKL user; nominal orientations; NE tower 45° pending field verification
 const rad=Math.PI/180,deg=180/Math.PI,dt=1/12,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function sun(day,hour,location=site){
  const gamma=2*Math.PI/365*(day-1+(hour-12)/24);
