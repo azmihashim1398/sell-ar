@@ -54,7 +54,26 @@ function flat(x,y,w,h,z,f,e){poly3([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],f,e
 function label(x,y,t,size=11,color='#dbeaf1',bg=null,bold=false,align='center'){ctx.font=(bold?'700 ':'500 ')+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';if(bg){let w=ctx.measureText(t).width,xx=align==='center'?x-w/2:align==='left'?x:x-w;ctx.fillStyle=bg;ctx.fillRect(xx-4,y-size/2-3,w+8,size+6)}ctx.fillStyle=color;ctx.fillText(t,x,y)}
 function arrow(x,y,dx,dy,size=5){const m=Math.hypot(dx,dy);if(m<.001)return;dx/=m;dy/=m;const a=[x-dx*size,y-dy*size],b=[x+dx*size,y+dy*size],c=[x-dy*size*.72,y+dx*size*.72],d=[x+dy*size*.72,y-dx*size*.72];stroke([a,b],'#071923',3.8);stroke([c,b,d],'#071923',3.8);stroke([a,b],'white',1.65);stroke([c,b,d],'white',1.65)}
 function pipe(pts,key,on,spacing=66){stroke(pts,'#071923',5.8,on?1:.5);stroke(pts,on?C[key]:C.off,3.1,on?1:.5,on?[]:[4,5]);if(!on)return;let len=[0];for(let i=1;i<pts.length;i++)len.push(len.at(-1)+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));let total=len.at(-1);if(total<10)return;let n=Math.max(1,Math.floor(total/spacing));for(let j=0;j<n;j++){let d=(phase*35+(j+.48)*total/n)%total,k=1;while(k<len.length-1&&len[k]<d)k++;let a=pts[k-1],b=pts[k],f=(d-len[k-1])/Math.max(.001,len[k]-len[k-1]);arrow(a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1]),b[0]-a[0],b[1]-a[1],5)}}
-function pipe3(p,k,on){pipe(p.map(P),k,on)}
+// 3D/plan flow arrows stay on the straight centreline segments, clear of elbows.
+function pipe3(p,k,on){
+ const pts=p.map(P), narrow=W<500, width=narrow?2.7:3.2;
+ stroke(pts,'#071923',width+2.5,on?1:.34);stroke(pts,on?C[k]:C.off,width,on?1:.37,on?[]:[4,6]);
+ if(!on)return;
+ const segments=pts.slice(1).map((b,i)=>({a:pts[i],b,l:Math.hypot(b[0]-pts[i][0],b[1]-pts[i][1])}));
+ const longest=Math.max(...segments.map(s=>s.l));
+ const minLength=narrow?29:42, size=narrow?3.4:4.4, inset=size+5;
+ for(const seg of segments){
+  const {a,b,l}=seg;if(l<2*inset+3|| (l<minLength&&l<longest-.01)){if(segments.length===1&&l>=13){const f=.37+.26*((phase*.32)%1);arrow(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,b[0]-a[0],b[1]-a[1],Math.min(3,l*.2))}continue;}
+  const usable=l-2*inset,n=Math.max(1,Math.floor(l/(narrow?102:125)));
+  for(let j=0;j<n;j++){
+   const f=(inset+usable*((j+.25+phase*.24)%n)/n)/l;
+   arrow(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,b[0]-a[0],b[1]-a[1],size);
+  }
+ }
+}
+function modelPort(p,key,on){
+ const [x,y]=P(p);ctx.beginPath();ctx.arc(x,y,W<500?3:4.2,0,Math.PI*2);ctx.fillStyle='#0b2633';ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=on?C[key]:C.off;ctx.stroke();
+}
 function box3(x,y,w,h,z,d,palette,highlight=false){let [top,front,side]=palette,edge=highlight?'#b2ffe9':'#79939e';let a=[x,y,z],b=[x+w,y,z],c=[x+w,y+h,z],e=[x,y+h,z],A=[x,y,z+d],B=[x+w,y,z+d],Cc=[x+w,y+h,z+d],E=[x,y+h,z+d];
  if(view!=='plan'){poly3([a,b,B,A],front,edge);poly3([b,c,Cc,B],side,edge);poly3([c,e,E,Cc],front,edge);poly3([e,a,A,E],side,edge)}
  poly3([A,B,Cc,E],top,edge)}
@@ -72,26 +91,53 @@ function model(){setup();hit=[];const st=getState();const plan=view==='plan';
  // Chiller, pump sets, roof-level cooling tower shown as simplified equipment symbols.
  box3(12.15,3.05,3.45,1.95,.22,1.05,st.ch?['#98b6c4','#4f7183','#395867']:['#607681','#42545d','#354b54'],selected==='ch');
  for(let k=0;k<3;k++)flat(12.37+k*1.02,3.22,.85,1.64,1.28,'#436979','#b5cdd6');
- for(const [id,x,on] of [['cwp',11.6,st.cwp],['cwp',12.8,false],['chwp',14.2,true],['chwp',15.4,false]]){box3(x,6.6,.82,.7,0,.4,['#819ba2','#45616a','#344c58'],selected===id);box3(x+.13,6.72,.56,.42,.4,.44,on?['#5bc7aa','#278e7d','#266d64']:['#778c98','#4a626e','#3b505a'])}
+ for(const [id,x,on] of [['chwp',11.00,true],['chwp',12.30,false],['cwp',14.75,false],['cwp',16.03,st.cwp]]){box3(x,6.6,.82,.7,0,.4,['#819ba2','#45616a','#344c58'],selected===id);box3(x+.13,6.72,.56,.42,.4,.44,on?['#5bc7aa','#278e7d','#266d64']:['#778c98','#4a626e','#3b505a'])}
  box3(13.15,.3,2.6,2.2,3.1,.95,st.cwp?['#9baeb0','#567a7c','#46666b']:['#647985','#445e68','#354b55'],selected==='ct');
  flat(13.6,.65,1.7,1.5,4.07,'#304c5b','#b4c6c9');for(let j=0;j<5;j++)stroke([P([13.65+j*.32,.7,4.08]),P([13.65+j*.32,2.08,4.08])],'#829ea8',1);
- box3(11.0,.35,1.05,.8,.05,.55,['#5b7a89','#385967','#2d4957'],selected==='load');
- let coldLoad=[11.2,.12,.85],warmLoad=[11.8,.12,.85],chS=[12.15,3.4,1.05],chR=[15.6,4.55,.65],pump=[14.65,6.6,.55],junction=[11.2,.88,1.15],warmJ=[11.8,6.0,.65];
- pipe3([chS,[12.0,.88,1.15],junction,coldLoad],'s',st.ch);
- pipe3([warmLoad,[11.8,.88,.65],warmJ,[14.65,6,.65],pump,[15.8,6.6,.65],chR],'r',st.ch);
- // Storage headers lead to four zones. Cold and return direction reverse between charge and discharge.
+ box3(10.95,.10,1.1,.8,.05,.55,['#5b7a89','#385967','#2d4957'],selected==='load');
+ // Orthogonal illustrative routing: evaporator pair on left, condenser pair on right.
+ // Standby symbols remain isolated; physical pump and nozzle assignments are unverified.
+ const chS=[12.15,3.40,1.05], chR=[12.15,4.65,.65],
+       cwIn=[15.60,4.55,.65], cwOut=[15.60,3.40,.95];
+ const junction=[11.73,.78,1.05], coldLoad=[11.73,.10,1.05], warmLoad=[11.12,.90,.65],
+       warmJ=[10.70,6.0,.65], loadReturn=[11.12,6.0,.65];
+ const chwIn=[11.00,6.95,.65],chwOut=[11.82,6.95,.65],
+       cwpIn=[16.85,6.95,.65],cwpOut=[16.03,6.95,.65];
+ // Pipe paths terminate at pump flanges (not an arrow drawn across the motor).
+ // Cold distribution: isolate the chiller spur separately when drawing stored cooling.
+ pipe3([chS,[11.73,3.40,1.05],junction],'s',st.ch);
+ pipe3([junction,coldLoad],'s',st.ch||st.discharge);
+ pipe3([warmLoad,loadReturn,[10.88,6.0,.65],[10.88,6.95,.65],chwIn],'r',st.ch||st.discharge);
+ pipe3([chwOut,[11.82,4.65,.65],chR],'r',st.ch);
+ // Storage bank: same header and branch directions as the BAS modes, with a separate
+ // return lane from duty CHWP in storage-only operation.
  const zs=[1.8,4.3,6.8,9.3];
- const coldHeader=[junction,[1.8,.88,1.15]],warmHeader=[warmJ,[1.8,6.0,.65]];
+ const coldHeader=[junction,[1.8,.78,1.05]],warmHeader=[warmJ,[1.8,6.0,.65]];
  pipe3(st.discharge?coldHeader.slice().reverse():coldHeader,'s',st.charge||st.discharge);
  pipe3(st.charge?warmHeader.slice().reverse():warmHeader,'r',st.charge||st.discharge);
- for(let x of zs){let cold=[[x,.88,1.15],[x,1.5,1.15]],warm=[[x,5.5,.65],[x,6,.65]];pipe3(st.discharge?cold.slice().reverse():cold,'s',st.charge||st.discharge);pipe3(st.discharge?warm.slice().reverse():warm,'r',st.charge||st.discharge)}
- if(st.discharge){pipe3([junction,coldLoad],'s',true);pipe3([warmLoad,[11.8,.88,.65],[11.8,6.25,.65],[14.65,6.25,.65],pump,[14.65,7.55,.65],[11.8,7.55,.65],warmJ],'r',true)}
- pipe3([[15.5,2.2,3.65],[16.1,2.2,3.65],[16.1,6.85,.7],[12,6.85,.7],[12,5.7,.7],[15.6,4.1,.85]],'cs',st.cwp);
- pipe3([[15.6,3.45,.95],[16.7,3.45,.95],[16.7,1,3.65],[15.75,1,3.65]],'cr',st.cwp);
+ if(st.charge)pipe3([warmJ,[10.88,6.0,.65]],'r',true);
+ for(let x of zs){
+  const cold=[[x,.78,1.05],[x,1.5,1.05]],warm=[[x,5.5,.65],[x,6,.65]];
+  pipe3(st.discharge?cold.slice().reverse():cold,'s',st.charge||st.discharge);
+  pipe3(st.discharge?warm.slice().reverse():warm,'r',st.charge||st.discharge);
+ }
+ if(st.discharge)pipe3([chwOut,[11.98,6.95,.65],[11.98,8.15,.65],[10.70,8.15,.65],warmJ],'r',true);
+ // Condenser water: tower outlet -> CWP -> condenser inlet, then warm water back to tower.
+ // Both risers are vertical in 3D; no diagonal pipe across the room.
+ const ctCool=[15.75,.92,3.65],ctWarm=[15.75,2.16,3.65];
+ pipe3([ctCool,[17.15,.92,3.65],[17.15,.92,.65],[17.15,6.95,.65],cwpIn],'cs',st.cwp);
+ pipe3([cwpOut,[16.03,4.55,.65],cwIn],'cs',st.cwp);
+ pipe3([cwOut,[16.07,3.40,.95],[16.07,2.16,.95],[16.07,2.16,3.65],ctWarm],'cr',st.cwp);
+ for(const [p,k,on] of [[chS,'s',st.ch],[chR,'r',st.ch],[cwIn,'cs',st.cwp],[cwOut,'cr',st.cwp],[ctCool,'cs',st.cwp],[ctWarm,'cr',st.cwp]])modelPort(p,k,on);
+ // Port pair labels are attached to the equipment footprint rather than moving arrows.
+ if(W>=500){
+  let [x,y]=P([12.15,4.03,1.3]);label(x-8,y,'CHW',10,'#aad9ff','#102b36',true,'right');
+  [x,y]=P([15.60,4.03,1.3]);label(x+8,y,'CW',10,'#b7ebdc','#102b36',true,'left');
+ }
  tag('tank',[5.8,3.55,1.9],'2 FRP tanks · 4 zones',W<500?-23:-10);
  for(let j=0;j<4;j++){let [x,y]=P([zs[j],3.8,1.94]);label(x,y,'T'+(j+1),W<500?8:10,'#eaf6f8','#2c4957',true)}
  tag('ch',[13.9,4.02,1.28],'CH-1',-5);tag('ct',[14.45,1.4,4.1],'CT-1 (above)',-13);
- tag('cwp',[12.45,7.3,.7],'CWP 1/2',10);tag('chwp',[15.0,7.3,.7],'CHWP 1/2',10);tag('load',[11.5,.35,.8],'To loads',-12);
+ tag('chwp',[12.05,7.3,.7],'CHWP 1/2',15);tag('cwp',[15.80,7.3,.7],'CWP 1/2',15);tag('load',[11.5,.35,.8],'To loads',-12);
  label(12,16,plan?'PLANT PLAN · SIMPLIFIED':'3D · PLANT ROOM CUTAWAY',10,'#a5c5d1',null,true,'left');
  label(W-12,16,'CH-2: future',10,'#a5c5d1',null,false,'right');
 }
