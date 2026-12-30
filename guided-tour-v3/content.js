@@ -130,7 +130,14 @@ window.TOUR_CONTENT = {
       "source": [
         "UniKL project presentation; architectural tender drawings, August 2020; existing SELL-AR V2 model. Design geometry is approximate.",
         "Pembentangan projek UniKL; lukisan tender seni bina, Ogos 2020; model SELL-AR V2. Geometri reka bentuk adalah anggaran."
-      ]
+      ],
+      "observation": {
+        "model": "../station03-v2/?mode=architecture",
+        "prompt": [
+          "Rotate the building. Identify the canopy and two different vertical PV locations. Describe the function of one visible design feature.",
+          "Putar bangunan. Kenal pasti kanopi dan dua lokasi PV menegak yang berbeza. Terangkan fungsi satu ciri reka bentuk yang kelihatan."
+        ]
+      }
     },
     {
       "title": [
@@ -244,7 +251,14 @@ window.TOUR_CONTENT = {
         "UniKL elevations and wall section WS01; roof section KD08. Activity values are hypothetical, not building specifications.",
         "Fasad UniKL dan keratan dinding WS01; keratan bumbung KD08. Nilai aktiviti ialah hipotesis, bukan spesifikasi bangunan."
       ],
-      "photo": true
+      "photo": true,
+      "observation": {
+        "model": "../solar-path-preview-v6/",
+        "prompt": [
+          "Compare morning and afternoon sun positions on the same date. Which façade receives more direct sun at each time?",
+          "Bandingkan kedudukan matahari pagi dan petang pada tarikh sama. Fasad manakah menerima lebih banyak cahaya matahari langsung pada setiap masa?"
+        ]
+      }
     },
     {
       "title": [
@@ -403,8 +417,8 @@ window.TOUR_CONTENT = {
             "Penyimpanan Tenaga Terma"
           ],
           "text": [
-            "Explore chilled-water storage, stratification, charging and discharge.",
-            "Terokai simpanan air sejuk, stratifikasi, pengecasan dan nyahcas."
+            "Follow the four-zone chilled-water storage model and the charge/discharge pipe flows.",
+            "Ikuti model simpanan air sejuk empat zon serta aliran paip semasa pengecasan dan nyahcas."
           ],
           "model": "../ar08/",
           "ar": "../ar08/ar.html",
@@ -415,7 +429,14 @@ window.TOUR_CONTENT = {
         "UniKL presentation and Station 02 construction-photo target. Flow and temperature inputs are illustrative; not operating data or recommendations.",
         "Pembentangan UniKL dan sasaran foto pembinaan Stesen 02. Input aliran dan suhu adalah ilustrasi; bukan data operasi atau cadangan tetapan."
       ],
-      "photo": true
+      "photo": true,
+      "observation": {
+        "model": "../sell-integrated-cooling-v1/",
+        "prompt": [
+          "Follow the cooling route from the plant to the indoor system. Explain why chilled-water and condenser-water circuits are separate.",
+          "Ikuti laluan penyejukan dari loji ke sistem dalaman. Terangkan mengapa litar air sejuk dan air kondenser berasingan."
+        ]
+      }
     },
     {
       "title": [
@@ -485,17 +506,6 @@ window.TOUR_CONTENT = {
       "links": [
         {
           "title": [
-            "PV strings & MPPT laboratory",
-            "Makmal rentetan PV & MPPT"
-          ],
-          "text": [
-            "Explore module specifications, actual string configuration and inverter behaviour.",
-            "Terokai spesifikasi modul, konfigurasi rentetan sebenar dan tingkah laku penyongsang."
-          ],
-          "model": "../sell-pv-mppt-v1/"
-        },
-        {
-          "title": [
             "Solar PV Laboratory",
             "Makmal PV Suria"
           ],
@@ -506,6 +516,19 @@ window.TOUR_CONTENT = {
           "model": "../pv-lab/",
           "ar": "../pv-lab/ar.html",
           "print": "../pv-lab/target-print.pdf"
+        },
+        {
+          "title": [
+            "Semi-transparent vertical BIPV",
+            "BIPV menegak separa telus"
+          ],
+          "text": [
+            "Explore the 8.9 kWp façade, visible light and PV laminate layers.",
+            "Terokai fasad 8.9 kWp, cahaya tampak dan lapisan laminat PV."
+          ],
+          "model": "../ar12/",
+          "ar": "../ar12/ar.html",
+          "print": "../ar12/target-print.pdf"
         },
         {
           "title": [
@@ -535,23 +558,28 @@ window.TOUR_CONTENT = {
         },
         {
           "title": [
-            "Semi-transparent vertical BIPV",
-            "BIPV menegak separa telus"
+            "PV strings & MPPT laboratory",
+            "Makmal rentetan PV & MPPT"
           ],
           "text": [
-            "Explore the 8.9 kWp façade, visible light and PV laminate layers.",
-            "Terokai fasad 8.9 kWp, cahaya tampak dan lapisan laminat PV."
+            "Explore module specifications, actual string configuration and inverter behaviour.",
+            "Terokai spesifikasi modul, konfigurasi rentetan sebenar dan tingkah laku penyongsang."
           ],
-          "model": "../ar12/",
-          "ar": "../ar12/ar.html",
-          "print": "../ar12/target-print.pdf"
+          "model": "../sell-pv-mppt-v1/"
         }
       ],
       "source": [
         "UniKL brochure The 1st NET ZERO+ BUILDING_LATEST III, p. 2; KD08/KD11; drawing-based model. Capacities are documented design values; no measured generation.",
         "Brosur UniKL The 1st NET ZERO+ BUILDING_LATEST III, ms. 2; KD08/KD11; model berdasarkan lukisan. Kapasiti ialah nilai reka bentuk; tiada penjanaan terukur."
       ],
-      "photo": true
+      "photo": true,
+      "observation": {
+        "model": "../pv-lab/",
+        "prompt": [
+          "Compare PV output for the different arrays in the morning and afternoon. Record the chosen time and explain the effect of orientation.",
+          "Bandingkan output PV bagi tatasusunan berbeza pada waktu pagi dan petang. Catat masa pilihan dan terangkan kesan orientasi."
+        ]
+      }
     },
     {
       "title": [
@@ -562,10 +590,10 @@ window.TOUR_CONTENT = {
         "Energy storage",
         "Simpanan tenaga"
       ],
-      "image": "assets/integrated.png",
+      "image": "../home-v32/assets/review/ar11-building.webp",
       "caption": [
-        "Conceptual integrated energy model · no live BMS data",
-        "Model tenaga bersepadu konseptual · tiada data BMS langsung"
+        "Updated drawing-based AR11 building model · illustrative, not live BMS data",
+        "Model bangunan AR11 berdasarkan lukisan yang dikemas kini · ilustrasi, bukan data BMS langsung"
       ],
       "lead": [
         "Solar electricity is available mainly during the day. Batteries store electrical energy; insulated chilled-water tanks store cooling energy. Coordinating generation, demand and storage can shift when energy is used.",
@@ -588,8 +616,8 @@ window.TOUR_CONTENT = {
             "150 kWhₜₕ"
           ],
           [
-            "Reported thermal storage design capacity",
-            "Kapasiti reka bentuk simpanan terma dilaporkan"
+            "Early thermal storage design figure; actual capacity not verified",
+            "Angka awal reka bentuk simpanan terma; kapasiti sebenar belum disahkan"
           ]
         ],
         [
@@ -632,14 +660,16 @@ window.TOUR_CONTENT = {
         },
         {
           "title": [
-            "Integrated electrical energy flow",
-            "Aliran tenaga elektrik bersepadu"
+            "Whole-building energy management (AR11)",
+            "Pengurusan tenaga seluruh bangunan (AR11)"
           ],
           "text": [
-            "Investigate the detailed electrical network and operating modes.",
-            "Kaji rangkaian elektrik terperinci dan mod operasi."
+            "Explore the dynamic building, electrical energy and cooling behaviour over a simulated day.",
+            "Terokai bangunan dinamik, tenaga elektrik dan tingkah laku penyejukan sepanjang hari simulasi."
           ],
-          "model": "../sell-electrical-flow-v1/"
+          "model": "../ar11/",
+          "ar": "../ar11/ar.html",
+          "print": "../ar11/target-print.pdf"
         },
         {
           "title": [
@@ -660,8 +690,8 @@ window.TOUR_CONTENT = {
             "Penyimpanan Tenaga Terma"
           ],
           "text": [
-            "Explore chilled-water storage, stratification, charging and discharge.",
-            "Terokai simpanan air sejuk, stratifikasi, pengecasan dan nyahcas."
+            "Follow the four-zone chilled-water storage model and the charge/discharge pipe flows.",
+            "Ikuti model simpanan air sejuk empat zon serta aliran paip semasa pengecasan dan nyahcas."
           ],
           "model": "../ar08/",
           "ar": "../ar08/ar.html",
@@ -669,22 +699,27 @@ window.TOUR_CONTENT = {
         },
         {
           "title": [
-            "Integrated Energy Management",
-            "Pengurusan Tenaga Bersepadu"
+            "Integrated electrical energy flow",
+            "Aliran tenaga elektrik bersepadu"
           ],
           "text": [
-            "Follow an illustrative 24-hour electrical and thermal energy balance.",
-            "Ikuti imbangan tenaga elektrik dan terma 24 jam secara ilustrasi."
+            "Investigate the detailed electrical network and operating modes.",
+            "Kaji rangkaian elektrik terperinci dan mod operasi."
           ],
-          "model": "../ar11/",
-          "ar": "../ar11/ar.html",
-          "print": "../ar11/target-print.pdf"
+          "model": "../sell-electrical-flow-v1/"
         }
       ],
       "source": [
         "UniKL Akram presentation, energy systems diagram, PDF p. 4; latest brochure p. 2. Design capacities, no live BMS or storage performance.",
         "Pembentangan Akram UniKL, rajah sistem tenaga, PDF ms. 4; brosur terkini ms. 2. Kapasiti reka bentuk, tiada BMS langsung atau prestasi simpanan."
-      ]
+      ],
+      "observation": {
+        "model": "../sell-daily-energy-v1/",
+        "prompt": [
+          "Run a typical day. Identify one time when the battery charges and another when it discharges. Explain the relationship between PV generation and building demand.",
+          "Jalankan simulasi sehari. Kenal pasti satu masa bateri dicas dan satu masa bateri dinyahcas. Terangkan hubungan antara penjanaan PV dan permintaan bangunan."
+        ]
+      }
     },
     {
       "title": [
@@ -781,7 +816,14 @@ window.TOUR_CONTENT = {
         "Site photographs and operator clarification, December 2026; design brochure p. 2. Actual capacity, connected area and water consumption are unverified.",
         "Foto tapak dan penjelasan pengendali, Disember 2026; brosur reka bentuk ms. 2. Kapasiti sebenar, luas tadahan dan penggunaan air belum disahkan."
       ],
-      "photo": true
+      "photo": true,
+      "observation": {
+        "model": "../sell-rainwater-v2/",
+        "prompt": [
+          "Compare two tank sizes using the same rainfall and demand settings. Record the effect on water supplied and overflow.",
+          "Bandingkan dua saiz tangki dengan tetapan hujan dan permintaan yang sama. Catat kesan terhadap bekalan air dan limpahan."
+        ]
+      }
     },
     {
       "title": [
@@ -866,7 +908,14 @@ window.TOUR_CONTENT = {
         "Reported design estimates from the UniKL project presentation: 220 MWh/year generation and 106 MWh/year consumption. No verified meter data or live BMS integration.",
         "Anggaran reka bentuk dalam pembentangan UniKL: penjanaan 220 MWj/tahun dan penggunaan 106 MWj/tahun. Tiada data meter sah atau integrasi BMS langsung."
       ],
-      "photo": true
+      "photo": true,
+      "observation": {
+        "model": "../station03-v2/?mode=performance",
+        "prompt": [
+          "Compare the annual design generation and consumption. Explain why an annual surplus alone does not establish actual net-zero operation.",
+          "Bandingkan penjanaan dan penggunaan reka bentuk tahunan. Terangkan mengapa lebihan tahunan sahaja tidak membuktikan operasi sifar bersih sebenar."
+        ]
+      }
     }
   ],
   "questions": [

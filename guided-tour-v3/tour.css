@@ -41,3 +41,10 @@
 .hero figure{background:#142d3d}
 .hero figure img{object-fit:cover}
 @media(max-width:760px){.hero figure{order:-1}.hero figure img{position:static;height:auto;max-height:none;aspect-ratio:1280/741;object-fit:contain}}
+
+
+.observation{background:#edf6f3;border:1px solid #c9e1dd;border-radius:14px;padding:18px;margin:22px 0}
+.observation h2{margin:0 0 9px;font-size:1.25rem}
+.observation label{display:block;font-weight:650;margin:16px 0 7px}
+.observation textarea{box-sizing:border-box;display:block;width:100%;min-height:100px;resize:vertical;border-radius:8px;border:1px solid #b1c9c5;background:#fff;color:inherit;padding:10px;font:inherit}
+.observation p{line-height:1.5}
