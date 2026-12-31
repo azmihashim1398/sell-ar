@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), canvas=$('model'),ctx=canvas.getContext('2d');
 const C={s:'#35a8ff',r:'#ff9b59',cs:'#55d8b4',cr:'#e9c76a',rad:'#b99aff',off:'#647d8a'};
 const data={
- ch:{name:'CH-1 · water-cooled chiller',text:'Magnetic-bearing compressor; removes heat from chilled water and rejects it through a separate condenser-water circuit.',spec:['80 RT / 281.4 kW cooling','48.5 kW nameplate · 86 kW drawing schedule','37 m³/h nameplate CHW · 51 m³/h CW','6.7 / 13.3°C schedule']},
+ ch:{name:'CH-1 · water-cooled chiller',text:'Magnetic-bearing compressor; removes heat from chilled water and rejects it through a separate condenser-water circuit.',spec:['80 RT / 281.4 kW cooling','48.5 kW nameplate · 86 kW drawing schedule','37 m³/h nameplate CHW · 51 m³/h CW','6.7 / 13.3°C schedule','Observed CHW: upper outlet · second inlet','Observed CW: third outlet · bottom inlet']},
  future:{name:'CH-2 · future provision',text:'The revised schematic marks CH-2 as future. It is not treated as installed or operating, and no exact physical footprint is assigned.',spec:['Future only']},
  tank:{name:'TSTC-1–4 · thermal storage',text:'Two insulated FRP tank assemblies, divided into four labelled storage zones. Sensible cooling is stored in water; the tank bank may be charged and later supply the plant.',spec:['52 m³ stated total','4 × 5 × 1.5 m each assembly','150 mm insulation','7.5°C target / >8.5°C recharge']},
  chwp:{name:'CHWP-1 / CHWP-2',text:'Chilled-water pumps circulate water through the plant and loads. Legacy schedule indicates one duty and one standby. The duty pump also operates in storage-only mode.',spec:['192 USgpm each','70 ft head','5.5 kW each','Duty / standby · VSD']},
@@ -26,7 +26,7 @@ function updateLogic(){
  $('valves').innerHTML=states.map((v,i)=>'<div><strong>MV'+(i+1)+'</strong><span class="'+(v==='Closed'?'closed':v==='Not specified'?'unknown':'')+'">'+v+'</span></div>').join('');
  document.querySelectorAll('[data-mode]').forEach(b=>press(b,Number(b.dataset.mode)===mode));document.querySelectorAll('[data-view]').forEach(b=>press(b,b.dataset.view===view));
  $('pause').textContent=paused?'Resume arrows':'Pause arrows';press($('pause'),paused);
- $('gesture').textContent=view==='3d'?'Drag to rotate · pinch/scroll to zoom':view==='plan'?'Tap equipment · simplified placement':'Tap equipment · functional routes';
+ $('gesture').textContent=view==='3d'?'Drag to rotate · pinch/scroll to zoom':view==='plan'?'Tap equipment · simplified placement':view==='ports'?'Actual connection order · historical temperatures':'Tap equipment · functional routes';
  updateEquip();dirty=true;
 }
 function updateEquip(){let d=data[selected],s=getState();let state=selected==='ch'?(s.ch?'ON · cooling demand':'OFF · storage supplying'):selected==='future'?'Future provision':selected==='tank'?(s.charge?'Charging / recooling':s.discharge?'Discharging':'Isolated / held'):selected==='chwp'?'Duty pump ON · standby off':selected==='ct'||selected==='cwp'?(s.ch?'Duty equipment ON':'OFF'):s.rad?'FCU + radiant':'FCU only';
@@ -35,7 +35,7 @@ function updateEquip(){let d=data[selected],s=getState();let state=selected==='c
 Object.entries({ch:'CH-1',future:'CH-2 (future)',tank:'Thermal storage',chwp:'CHW pumps',cwp:'CW pumps',ct:'Cooling tower',load:'Cooling loads'}).forEach(([id,name])=>{const b=document.createElement('button');b.dataset.eq=id;b.textContent=name;$('equipment').appendChild(b)});
 $('equipment').addEventListener('click',e=>{let b=e.target.closest('[data-eq]');if(b){selected=b.dataset.eq;updateEquip()}});
 $('modes').addEventListener('click',e=>{let b=e.target.closest('[data-mode]');if(b){mode=Number(b.dataset.mode);charge=false;restart=false;temp=mode===3?9:7.5;$('tankTemp').value=temp;updateLogic()}});
-$('views').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b){view=b.dataset.view;updateLogic()}});
+$('views').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b){view=b.dataset.view;if(view==='ports')selected='ch';updateLogic()}});
 $('tankTemp').oninput=e=>{temp=Number(e.target.value);updateLogic()};$('tempReset').onclick=()=>{temp=7.5;$('tankTemp').value=temp;updateLogic()};$('demoCharge').onclick=()=>{temp=9;$('tankTemp').value=temp;updateLogic()};
 $('stepTemp').onclick=()=>{let s=getState();temp=Math.max(6.5,Math.min(13,Math.round((temp+(s.charge?-.5:.5))*10)/10));$('tankTemp').value=temp;updateLogic()};
 $('pause').onclick=()=>{paused=!paused;updateLogic()};$('speed').onchange=e=>speed=Number(e.target.value);
@@ -95,20 +95,20 @@ function model(){setup();hit=[];const st=getState();const plan=view==='plan';
  box3(13.15,.3,2.6,2.2,3.1,.95,st.cwp?['#9baeb0','#567a7c','#46666b']:['#647985','#445e68','#354b55'],selected==='ct');
  flat(13.6,.65,1.7,1.5,4.07,'#304c5b','#b4c6c9');for(let j=0;j<5;j++)stroke([P([13.65+j*.32,.7,4.08]),P([13.65+j*.32,2.08,4.08])],'#829ea8',1);
  box3(10.95,.10,1.1,.8,.05,.55,['#5b7a89','#385967','#2d4957'],selected==='load');
- // Orthogonal illustrative routing: evaporator pair on left, condenser pair on right.
- // Standby symbols remain isolated; physical pump and nozzle assignments are unverified.
- const chS=[12.15,3.40,1.05], chR=[12.15,4.65,.65],
-       cwIn=[15.60,4.55,.65], cwOut=[15.60,3.40,.95];
+ // The functional overview separates loops left/right. Port elevations preserve the
+ // observed top-to-bottom sequence; the dedicated connections view shows the actual same-end stack.
+ const chS=[12.15,3.40,1.14], chR=[12.15,4.65,.88],
+       cwIn=[15.60,4.55,.35], cwOut=[15.60,3.40,.62];
  const junction=[11.73,.78,1.05], coldLoad=[11.73,.10,1.05], warmLoad=[11.12,.90,.65],
        warmJ=[10.70,6.0,.65], loadReturn=[11.12,6.0,.65];
  const chwIn=[11.00,6.95,.65],chwOut=[11.82,6.95,.65],
        cwpIn=[16.85,6.95,.65],cwpOut=[16.03,6.95,.65];
  // Pipe paths terminate at pump flanges (not an arrow drawn across the motor).
  // Cold distribution: isolate the chiller spur separately when drawing stored cooling.
- pipe3([chS,[11.73,3.40,1.05],junction],'s',st.ch);
+ pipe3([chS,[11.73,3.40,1.14],[11.73,3.40,1.05],junction],'s',st.ch);
  pipe3([junction,coldLoad],'s',st.ch||st.discharge);
  pipe3([warmLoad,loadReturn,[10.88,6.0,.65],[10.88,6.95,.65],chwIn],'r',st.ch||st.discharge);
- pipe3([chwOut,[11.82,4.65,.65],chR],'r',st.ch);
+ pipe3([chwOut,[11.82,4.65,.65],[11.82,4.65,.88],chR],'r',st.ch);
  // Storage bank: same header and branch directions as the BAS modes, with a separate
  // return lane from duty CHWP in storage-only operation.
  const zs=[1.8,4.3,6.8,9.3];
@@ -126,8 +126,8 @@ function model(){setup();hit=[];const st=getState();const plan=view==='plan';
  // Both risers are vertical in 3D; no diagonal pipe across the room.
  const ctCool=[15.75,.92,3.65],ctWarm=[15.75,2.16,3.65];
  pipe3([ctCool,[17.15,.92,3.65],[17.15,.92,.65],[17.15,6.95,.65],cwpIn],'cs',st.cwp);
- pipe3([cwpOut,[16.03,4.55,.65],cwIn],'cs',st.cwp);
- pipe3([cwOut,[16.07,3.40,.95],[16.07,2.16,.95],[16.07,2.16,3.65],ctWarm],'cr',st.cwp);
+ pipe3([cwpOut,[16.03,4.55,.65],[16.03,4.55,.35],cwIn],'cs',st.cwp);
+ pipe3([cwOut,[16.07,3.40,.62],[16.07,2.16,.62],[16.07,2.16,3.65],ctWarm],'cr',st.cwp);
  for(const [p,k,on] of [[chS,'s',st.ch],[chR,'r',st.ch],[cwIn,'cs',st.cwp],[cwOut,'cr',st.cwp],[ctCool,'cs',st.cwp],[ctWarm,'cr',st.cwp]])modelPort(p,k,on);
  // Port pair labels are attached to the equipment footprint rather than moving arrows.
  if(W>=500){
@@ -186,7 +186,36 @@ function schematic(){
  }
  label(w/2,H-41,small?'Supply and return are separate · grey = inactive':'Conceptual source routing · no actual BAS valve transitions modelled',small?9:11,'#a9c9cf');
 }
-function render(){if(!W||!H)return;ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#091d27';ctx.fillRect(0,0,W,H);if(view==='schematic')schematic();else model();dirty=false}
+function portDetail(){
+ hit=[];const s=getState(),small=W<500, shellL=W*.07,shellR=W*.39,pipeEnd=W*.64,txtX=W*.68;
+ const top=86,bottom=H-65,gap=(bottom-top)/3,ys=[top,top+gap,top+2*gap,bottom];
+ const ports=[
+  {key:'s',out:true,title:'CHW OUT',sub:'6.7°C · cold supply',on:s.ch},
+  {key:'r',out:false,title:'CHW IN',sub:'14.0°C · warm return',on:s.ch},
+  {key:'cr',out:true,title:'CW OUT',sub:'37.7°C · to tower',on:s.cwp},
+  {key:'cs',out:false,title:'CW IN',sub:'33.0°C · from tower',on:s.cwp}
+ ];
+ label(W/2,19,'CH-1 · CONNECTION END',small?13:16,'#e5f4f7',null,true);
+ label(W/2,40,'Observed port order · HMI 19 Aug 2026',small?10:12,'#a9c9d1');
+ for(let k=0;k<2;k++){
+  const y1=ys[k*2]-25,y2=ys[k*2+1]+25,h=y2-y1,mid=(y1+y2)/2,r=Math.min(18,(shellR-shellL)*.17);
+  ctx.fillStyle=k===0?'#234c62':'#495768';ctx.beginPath();ctx.roundRect(shellL,y1,shellR-shellL,h,r);ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle=k===0?'#82bedb':'#9cb0bf';ctx.stroke();
+  // Offset end-cap and highlight give an equipment silhouette, not an OEM cutaway.
+  ctx.fillStyle=k===0?'#17394c':'#314652';ctx.beginPath();ctx.ellipse(shellR-8,mid,8,h*.44,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#7d9cae';ctx.stroke();
+  label((shellL+shellR)/2-3,mid,k===0?'EVAPORATOR':'CONDENSER',small?9:13,'#edf5f8',null,true);
+ }
+ for(let i=0;i<4;i++){
+  const q=ports[i],y=ys[i],x1=shellR,x2=pipeEnd;
+  stroke([[x1,y],[x2,y]],'#718d99',small?15:22);stroke([[x1,y],[x2,y]],'#1d3745',small?11:16);
+  const pts=q.out?[[x1+4,y],[x2-3,y]]:[[x2-3,y],[x1+4,y]];pipe(pts,q.key,q.on,small?52:80);
+  // Flange rings leave the line visible at the physical connection.
+  ctx.strokeStyle=q.on?C[q.key]:C.off;ctx.lineWidth=1.8;ctx.strokeRect(x1-3,y-(small?9:12),6,small?18:24);
+  label(txtX,y-8,q.title,small?11:15,q.on?C[q.key]:'#a8bac2',null,true,'left');
+  label(txtX,y+10,q.sub,small?9:12,'#d4e5eb',null,false,'left');
+ }
+ label(W/2,H-25,s.ch?'Arrows: selected teaching mode · temperatures: recorded snapshot':'Chiller isolated in this simulated mode · snapshot temperatures unchanged',small?9:11,'#aecad3');
+}
+function render(){if(!W||!H)return;ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#091d27';ctx.fillRect(0,0,W,H);if(view==='schematic')schematic();else if(view==='ports')portDetail();else model();dirty=false}
 function point(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function choose(p){let h=hit.slice().reverse().find(h=>Math.abs(h.x-p.x)<h.w/2&&Math.abs(h.y-p.y)<h.h/2);if(h){selected=h.id;updateEquip()}}
 canvas.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,point(e));canvas.setPointerCapture(e.pointerId);if(ptr.size===1)gesture={start:point(e),last:point(e),moved:false};else if(ptr.size===2){const [a,b]=[...ptr.values()];gesture={moved:true,dist:Math.hypot(a.x-b.x,a.y-b.y),zoom}}});
