@@ -19,7 +19,8 @@ three marked points, not image-marker recognition or automatic recognition
 of concealed pipes.
 1. Confirm actual room orientation. In the existing model, looking south,
    left is east and right is west; manifold is on the west side near entrance.
-   The near wall is the entrance-side model edge. Use the illustrated plan.
+   The near wall is the entrance-side model edge. The illustrated plan is
+   south-up, with the entrance at the bottom, east left and west right.
 2. Measure room width and depth. Existing design model uses 6.8 x 9.0 m.
    If actual dimensions do not match, send the measured dimensions before
    attempting to interpret accuracy of the overlay.
