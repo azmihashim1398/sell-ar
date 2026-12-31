@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101e2a"><title>SELL-AR | Spatial Tracking Lab</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="back" href="../">← SELL-AR</a><span>UniKL BMI · Sustainable Energy Living Lab</span></header>
+<main>
+<div class="intro"><div class="eyebrow">EXPERIMENTAL LEARNING STATION</div><h1>Spatial Tracking Lab <span class="beta">Beta</span></h1><p>Place a miniature SELL building on a real surface. Walk around it to experience 6DoF tracking.</p></div>
+<section class="viewer" aria-label="Interactive building viewer">
+<div class="viewtop"><span class="mode"><i></i> <span id="viewmode">3D preview</span></span><span id="modelstate" role="status">Loading model…</span></div>
+<canvas id="canvas" aria-label="3D model of the SELL building, drag to rotate, pinch or scroll to zoom"></canvas>
+<img id="poster" hidden src="assets/preview.png" alt="SELL building model preview">
+<div class="viewbottom"><span>Drag to rotate · Pinch or scroll to zoom</span><button id="reset" class="small">Reset view</button></div>
+</section>
+<section class="controls"><div class="launch"><div><strong id="compat" role="status">Checking AR compatibility…</strong><p id="compatdetail">Checking browser and device.</p></div><button id="start" disabled>Start spatial AR</button></div>
+<div class="options"><label>Model size <select id="size"><option value=".35">35 cm · tabletop</option><option value=".65" selected>65 cm · floor/table</option><option value="1">1 m · floor</option></select></label><label><input type="checkbox" id="eco" checked> Mobile performance mode</label></div></section>
+<section class="instructions"><h2>On-site test</h2><ol><li><b>Scan.</b> Point slowly at a well-lit, textured floor or table until the target appears.</li><li><b>Place.</b> Tap the placement button or screen when the target is green.</li><li><b>Walk around.</b> Move sideways or closer while keeping a safe distance. Observe whether the building stays fixed.</li><li><b>Check stability.</b> Move away, return to the starting point and compare alignment. Reposition if needed.</li></ol><p class="note">Use a clear area. Stay aware of real obstacles. The model is an educational miniature, not a survey-registered or live building digital twin.</p></section>
+<section class="report"><h2>Field test record</h2><p>Session measurements are experimental and reflect the device's estimated tracking, not independently measured accuracy.</p><div class="metrics"><div><b id="duration">—</b><span>Session time</span></div><div><b id="distance">—</b><span>Estimated movement</span></div><div><b id="anchorType">—</b><span>Placement mode</span></div></div>
+<label>Observed stability <select id="stability"><option>Not tested</option><option>Stable</option><option>Minor drift</option><option>Significant drift</option><option>Tracking unavailable</option></select></label>
+<label>Observations <textarea id="notes" rows="3" placeholder="Device, lighting, surface, drift, tracking interruptions…"></textarea></label><button id="download" class="small">Download test record</button></section>
+<footer>SELL-AR · Spatial Lab v0.1 · Independent testing station</footer>
+</main>
+<div id="overlay" aria-hidden="true">
+<div class="hudtop"><div><span class="eyebrow">SELL-AR · SPATIAL LAB</span><strong id="xrstatus" role="status">Scanning for a surface…</strong></div><button id="end" class="small">Exit AR</button></div>
+<div class="hudbottom"><div id="xrhelp">Move slowly and aim at a horizontal surface.</div><div class="hudmetrics"><span id="xrmovement">0.0 m</span><span id="xrmode">Scanning</span></div><div class="hudbuttons"><button id="place" disabled>Place building</button><button id="reposition" class="small" disabled>Reposition</button></div></div>
+</div>
+<script type="module" src="lab.js"></script></body></html>
