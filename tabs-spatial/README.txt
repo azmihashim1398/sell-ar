@@ -1,6 +1,6 @@
-SELL-AR SPATIAL TABS X-RAY — BETA 0.1
+SELL-AR SPATIAL TABS X-RAY — BETA 0.2
 UniKL BMI · Sustainable Energy Living Lab
-31 December 2026
+1 January 2027
 
 DEPLOYMENT
 Extract the ZIP. Upload ONLY the complete tabs-spatial/ directory to the root
@@ -8,7 +8,8 @@ of your existing sell-ar GitHub Pages repository, alongside spatial-lab/
 and sell-indoor-tabs-v2/. Commit and wait for GitHub Pages to publish.
 Expected URL after deployment:
 https://azmihashim1398.github.io/sell-ar/tabs-spatial/
-No existing files are replaced. No external CDN, npm or build step.
+Replace only the previous tabs-spatial/ folder. Keep all other stations and the
+homepage unchanged. No external CDN, npm or build step.
 Local preview: python -m http.server 8000 in the parent folder.
 Then visit http://localhost:8000/tabs-spatial/ on the computer.
 For actual phone AR use HTTPS (GitHub Pages), Chrome and AR services.
@@ -37,17 +38,31 @@ of concealed pipes.
    is centred on the physical mark. Press Capture A, then B, then C.
    You can move to each point while keeping the same AR session active.
 6. C is an independent check: no arbitrary model scaling. Registration
-   passes only if A--B error <= 0.30 m, C residual <= 0.40 m, and vertical
-   spread of three hits <= 0.18 m. These are deliberately approximate beta
-   acceptance limits; a pass is not proof of engineering accuracy.
+   first checks A--B error <= 0.30 m, C residual <= 0.40 m, and vertical
+   spread of three hits <= 0.18 m. Then it finds a least-squares rigid
+   horizontal fit using A, B and C (no scale/reflection), with maximum
+   individual fitted residual <= 0.30 m. The C check remains an independent
+   A/B-based check, while RMS describes fit consistency only. These limits
+   are deliberately approximate; a pass is not proof of engineering accuracy.
 7. Look up. The three 14-run circuits are rendered overhead using the
    room transformation. Switch circuits, or disable moving arrows.
    Blue/teal to amber shows illustrative 14C supply / 19C return gradient;
    arrows follow the design flow path, not measured flow velocity.
+   Pipe opacity defaults to 70%; adjust between 25% and 100%.
+   Flow arrows are about half the previous linear size.
+   Tap Minimise controls to expand the unobstructed viewing area; Show
+   controls restores all controls and allows recalibration.
+   Fine alignment permits room-relative E/W, N/S and vertical shifts
+   of +/- 50 cm in 5 cm steps and rotation +/- 5 degrees in 0.25 degree
+   steps about the ceiling centre. Use only for small visual adjustments,
+   while stationary; actual calibration residuals are not changed.
+   Reset corrections restores the measured reference fit. Recalibration
+   resets corrections; the JSON records the last registration and adjustments.
 8. Walk carefully, stop and inspect from multiple locations. If alignment
    is lost or significant drift occurs, use Recalibrate. Native anchors used
    only if all three are available; otherwise session-local coordinates.
-9. Exit AR and download the JSON record. Include observed alignment,
+9. Exit AR and download the JSON record (raw check, three-point RMS,
+   individual residuals and manual correction). Include observed alignment,
    real dimensions, actual height, and direction of any offset.
 
 ON-SITE CRITERIA
@@ -58,7 +73,10 @@ ON-SITE CRITERIA
 [ ] Relative orientation remains stable when moving 1–2 m sideways.
 [ ] Look from entrance, middle, opposite end; test relative apparent drift.
 [ ] Hide/show circuit and animated direction controls work.
-[ ] Recalibration and exit work; test record downloads.
+[ ] Opacity slider works; flow arrows are smaller.
+[ ] Minimise / Show controls restores viewing area and controls.
+[ ] Fine corrections shift the ceiling along room axes; reset restores fit.
+[ ] Recalibration resets corrections; exit works; JSON exports fit and adjustments.
 [ ] Non-AR devices have a 3D fallback (WebGL2) or actual ceiling photo.
 
 SOURCE AND LIMITATIONS
@@ -78,7 +96,9 @@ virtual pipes, so the effect is an illustrative X-ray, not literal vision.
 VALIDATION
 Tested: JavaScript syntax, file references, registration maths (translations,
 rotations, reversed C, wrong baseline, unequal elevation and duplicate marks),
-mock graphics calls (finite buffers, all/single circuits, arrows, markers).
+mock graphics calls (finite buffers, all/single circuits, arrows, markers,
+opacity depth/colour passes); noisy-point least-squares reduction and
+centre-pivot fine alignment with rotated room coordinates.
 Run: node tests/registration.mjs && node tests/render.mjs
 Real-phone rendering and physical registration still require on-site testing.
 The browser in the build environment is not available for real WebXR tests.

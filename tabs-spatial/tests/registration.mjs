@@ -12,3 +12,20 @@ assert.equal(fit([good[0],good[1],good[2]]).valid,true);
 assert.equal(loops.length,3);for(let r of loops){assert.ok(r.length>100);assert.ok(r.verts.every(([x,d])=>x>=0&&x<=ROOM.width&&d>=0&&d<=ROOM.depth))}
 assert.ok([...mul(perspective(1.5),lookAt([5,8,12],[3.4,1.8,-4.5]))].every(Number.isFinite));
 console.log('PASS: rotated registration, origin and transform, reflected C, wrong baseline, uneven floor, duplicate A/B, room circuit bounds, camera matrix.');
+
+// v0.2: all-point fit must improve squared error versus the first two points,
+// preserve a rigid transform and reject mirrored/invalid measurements.
+const noisy=MARKS.map(([x,d])=>world(x,d,.4,[3,-1,2]));
+noisy[0][0]+=.05;noisy[1][2]+=.06;noisy[2][0]+=.22;noisy[2][2]-=.11;
+let fitted=fit(noisy);assert.ok(fitted.valid);assert.ok(fitted.rms>0);
+const oldYaw=Math.atan2(-(noisy[1][2]-noisy[0][2]),noisy[1][0]-noisy[0][0]);
+const [ax,ad]=MARKS[0],oldOrigin=[noisy[0][0]-Math.cos(oldYaw)*ax+Math.sin(oldYaw)*ad, -1,noisy[0][2]+Math.sin(oldYaw)*ax+Math.cos(oldYaw)*ad];
+let oldRms=Math.sqrt(MARKS.reduce((sum,[x,d],i)=>{let p=world(x,d,oldYaw,oldOrigin);return sum+(p[0]-noisy[i][0])**2+(p[2]-noisy[i][2])**2;},0)/3);
+assert.ok(fitted.rms<oldRms,'best fit improves RMS');
+assert.ok(!fit([[1,0,1],[NaN,0,0],[0,0,2]]).valid);
+const {adjustedPose}=await import('../geometry.js');
+let base=fit(good),zero=adjustedPose(base,{west:0,south:0,up:0,yaw:0});assert.ok(zero.origin.every((x,i)=>Math.abs(x-base.origin[i])<1e-9));
+let center=[ROOM.width/2,ROOM.depth/2],turned=adjustedPose(base,{west:0,south:0,up:0,yaw:5}),p1=world(...center,base.yaw,base.origin),p2=world(...center,turned.yaw,turned.origin);assert.ok(p1.every((x,i)=>Math.abs(p2[i]-x)<1e-9));
+let shifted=adjustedPose(base,{west:.2,south:.1,up:.05,yaw:0});assert.ok(Math.abs(shifted.origin[0]-.2)<1e-9&&Math.abs(shifted.origin[2]+.1)<1e-9&&Math.abs(shifted.origin[1]-.05)<1e-9);
+let rotatedBase=fit(MARKS.map(([x,d])=>world(x,d,Math.PI/2,[2,1,3]))),rotatedShift=adjustedPose(rotatedBase,{west:.2,south:.1,up:.05,yaw:0});assert.ok(Math.abs(rotatedShift.origin[0]-1.9)<1e-8&&Math.abs(rotatedShift.origin[2]-2.8)<1e-8);
+console.log('PASS: noisy fit RMS '+oldRms.toFixed(3)+' → '+fitted.rms.toFixed(3)+' m; centre pivot; room-relative translation, rotated reference axes, invalid samples.');
