@@ -23,7 +23,7 @@ function updateLogic(){
  $('tempDisplay').textContent=temp.toFixed(1)+'°C';$('tempValue').textContent=temp.toFixed(1)+'°C';$('marker').style.left=((temp-6.5)/6.5*100)+'%';$('chCommand').textContent=st.ch?'ON':'OFF';$('chCommand').className=st.ch?'statusMark':'statusOff';
  $('logicInfo').innerHTML=mode===3?(charge?'MV2 is open for charging until stored water reaches 7.5°C.':'MV2 remains closed after reaching 7.5°C; charging resumes only above 8.5°C.') : mode===4?(restart?'Chiller restart demanded; reaches 7.5°C before switching off. Exact recharge valve transition not specified. The flow view illustrates chiller cooling and storage charging during this interval.':'Chiller off; duty CHWP circulates stored cooling. The chiller restarts only above 8.5°C.'):'Storage is isolated in this mode. Change to mode 3 or 4 to demonstrate the temperature thresholds.';
  let states= mode===1?['Open','Closed','Closed','Closed']:mode===2?['Open','Closed','Closed','Open*']:mode===3?['Open',charge?'Open':'Closed','Closed','Open*']:restart?['Not specified','Not specified','Not specified','Open*']:['Closed','Open','Open','Open*'];
- $('valves').innerHTML=states.map((v,i)=>'<div><strong>MV'+(i+1)+'</strong><span class="'+(v==='Closed'?'closed':v==='Not specified'?'unknown':'')+'">'+v+'</span></div>').join('');
+ ValveMap.update({mode,temp,charge,restart,states,st});
  document.querySelectorAll('[data-mode]').forEach(b=>press(b,Number(b.dataset.mode)===mode));document.querySelectorAll('[data-view]').forEach(b=>press(b,b.dataset.view===view));
  $('pause').textContent=paused?'Resume arrows':'Pause arrows';press($('pause'),paused);
  $('gesture').textContent=view==='3d'?'Drag to rotate · pinch/scroll to zoom':view==='plan'?'Tap equipment · simplified placement':view==='ports'?'Actual connection order · historical temperatures':'Tap equipment · functional routes';
@@ -34,7 +34,8 @@ function updateEquip(){let d=data[selected],s=getState();let state=selected==='c
  document.querySelectorAll('[data-eq]').forEach(b=>press(b,b.dataset.eq===selected));dirty=true}
 Object.entries({ch:'CH-1',future:'CH-2 (future)',tank:'Thermal storage',chwp:'CHW pumps',cwp:'CW pumps',ct:'Cooling tower',load:'Cooling loads'}).forEach(([id,name])=>{const b=document.createElement('button');b.dataset.eq=id;b.textContent=name;$('equipment').appendChild(b)});
 $('equipment').addEventListener('click',e=>{let b=e.target.closest('[data-eq]');if(b){selected=b.dataset.eq;updateEquip()}});
-$('modes').addEventListener('click',e=>{let b=e.target.closest('[data-mode]');if(b){mode=Number(b.dataset.mode);charge=false;restart=false;temp=mode===3?9:7.5;$('tankTemp').value=temp;updateLogic()}});
+function selectMode(e){let b=e.target.closest('[data-mode]');if(b){mode=Number(b.dataset.mode);charge=false;restart=false;temp=mode===3?9:7.5;$('tankTemp').value=temp;updateLogic()}}
+$('modes').addEventListener('click',selectMode);$('valveModes').addEventListener('click',selectMode);
 $('views').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b){view=b.dataset.view;if(view==='ports')selected='ch';updateLogic()}});
 $('tankTemp').oninput=e=>{temp=Number(e.target.value);updateLogic()};$('tempReset').onclick=()=>{temp=7.5;$('tankTemp').value=temp;updateLogic()};$('demoCharge').onclick=()=>{temp=9;$('tankTemp').value=temp;updateLogic()};
 $('stepTemp').onclick=()=>{let s=getState();temp=Math.max(6.5,Math.min(13,Math.round((temp+(s.charge?-.5:.5))*10)/10));$('tankTemp').value=temp;updateLogic()};
