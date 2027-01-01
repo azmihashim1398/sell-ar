@@ -114,3 +114,45 @@
 .student-download{font-size:.8rem}
 .tour-top:has(.student-download){flex-wrap:wrap;gap:8px}
 @media(max-width:650px){.student-chapter .chapter-body{gap:14px}.student-experiment{padding:13px}.student-experiment .btn{width:100%;justify-content:center}.student-chapter .chapter-figure img{max-height:220px}.student-links{display:grid}.student-download{width:100%}.student-formula{padding:12px}}
+
+/* Professional pathway only. Evidence types, KPI cards and review status. */
+.pro-v24 .chapter-body{display:grid;gap:18px}
+.pro-v24 .chapter-figure img{max-height:300px;object-fit:contain}
+.pro-v24 .chapter-figure{background:#e7eff0}
+.pro-v24 h2,.pro-summary h2{font-size:1.25rem;margin:0 0 10px}
+.pro-v24 h3,.pro-summary h3{font-size:1rem;line-height:1.35}
+.pro-v24 p{margin:0 0 8px}
+.pro-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pro-fact{display:flex;flex-direction:column;gap:7px;background:#f5f8f8;border:1px solid #d4e2e1;border-radius:11px;padding:13px;min-width:0}
+.pro-fact strong{font-size:clamp(1rem,2vw,1.3rem);line-height:1.2;color:#173c49;overflow-wrap:anywhere}
+.pro-fact p{font-size:.84rem;color:#526975;margin:0}
+.evidence-type{align-self:flex-start;display:inline-block;font-size:.69rem;line-height:1.3;font-weight:750;border-radius:5px;padding:4px 7px;color:#1d5260;background:#dfeff2}
+.evidence-type.observed,.evidence-type.nameplate,.evidence-type.specified{color:#0d665b;background:#daf0e9}
+.evidence-type.calculated,.evidence-type.model{color:#634895;background:#ede6f7}
+.evidence-type.snapshot{color:#1c5791;background:#e1edf8}
+.evidence-type.unknown{color:#8a5814;background:#fff0d8}
+.pro-section .source{margin:10px 0 0}
+.pro-indicators{display:grid;gap:9px}
+.pro-indicator{padding:13px;border:1px solid #cddfe1;border-radius:9px;background:white}
+.pro-formula{font-weight:750;color:#076d67;padding:8px 0;overflow-wrap:anywhere}
+.pro-indicator p{font-size:.86rem;margin:0;color:#526975}
+.pro-checklist{background:#f5f8f8;border:1px solid #d3e1e2;border-radius:12px;padding:16px;display:grid;gap:10px}
+.pro-check-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,188px);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #d6e4e4;font-size:.88rem}
+.pro-review-select{width:100%;min-width:0;background:#fff;border:1px solid #b6cfd0;min-height:40px;border-radius:7px;color:#214552;font:inherit;padding:6px}
+.pro-review-select:has(option[value=followup]:checked){background:#fff1d9;color:#835011}
+.pro-review-select:has(option[value=reviewed]:checked){background:#e0f4e9;color:#226951}
+.pro-checklist textarea{width:100%;font:inherit;color:#193d49;background:white;border:1px solid #b7cbd0;border-radius:8px;padding:10px;resize:vertical}
+.pro-discussion{border-left:4px solid #a66e28;background:#fff8eb;border-radius:8px;padding:14px}
+.pro-summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:15px 0 22px}
+.pro-summary-grid>div{display:grid;gap:6px;background:#f1f5f5;border:1px solid #d6e4e3;border-radius:9px;padding:10px}
+.pro-summary-grid span{font-size:.75rem;color:#526975;line-height:1.3}
+.pro-summary-grid strong{font-size:1.4rem;color:#235363}
+.pro-summary-grid .status-followup{background:#fff2dc;border-color:#ead2a8}
+.pro-summary-grid .status-reviewed{background:#e1f4ec}
+.pro-summary-list{display:grid;gap:10px}
+.pro-summary-list article{border:1px solid #d7e3e3;border-radius:9px;padding:12px}
+.pro-summary-row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.pro-summary-row small{color:#607782;font-size:.76rem}
+.pro-summary-list ul{margin:10px 0 0;padding-left:20px;font-size:.85rem;color:#855414}
+@media(max-width:650px){.pro-v24 .chapter-body{gap:15px}.pro-v24 .chapter-figure img{max-height:220px}.pro-facts{gap:7px}.pro-fact{padding:10px}.pro-check-row{grid-template-columns:1fr;gap:7px}.pro-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pro-summary-grid>div:first-child{grid-column:1/-1}.pro-checklist{padding:12px}}
+@media(max-width:360px){.pro-facts{grid-template-columns:1fr}}
