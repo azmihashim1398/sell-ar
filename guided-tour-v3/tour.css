@@ -88,3 +88,29 @@
 .cool-tank span{transition:height .3s}
 .visitor-activity #visitor-feedback{min-height:42px;line-height:1.5}
 @media(max-width:600px){.visitor-figures.is-pair img{height:150px}.visitor-main{padding:15px}.visitor-main .btn{width:100%;text-align:center;white-space:normal}.visitor-main .eyebrow{line-height:1.4}.visitor-principles span{font-size:12px}.energy-node small{font-size:10px}.energy-node span{font-size:11px}.energy-node b{font-size:21px}.energy-arrow{font-size:16px}.energy-node{min-height:102px}.visitor-storage-pair{gap:6px}.storage-unit{padding:12px 6px}}
+
+/* Student pathway only — existing visitor/professional chapter styling is retained. */
+.student-chapter .chapter-body{display:grid;gap:18px}
+.student-chapter .chapter-figure img{max-height:310px;object-fit:contain}
+.student-chapter .chapter-figure{background:#e8f1f2}
+.student-chapter h2{font-size:1.2rem;margin:0 0 8px}
+.student-chapter h3{font-size:1rem;margin:8px 0}
+.student-chapter p{margin:0 0 10px}
+.student-block{border-bottom:1px solid #d9e5e7;padding-bottom:10px}
+.student-formula{background:#eaf4f5;border:1px solid #c0dcde;border-radius:10px;padding:14px;line-height:1.5}
+.student-formula strong{display:block;color:#135b65;font-size:1.03rem;overflow-wrap:anywhere}
+.student-formula p{font-size:.85rem;margin:6px 0 0;color:#365965}
+.student-experiment{padding:17px;background:#f0f7f6;border:1px solid #a2c8c5;border-radius:12px;border-left:4px solid #087e75}
+.student-exp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.student-exp-head span{font-size:.76rem;font-weight:700;color:#08766c}
+.student-experiment ol{padding-left:22px;display:grid;gap:8px;margin:10px 0 14px}
+.student-experiment .btn{margin-bottom:9px}
+.student-chapter .challenge,.student-chapter .observation{margin:0}
+.student-interpret textarea,.student-extension textarea{display:block;resize:vertical;min-height:95px;width:100%;box-sizing:border-box;font:inherit;border:1px solid #b7cbd0;border-radius:8px;background:white;padding:10px;margin:6px 0;color:#163b47}
+.student-extension,.student-more,.student-archive{border:1px solid #cddde0;border-radius:10px;padding:12px 14px;background:#fff}
+.student-extension summary,.student-more summary,.student-archive summary{font-weight:750;color:#136a68;cursor:pointer}
+.student-extension[open] summary,.student-more[open] summary,.student-archive[open] summary{margin-bottom:12px}
+.student-links{display:flex;flex-wrap:wrap;gap:8px}
+.student-download{font-size:.8rem}
+.tour-top:has(.student-download){flex-wrap:wrap;gap:8px}
+@media(max-width:650px){.student-chapter .chapter-body{gap:14px}.student-experiment{padding:13px}.student-experiment .btn{width:100%;justify-content:center}.student-chapter .chapter-figure img{max-height:220px}.student-links{display:grid}.student-download{width:100%}.student-formula{padding:12px}}
