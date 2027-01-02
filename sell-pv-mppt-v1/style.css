@@ -3,3 +3,51 @@
 .jump{display:inline-block;font-size:13px;margin-top:10px}.voltaxis{position:relative;height:16px;display:block}.voltaxis span{position:absolute;transform:translateX(-50%);white-space:nowrap}.voltaxis span:first-child{left:0;transform:none}.voltaxis span:nth-child(2){left:41.667%;margin:0}.voltaxis span:nth-child(3){left:66.667%;margin:0}.voltaxis span:nth-child(4){left:83.333%}.voltaxis span:last-child{right:0;transform:none}.detail{scroll-margin-top:10px}
 
 .voltaxis span:nth-child(2){left:50%}.voltaxis span:nth-child(3){left:62.5%}.voltaxis span:nth-child(4){left:93.75%;top:13px;transform:translateX(-100%)}.voltaxis{height:30px}.voltline i.invlimit{border-color:var(--red)}.voltline i.modlimit{border-color:#65d9b2;border-width:2px}.legend .limitmodule{background:#65d9b2}
+
+/* Activity 04: independent whole-inverter experiment */
+#learning-activities,#inverter-clipping{scroll-margin-top:12px}
+.clipping-lab:focus{outline:none}
+.clip-status{font-size:12px;border:1px solid var(--green);background:#205247;color:#c8f3e4;padding:6px 10px;border-radius:7px;font-weight:650;white-space:nowrap}
+.clip-status.active{color:#fbd39d;background:#463622;border-color:#a47a41}
+.clip-selects{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 8px}
+.clip-selects label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.clip-selects select{width:100%}
+.clip-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.clip-controls .control:first-child{margin-top:0}
+.clip-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.clip-kpi{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0}
+.clip-kpi small{display:block;color:var(--muted);font-size:12px;line-height:1.3;min-height:31px}
+.clip-kpi strong{display:block;font-size:clamp(20px,3vw,29px);line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.clip-kpi strong span{font-size:12px;font-weight:500;color:var(--muted)}
+.clip-kpi.dc strong,.clip-kpi.potential strong{color:var(--cyan)}
+.clip-kpi.ac strong{color:var(--green)}
+.clip-kpi.loss.active{border-color:#a47a41;background:#3d3025}
+.clip-kpi.loss.active strong{color:var(--amber)}
+.clip-flow{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:5px;align-items:center;margin:16px 0 10px}
+.clip-flow>div{border:1px solid #436777;background:#0c2432;border-radius:9px;text-align:center;padding:8px 5px}
+.clip-flow small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+.clip-flow strong{display:block;font-size:clamp(16px,3vw,25px);color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}
+.clip-flow>span{color:var(--muted);text-align:center}
+.clip-flow .clip-output strong{color:var(--green)}
+.clip-meter{height:15px;border-radius:5px;overflow:hidden;background:#335565;display:flex}
+#clipMeterAC{background:var(--green)}#clipMeterLoss{background:var(--amber)}
+.clip-meter-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:4px;color:var(--muted)}
+#clipLossLabel{color:var(--amber);text-align:right}
+.clip-chart{margin-top:18px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+.clip-chart .head{flex-wrap:wrap;gap:3px}
+#clipThreshold{font-size:12px;color:var(--amber);font-weight:550}
+#clipGraph svg{display:block;width:100%;height:auto;max-width:680px;margin:auto}
+.clip-observation{margin:12px 0;padding:10px 12px;border-left:3px solid var(--green);background:#25534777;border-radius:5px;color:#c2eee1;font-size:14px}
+.clip-observation.active{border-color:var(--amber);background:#49352166;color:#f5d1a5}
+.clip-subheading{margin-top:18px}
+.clip-table th:first-child{width:16%}
+.clip-table tfoot{font-weight:700;color:var(--green)}
+.clip-table td,.clip-table th{padding:7px 3px;font-variant-numeric:tabular-nums}
+.clip-method{margin-top:14px;font-size:12px;color:var(--muted)}
+.clip-method summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--cyan);padding:5px 0}
+.clip-method p{margin:8px 0}
+@media(max-width:720px){.clip-layout{grid-template-columns:1fr;gap:8px}.clip-selects{grid-template-columns:1fr}.clip-kpi{padding:9px}.clip-kpi small{min-height:30px}.clip-flow{gap:3px;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr)}.clip-flow small{font-size:10px;min-height:26px}.clip-flow strong{font-size:16px}.clip-chart{padding:7px}.clipping-lab .head{flex-wrap:wrap}.clip-table th,.clip-table td{font-size:11px}.clip-meter-label{font-size:11px}}
+
+.clip-layout{grid-template-areas:"controls kpis"}
+.clip-controls{grid-area:controls}.clip-kpis{grid-area:kpis}
+@media(max-width:720px){.clip-layout{grid-template-areas:"kpis" "controls"}.clip-controls .control:first-child{margin-top:12px}}

@@ -23,5 +23,14 @@ function simulate(cfg){const list=inventory(cfg.candidate).map(a=>a.map(t=>estim
  const total=k=>inverters.reduce((a,b)=>a+b[k],0);
  return {inverters,kwp:total('kwp'),pdc:total('pdc'),ac:total('ac'),clip:total('clip'),count:total('count'),modules:total('modules'),alerts:list.flat().filter(t=>t.designAlert).reduce((a,t)=>a+t.parallel,0)};
 }
-return {modules,layout,candidates,params,defaults,inventory,estimate,simulate};
+// Dedicated uniform-irradiance MPP rating exercise. The available DC is
+// unconstrained, not necessarily the power drawn by the inverter after clipping.
+function clipping({inverter=1,candidate=defaults.candidate,temp=25,irr=1000}={}){
+ const v=simulate({...defaults,inverter,candidate,temp,irr,shade:false,mode:'mpp'}).inverters[inverter-1];
+ const potentialAC=v.pdc*params.efficiency,dcNotExtracted=v.clip/params.efficiency;
+ const kwPerIrr=v.track.reduce((sum,t)=>sum+t.kwp*(1+t.m.betaP*(temp-25))/1000,0)*params.efficiency;
+ return {...v,potentialAC,dcNotExtracted,dcExtracted:v.ac/params.efficiency,clipPct:potentialAC>0?100*v.clip/potentialAC:0,
+ onset:params.ratedAC/kwPerIrr,ratedAC:params.ratedAC,ratio:v.kwp/params.ratedAC,irr,temp};
+}
+return {modules,layout,candidates,params,defaults,inventory,estimate,simulate,clipping};
 });
